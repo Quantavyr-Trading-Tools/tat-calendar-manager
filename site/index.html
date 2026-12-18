@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TAT Calendar Manager · Plan blackout dates on Windows</title>
+  <meta name="description" content="Explore a local calendar for Trade Automation Toolbox. Review market events, set rules and preview your blackout dates offline on Windows.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top">
+        <svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true">
+          <rect fill="#2157d6" width="36" height="36" rx="9"/>
+          <g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="7.5" y="9.5" width="21" height="19" rx="2.5"/>
+            <path d="M8 15h20M13 7v5M23 7v5M14 21l3 3 5-6"/>
+          </g>
+        </svg>
+        TAT Calendar Manager
+      </a>
+      <nav aria-label="Main">
+        <a href="#quickstart">Quickstart</a>
+        <a href="#how-to">How-to</a>
+        <a href="#build">Build from source</a>
+        <a class="nav-cta" href="#install">Windows setup <span aria-hidden="true">↓</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap hero">
+      <div class="intro">
+        <div class="eyebrow"><span class="dot"></span> Windows x64 &nbsp; / &nbsp; Beta 0.3.7</div>
+        <h1>Plan your<br><em>blackout dates.</em></h1>
+        <p>Review market holidays, Fed meetings and economic releases in one calendar. Set rules, preview your plan offline and review changes before saving to your local Trade Automation Toolbox database.</p>
+        <div class="actions">
+          <a class="primary" href="#quickstart">Try a local plan <span aria-hidden="true">↓</span></a>
+          <a href="#build">Build from source <span aria-hidden="true">↘</span></a>
+        </div>
+        <p class="note"><strong>For evaluation with synthetic data.</strong> This app can change real schedules after confirmation. Use a clean Windows profile without TAT.</p>
+      </div>
+      <fieldset class="gallery">
+        <legend class="sr">Choose a screenshot. Open the image to see it full size.</legend>
+        <input class="sr" name="view" type="radio" id="events" checked>
+        <label for="events">Events</label>
+        <input class="sr" name="view" type="radio" id="calendar">
+        <label for="calendar">Calendar</label>
+        <input class="sr" name="view" type="radio" id="rules">
+        <label for="rules">Rules</label>
+        <input class="sr" name="view" type="radio" id="plan">
+        <label for="plan">Local plan</label>
+        <input class="sr" name="view" type="radio" id="review">
+        <label for="review">Review</label>
+        <div class="frames">
+          <figure>
+            <a href="images/events.png">
+              <img src="images/events.png" width="1366" height="768" alt="Upcoming Events shows a shortened session and market holidays in an offline 90-day TEST draft.">
+              <span class="image-caption">See which dates a rule blocks.<span class="image-full-size">Full size <span aria-hidden="true">↗</span></span></span>
+            </a>
+          </figure>
+          <figure>
+            <a href="images/calendar.png">
+              <img src="images/calendar.png" width="1366" height="768" alt="January 2027 shows two market holidays and a manual override set to Normal on January 27.">
+              <span class="image-caption">Spot an exception in the monthly view.<span class="image-full-size">Full size <span aria-hidden="true">↗</span></span></span>
+            </a>
+          </figure>
+          <figure>
+            <a href="images/rules.png">
+              <img src="images/rules.png" width="1366" height="768" alt="Trading Rules shows default and local decisions for seven categories.">
+              <span class="image-caption">Set a default for each event type.<span class="image-full-size">Full size <span aria-hidden="true">↗</span></span></span>
+            </a>
+          </figure>
+          <figure>
+            <a href="images/plan.png">
+              <img src="images/plan.png" width="1366" height="768" alt="Local Calendar Preview lists six planned blackout dates in an offline TEST draft.">
+              <span class="image-caption">Check your draft without connecting to TAT.<span class="image-full-size">Full size <span aria-hidden="true">↗</span></span></span>
+            </a>
+          </figure>
+          <figure>
+            <a href="images/review.png">
+              <img src="images/review.png" width="1366" height="768" alt="Synthetic TEST review shows six dates, three schedules and two preserved manual entries.">
+              <span class="image-caption">Inspect changes across three sample schedules.<span class="image-full-size">Full size <span aria-hidden="true">↗</span></span></span>
+            </a>
+          </figure>
+        </div>
+      </fieldset>
+    </div>
+    <section class="start" id="quickstart">
+      <div class="wrap">
+        <div class="eyebrow">Quickstart</div>
+        <h2>Make your first local plan</h2>
+        <ol>
+          <li><h3>Start in TEST</h3><p>After <a href="#install">setup</a> or a <a href="#build">local build</a>, open the app in a clean Windows profile. Leave <b>TEST</b> selected. Choose <b>Work offline</b> to skip the TAT read.</p></li>
+          <li><h3>Pick a day</h3><p>Keep the 90-day <b>Save period</b>. In <b>Calendar</b>, select a future day without an event and choose <b>Change to No Trade</b>.</p></li>
+          <li><h3>Check the result</h3><p>Open <b>View dates</b>. Your day appears in <b>Local Calendar Preview</b>. Close it, select the date again and choose <b>Reset Override</b> to undo.</p></li>
+        </ol>
+      </div>
+    </section>
+    <section class="wrap split" id="how-to">
+      <div>
+        <div class="eyebrow">How-to</div>
+        <h2>Read the calendar</h2>
+        <p>New profiles check Economy Facts at startup for CPI and US jobs dates. In <a href="images/refresh.png">Refresh Calendar</a>, turn off automatic checks or enable the Federal Reserve and Cboe calendars. Upgrades keep your choices.</p>
+        <p>Open <a href="images/about.png">About &amp; Sources</a> to see the version, providers and last successful updates. If a request fails, the last valid dates remain available. The offline calendar covers December 2026 through December 2027.</p>
+      </div>
+      <div>
+        <details>
+          <summary>Where do CPI and jobs dates come from?</summary>
+          <p>Bureau of Labor Statistics via <a href="https://economyfacts.us/calendar/sources">Economy Facts</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The app selects the two monthly reports and converts their release times to New York dates.</p>
+          <p>BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.</p>
+        </details>
+        <details open>
+          <summary>How do I change a rule for just one day?</summary>
+          <p>In <b>Upcoming Events</b>, click the day’s <b>Normal</b> or <b>No Trade</b> button. A yellow <b>Manual Override</b> takes precedence over all seven rules. Choose <b>Reset</b> on that row to follow the rules again.</p>
+        </details>
+        <details>
+          <summary>How do I change an entire category?</summary>
+          <p>In <b>Trading Rules</b>, change the local rule next to the category. A single No Trade rule blocks the day unless you override it. The default settings block market holidays and FOMC rate decisions.</p>
+        </details>
+        <details>
+          <summary>Why is a date gray or marked Closed?</summary>
+          <p>The period starts tomorrow in New York and includes the last day shown. Dates from adjacent months inside the period are selectable and show a month abbreviation such as <b>Feb 1</b>. Only dates outside the period are gray and disabled. <b>Closed</b> describes the exchange session. <b>No Trade</b> describes your plan.</p>
+        </details>
+        <details>
+          <summary>What does a review show?</summary>
+          <p>In the <a href="images/review.png">synthetic TEST example</a>, January 1 is missing on schedules 2 and 4. It counts as one new date. The review covers all active trade schedules and preserves two manual entries. Cancel ends the review without writing.</p>
+        </details>
+        <details>
+          <summary>Does the app update TAT automatically?</summary>
+          <p>No. Edits save to a local draft. A save can write to a real database after review, write permission and exact instance confirmation. It is limited to future blackout dates in the confirmed period on all active trade schedules. The app preserves manual blackout dates, daily tasks and other fields. It removes only dates with verified app ownership. Stop if target or date ownership is ambiguous. Keep real TEST and LIVE data disconnected during evaluation. Compatibility and the effect on future scheduling are unverified.</p>
+        </details>
+      </div>
+    </section>
+    <section class="obtain" id="install">
+      <div class="wrap">
+        <div class="eyebrow">Windows 10 or later · x64 · .NET Framework 4.8 or later · Windows SQLite</div>
+        <h2>Install or build the beta</h2>
+        <div class="paths">
+          <div>
+            <h3>Windows installer <span class="flag">Unsigned</span></h3>
+            <p><a class="download" href="https://github.com/mablass/tat-calendar-manager/releases/tag/v0.3.7">Get setup and SHA-256 on GitHub ↗</a></p>
+            <p>For a setup you built or obtained from a trusted source, compare the full SHA-256 digest with the companion file before opening it. Both setup and the app are unsigned.</p>
+            <pre tabindex="0"><code>$setup = 'TAT-Calendar-Manager-Setup-0.3.7.exe'
+(Get-FileHash $setup -Algorithm SHA256).Hash
+Get-Content "$setup.sha256"</code></pre>
+            <p>A match checks the bytes against the reference digest. Publisher authentication requires separate proof. Stop if the filename or digest differs, the source is uncertain or Windows blocks the file. Keep protections enabled.</p>
+          </div>
+          <div id="build">
+            <h3>Build from source</h3>
+            <p><a class="download" href="https://github.com/mablass/tat-calendar-manager/releases/download/v0.3.7/TAT-Calendar-Manager-Source-0.3.7.zip">Download source ZIP · 0.3.7 ↓</a></p>
+            <p>Verify the ZIP against its <a href="https://github.com/mablass/tat-calendar-manager/releases/download/v0.3.7/TAT-Calendar-Manager-Source-0.3.7.zip.sha256">SHA-256 file</a>. Extract the complete 0.3.7 source tree to a short local path such as <code>C:\src</code>. Review the scripts, then run this in PowerShell from the repository root.</p>
+            <pre tabindex="0"><code>.\scripts\check.ps1</code></pre>
+            <p>This runs <code>.\desktop\Build.ps1 -SkipInstaller</code> to check the event catalog, build the app and run synthetic tests. After a successful run, find <code>build\desktop\TAT-Calendar-Manager.exe</code>.</p>
+            <p>To package your own unsigned setup, install Inno Setup 6 and run <code>.\desktop\Build.ps1</code> without the switch. Build outputs can differ between machines. <a href="https://github.com/mablass/tat-calendar-manager/blob/v0.3.7/INSTALL.md">Full installation guide</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap split contact" id="contact">
+      <div>
+        <div class="eyebrow">Project and support</div>
+        <h2>Get in touch</h2>
+        <p>Maintained by <a href="https://github.com/mablass">mablass</a>. Use <a href="https://github.com/mablass/tat-calendar-manager/issues/new/choose">GitHub Issues</a> for bugs or calendar corrections. Include synthetic examples only.</p>
+        <p><a href="https://github.com/mablass/tat-calendar-manager/security/advisories/new">Report a vulnerability privately</a></p>
+      </div>
+      <div>
+        <h3>Privacy and data sources</h3>
+        <p>This page uses local images and no analytics. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a> logs IP addresses for security.</p>
+        <p>The app keeps schedules and backups on your PC. Calendar providers receive your IP address and app version. <b>Work offline</b> skips the TAT read. Use <b>Refresh Calendar</b> to turn off startup downloads.</p>
+        <p><a href="https://github.com/mablass/tat-calendar-manager/blob/main/docs/PRIVACY.md">Privacy details</a> · <a href="https://github.com/mablass/tat-calendar-manager/blob/main/docs/SOURCES.md">Provider terms</a> · <a href="https://github.com/mablass/tat-calendar-manager/blob/main/HOWTO.md">User guide</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap bar">
+    <span>Independent of Trade Automation Toolbox. All screenshots use synthetic data.</span>
+    <a href="https://github.com/mablass/tat-calendar-manager">GitHub</a>
+    <a href="https://github.com/mablass/tat-calendar-manager/blob/main/LICENSE">MIT License</a>
+    <a href="#contact">Contact and privacy</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

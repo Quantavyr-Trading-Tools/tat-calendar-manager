@@ -1,0 +1,27 @@
+.runtime/
+/dist/
+/build/
+bin/
+obj/
+*.exe
+*.dll
+*.pdb
+*.ico
+*.zip
+*.sha256
+.env*
+*.local.*
+*.db*
+*.sqlite*
+*.bak
+*.log
+*.pending
+*.tmp
+/TAT Calendar Manager/
+*.pfx
+*.p12
+*.key
+*.pem
+.vs/
+.vscode/
+.idea/

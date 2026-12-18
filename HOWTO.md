@@ -1,0 +1,69 @@
+# Plan and review blackout dates
+
+[Quickstart](README.md#quickstart) · [Safety and recovery](SECURITY.md)
+
+Use **TEST** in a clean Windows profile without TAT. Choose **Work offline** if prompted. The screenshots use synthetic data and show separate examples.
+
+## Refresh Calendar
+
+When there are no saved settings, Economy Facts refreshes automatically at startup. The Federal Reserve and Cboe downloads start unchecked. Upgrades keep saved selections, including a previously enabled Cboe feed. The 0.3.5 BLS checkbox now controls Economy Facts. **Work offline** in the TAT prompt skips the database read. Calendar downloads have separate controls.
+
+1. Select **Refresh Calendar** in the lower left. Choose **Economy Facts** for CPI and the monthly US jobs report. Select **Federal Reserve** for FOMC meetings or **Cboe** for US options if desired. Check [provider terms](docs/SOURCES.md) before enabling a source.
+2. Select **Refresh now** to save the selection and download dates. To run these checks each time the app opens, select **Refresh automatically at startup**. **Save settings** alone makes no request.
+3. Open **Refresh Calendar** again to see the last successful local time and coverage for each provider. **Check sources** means a download or local check failed. A failed request keeps the last valid dates or the offline calendar. Refresh any unreadable cache before saving to TAT.
+4. Review the event list and any local overrides. A refresh never writes to TAT. To stop all future requests, clear the startup option and select **Save settings**. Previously validated dates stay on the PC.
+
+![Source selection and startup setting](site/images/refresh.png)
+
+## About & Sources
+
+Select **About & Sources** above the version number. Each source shows whether it updates at startup, runs manually or has downloads turned off. **Source** opens the provider’s page and **Feed** opens the file or page the app reads. Links open in your browser only when selected. Expand **App license** to read the MIT license offline. See [privacy and network requests](docs/PRIVACY.md) for what stays on the PC.
+
+**Last success** is the local time of the last accepted download. **Built-in BLS dates** and **Calculated dates** describe offline data. **Earlier BLS cache** means the app still uses dates saved by an older version. A failed update keeps those dates available. Check important dates against the linked schedules, especially after a postponement.
+
+![Application version, calendar providers, refresh status and license](site/images/about.png)
+
+## Set the planning period
+
+Choose a **Save period** of 30, 90, 180 or 365 days. The first day is tomorrow in New York and the last day shown is included. The same period applies to the event list, calendar, rule counts, manual date picker and save review. Filtering **Upcoming Events** to **Blackout dates** only changes what you see. Shortening the period keeps later overrides for when those days come back into range.
+
+In the monthly calendar, dates from the adjacent months show a month abbreviation such as **Feb 1** and remain selectable when inside the save period. Only dates outside the save period are gray and disabled.
+
+The bundled catalog covers December 2026 through December 31, 2027. If the period extends beyond coverage, the views and save dialogs warn you to check later dates manually. Once the whole period is past coverage, check every date manually. An empty day outside coverage gives no assurance about scheduled events. See [calendar sources](docs/SOURCES.md).
+
+## Set a category rule
+
+In **Trading Rules**, select the button under **Edit local rule**. Market Holiday and FOMC Rate Decision default to **No Trade**. The other five categories default to **Normal**. If several events share a date, one **No Trade** rule blocks the day unless it has an override. **Restore Defaults** resets all seven rules and clears overrides in the current period after confirmation.
+
+![Trading Rules lists default and local decisions for seven categories](site/images/rules.png)
+
+## Make an exception and undo it
+
+In **Calendar**, select a day and choose **Change to Normal** or **Change to No Trade**. Use **Add Blackout Date** to add an available date directly. Choose **Reset Override** in the day dialog or **Reset** in the event list to follow the rules again.
+
+The **No Trade** label describes your plan. **Closed** describes the regular exchange session. A yellow **Manual Override** label identifies a date with its own setting.
+
+Choose **View dates** to inspect the local plan. Look for **Plan saved locally** after an edit. If the draft cannot be saved, keep the app open and check available storage and the Windows profile.
+
+![January 27 is set to Normal by a manual override and still has the FOMC event label](site/images/calendar.png)
+
+## Read a synthetic schedule review
+
+The following example uses a synthetic TEST database. You can inspect the screenshot while working offline.
+
+![The synthetic TEST review shows six dates to update on three active schedules and two preserved manual entries](site/images/review.png)
+
+January 1 is already on schedule 1. Schedules 2 and 4 are missing it. The comparison counts one new date and the review proposes two additions for that date. **Schedules** lists the scope and **Dates kept** shows preserved manual entries. Proposed removals of app-owned dates have a separate count.
+
+**Review dates** opens the same review as **Save to TAT**. If authorization proceeds through the entire confirmation flow, the app can write to the selected database. For offline evaluation, leave real TEST and LIVE data disconnected. [Evaluation and write boundaries](SECURITY.md#evaluation-and-write-boundaries)
+
+## Troubleshooting
+
+| What you see | What to do |
+|---|---|
+| No TEST database found | Continue with the local calendar. |
+| A prompt to read TAT | Choose **Work offline**. |
+| No or inactive trade schedules | The calendar works offline. A connected review requires verified active trade schedules. Calendar Manager relies on existing schedules in TAT. |
+| A date is missing | Check the New York period, the list filter, overrides and catalog coverage. |
+| Multiple files, stale data, a conflict or unknown ownership | Stop and preserve the local state. Follow [recovery guidance](SECURITY.md#if-something-goes-wrong). |
+| Windows blocks setup | Leave protection enabled. Check the [verification guide](INSTALL.md#verify-the-installer). |

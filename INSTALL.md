@@ -1,0 +1,56 @@
+# Install or build TAT Calendar Manager
+
+Version 0.3.7 requires x64 Windows 10 or later with a desktop, .NET Framework 4.8 or later and the Windows component `winsqlite3.dll`. Use a clean Windows profile without TAT for synthetic evaluation. Both the app and setup are unsigned.
+
+## Get the beta
+
+Open the [v0.3.7 pre-release](https://github.com/mablass/tat-calendar-manager/releases/tag/v0.3.7). Choose a file and its matching `.sha256` file from the same release.
+
+- **Installer** — `TAT-Calendar-Manager-Setup-0.3.7.exe`. [Verify it](#verify-the-installer) before running setup. Windows may warn about an unknown publisher or block the file.
+- **Self-build** — [TAT-Calendar-Manager-Source-0.3.7.zip](https://github.com/mablass/tat-calendar-manager/releases/download/v0.3.7/TAT-Calendar-Manager-Source-0.3.7.zip). Use the [same verification steps](#verify-the-installer) with the ZIP filename before extracting. The checksum applies only to this named package. GitHub generates separate source archives with different bytes.
+
+## Build from source
+
+Extract the ZIP to a short local path such as `C:\src`. Deep folder nesting can make SQLite fail to open a temporary test backup with error 14. If that happens, extract to a shorter path and repeat the checks.
+
+Use the complete 0.3.7 source tree. Review the code and scripts before running them. Open Windows PowerShell or PowerShell 7 at the repository root. The build uses the x64 C# compiler at `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe`, WPF and `docs\source-review.json`.
+
+```powershell
+.\scripts\check.ps1
+```
+
+This command runs `.\desktop\Build.ps1 -SkipInstaller`, which verifies the embedded calendar digests, builds the app and runs synthetic SQLite and WPF tests. You can also run the desktop build command directly. After a successful run, use `build\desktop\TAT-Calendar-Manager.exe` and follow the [quickstart](README.md#quickstart).
+
+On first launch with no saved settings, the app checks Economy Facts for upcoming CPI and US jobs dates. No account is needed. **Refresh Calendar** controls startup requests. Upgrading preserves existing choices, including disabled startup checks. **About & Sources** shows the installed version, provider details and the MIT license. [Privacy and network requests](docs/PRIVACY.md)
+
+### Build a setup package
+
+Install [Inno Setup 6](https://jrsoftware.org/isdl.php) from its publisher. The build has been tested with Inno Setup 6.7.1. From the repository root, run the following command.
+
+```powershell
+.\desktop\Build.ps1
+```
+
+If `ISCC.exe` is outside its usual installation folders, pass its actual path using `-IsccPath`. The app and tests build first. The unsigned installer and its checksum go to `dist\desktop`. Rebuilding may change the hash. If a build or test fails, stop and investigate before running any output.
+
+## Verify the installer
+
+Use this check for your own successful build or a setup obtained through a source you already trust. To verify the source package, set `$setup` to `'TAT-Calendar-Manager-Source-0.3.7.zip'` instead. Place the downloaded file and its companion checksum in the same folder and open PowerShell there.
+
+```powershell
+& {
+    $setup = 'TAT-Calendar-Manager-Setup-0.3.7.exe'
+    $expected = (Get-Content -LiteralPath "$setup.sha256" -Raw -ErrorAction Stop).Trim()
+    $actual = (Get-FileHash -LiteralPath $setup -Algorithm SHA256 -ErrorAction Stop).Hash
+    if ($expected -ine "$actual  $setup") { throw 'Checksum or filename mismatch. Stop.' }
+    $actual
+}
+```
+
+Compare all 64 characters with the expected SHA-256 from the trusted source, if supplied separately. A checksum verifies the bytes against a reference digest. Publisher authentication requires separate proof. Stop if anything is missing or differs, the source is uncertain or Windows blocks execution. Keep Windows protections enabled.
+
+## Install, update or uninstall
+
+- **Install** by running the verified setup as the current Windows user. The default destination is `%LOCALAPPDATA%\Programs\TAT Calendar Manager`. Open the app from Start after setup finishes.
+- **Update** after closing Calendar Manager. Use the same Windows account and verify the replacement setup. The installer preserves local drafts, ownership records and backups. Drafts edited by 0.3.3 or later require 0.3.3 or later.
+- **Uninstall** through Apps in Windows Settings. Drafts, backups and previously applied blackout dates remain on disk. Follow the [recovery guidance](SECURITY.md#if-something-goes-wrong) if a save outcome is uncertain.

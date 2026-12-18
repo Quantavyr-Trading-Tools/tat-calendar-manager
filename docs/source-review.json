@@ -1,0 +1,44 @@
+{
+  "reviewed": "2026-12-18",
+  "range": [
+    "2026-12-01",
+    "2027-12-31"
+  ],
+  "zone": "America/New_York",
+  "kind": "offline baseline and optional direct refresh",
+  "adapter": "us-options-v1 / FOMC HTML / Economy Facts releases JSON / Cboe options CSV",
+  "hash": "SHA-256 · canonical JSON per offline source · ISO dates or rule identifiers",
+  "sources": {
+    "fed": {
+      "urls": [
+        "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"
+      ],
+      "sha256": "6543837bd80c28b8631b46325edfade4954ca58e44fdf78bad3c37fa0028fccd"
+    },
+    "market": {
+      "offline": "desktop/MarketDays.cs",
+      "verified": "2026 and 2027, 23 regular session dates verified against the options page and CSV. No CSV distributed.",
+      "urls": [
+        "https://www.cboe.com/about/hours/us-options/",
+        "https://www.cboe.com/us/options/holidays/csv/"
+      ],
+      "sha256": "f200b23b79abd1e5519ec473d877af155b1d53f63b057ec5fa854c096f63e57d"
+    },
+    "bls": {
+      "provider": "Bureau of Labor Statistics via Economy Facts",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "normalization": "Official BLS cpi and jobs entries only, converted from UTC to New York release dates.",
+      "verified": "All 24 releases in 2027 matched the BLS schedule. The history file matched all 24 releases in 2026 including both February revisions.",
+      "urls": [
+        "https://www.bls.gov/schedule/",
+        "https://www.bls.gov/schedule/2026/12_sched.htm",
+        "https://www.bls.gov/schedule/2027/home.htm",
+        "https://economyfacts.us/releases/calendar.json",
+        "https://economyfacts.us/calendar/sources",
+        "https://economyfacts.us/developers"
+      ],
+      "sha256": "47ade274e79eb1b017e4d94d828d1a9bec6074a92c8e1eeec86b89b8604c5538"
+    }
+  }
+}

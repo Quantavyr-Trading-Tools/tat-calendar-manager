@@ -1,0 +1,39 @@
+# TAT Calendar Manager
+
+Plan blackout dates for Trade Automation Toolbox on Windows. The desktop app combines market holidays, Federal Reserve meetings and economic releases in one calendar. Set rules by event category, make exceptions for individual days and review the plan offline.
+
+**[Windows x64 beta 0.3.7 · Unsigned setup and SHA-256](https://github.com/mablass/tat-calendar-manager/releases/tag/v0.3.7)** · [Source ZIP](https://github.com/mablass/tat-calendar-manager/releases/download/v0.3.7/TAT-Calendar-Manager-Source-0.3.7.zip) · [Project page](https://mablass.github.io/tat-calendar-manager/)
+
+The app reads the selected local TAT database with your permission. Review changes to future blackout dates across all active trade schedules before deciding whether to save. TEST and LIVE are separate.
+
+**Beta safety.** Evaluate with synthetic data in a clean Windows profile without TAT. The app can write to real schedules after explicit confirmation. Compatibility with real TAT databases and the effect on future scheduling are unverified.
+
+[Installation and self-build](INSTALL.md) · [User guide](HOWTO.md) · [Safety and recovery](SECURITY.md) · [Windows changelog](CHANGELOG.md)
+
+![Upcoming Events in an offline TEST draft showing a shortened session and two market holidays](site/images/events.png)
+
+## Quickstart
+
+On a new profile, the app checks Economy Facts at startup for US inflation and jobs dates. It also works without internet access. **Work offline** skips the TAT database read. To stop future calendar requests, open **Refresh Calendar**, clear **Refresh automatically at startup** and choose **Save settings**.
+
+1. [Verify the installer or build the app](INSTALL.md). Open **TAT Calendar Manager** in the isolated profile. Leave **TEST** selected and choose **Work offline** if prompted.
+2. Keep the 90-day **Save period**. In **Calendar**, select a day in the period with no event and choose **Change to No Trade**. The day shows **No Trade** and **Manual Override**.
+3. Choose **View dates** to find that day in **Local Calendar Preview**. Close the preview, reopen the day and choose **Reset Override**. The day disappears from the blackout list.
+
+Edits persist in the local draft. This exercise needs no TAT access.
+
+## Calendar data
+
+Open [About & Sources](site/images/about.png) for the application version, links to providers, last successful checks and coverage. The offline calendar covers December 2026 through December 2027. Check later dates manually when a warning appears.
+
+The app filters the Bureau of Labor Statistics release calendar via [Economy Facts](https://economyfacts.us/calendar/sources) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and converts CPI and Employment Situation releases to New York dates. Federal Reserve meetings and Cboe regular trading hours are separate optional downloads. [Refresh guide](HOWTO.md#refresh-calendar) · [Source notices and coverage](docs/SOURCES.md)
+
+[Monthly calendar](site/images/calendar.png) · [Trading rules](site/images/rules.png) · [Offline plan](site/images/plan.png) · [Synthetic schedule review](site/images/review.png)
+
+## Support and licensing
+
+[Report a bug or calendar correction](https://github.com/mablass/tat-calendar-manager/issues/new/choose) using [synthetic examples](CONTRIBUTING.md). Use [private reporting](SECURITY.md#report-a-vulnerability) for security issues. [Privacy](docs/PRIVACY.md)
+
+The [MIT License](LICENSE) covers the project’s own code and documentation. Calendar providers and Trade Automation Toolbox have [separate terms](docs/SOURCES.md).
+
+TAT Calendar Manager is an independent project unaffiliated with Trade Automation Toolbox.
