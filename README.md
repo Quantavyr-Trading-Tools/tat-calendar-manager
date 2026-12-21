@@ -48,6 +48,10 @@ The app filters the Bureau of Labor Statistics release calendar via [Economy Fac
 
 ## Help and development
 
+[Send a message without a GitHub account](https://quantavyr-trading-tools.github.io/tat-calendar-manager/#contact). Choose a question, suggestion, problem or calendar correction. Formspree forwards the message by email. Include your email only if you want a reply. [How feedback is handled](docs/PRIVACY.md#project-site-and-support)
+
+**Prefer GitHub?**
+
 [Ask a question](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/issues/new?template=question.yml) · [Suggest a feature](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/issues/new?template=feature.yml) · [Report a problem](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/issues/new?template=bug.yml) · [Correct a date](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/issues/new?template=calendar.md)
 
 Use your GitHub account to post in English or German. Treat posts as public. Use made-up examples only. Never share real data, account details, screenshots, files or logs. For unexpected changes to trading data or security issues, [report privately](SECURITY.md#report-a-vulnerability).

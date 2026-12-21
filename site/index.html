@@ -264,16 +264,51 @@
     <section class="section wrap" id="contact" aria-labelledby="help-heading">
       <div class="section-heading">
         <h2 id="help-heading">How can we help?</h2>
-        <p>Choose a form, sign in to GitHub and give your post a short title. English and German are welcome. You can read replies on the same page.</p>
+        <p>Send the project maintainer a message in English or German. No GitHub account needed.</p>
       </div>
-      <p class="note"><strong>Posts are public.</strong> Use made-up examples only. Leave out personal details, trading data, screenshots, logs and files.</p>
+      <div class="feedback-grid">
+        <form id="feedback" data-form-id="xqpbyggw" method="post" hidden>
+          <div class="feedback-fields">
+            <label>What can we help with?
+              <select name="topic" required>
+                <option>Question</option>
+                <option>Feature request</option>
+                <option>Problem</option>
+                <option>Calendar correction</option>
+              </select>
+            </label>
+            <label>App version<input name="version" value="0.3.12" maxlength="30"></label>
+          </div>
+          <label>Message
+            <textarea name="message" rows="5" maxlength="3000" required placeholder="What are you trying to do? Please use made-up examples."></textarea>
+          </label>
+          <div class="feedback-fields">
+            <label>Name (optional)<input name="name" autocomplete="given-name" maxlength="80"></label>
+            <label>Email for a reply (optional)<input type="email" name="email" autocomplete="email" maxlength="254"></label>
+          </div>
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+          <p>When you send, <a href="https://formspree.io/legal/privacy-policy/">Formspree</a> processes your entries and delivers them to the maintainer by email. Your message is not posted on GitHub.</p>
+          <button class="button primary" type="submit">Send message</button>
+          <p id="feedback-status" role="status" aria-live="polite"></p>
+        </form>
+        <p id="feedback-unavailable">Direct messages are unavailable here. Please use the GitHub links below.</p>
+        <aside class="feedback-tips">
+          <h3>Before you send</h3>
+          <p>Include your email if you want a reply. For calendar corrections, include the event, date and a public source if available.</p>
+          <p>Keep account numbers, trading data, passwords and logs out of your message. We never need your TAT files.</p>
+          <p class="note"><strong>Unexpected changes to trading data or a security issue?</strong> Stop saving. <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/security/advisories/new">Report it privately</a>. If the private form is unavailable, do not send sensitive details.</p>
+          <p><a href="#how-to">Read the FAQ</a> · <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/issues">Browse existing answers</a></p>
+        </aside>
+      </div>
+      <script src="feedback.js"></script>
+      <h3>Prefer GitHub?</h3>
+      <p>Sign in to GitHub to start a public discussion. Use made-up examples only.</p>
       <div class="help-links">
         <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/issues/new?template=question.yml"><strong>Ask a question ↗</strong>Get help with setup or using the calendar.</a>
         <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/issues/new?template=feature.yml"><strong>Suggest a feature ↗</strong>Tell us what would make planning easier.</a>
         <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/issues/new?template=bug.yml"><strong>Report a problem ↗</strong>Describe what happened and what you expected.</a>
       </div>
-      <p><a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/issues">Browse existing answers</a> · <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/issues/new?template=calendar.md">Correct a calendar date</a> · <a href="#how-to">Read the FAQ</a></p>
-      <p class="note"><strong>Unexpected changes to trading data or a security issue?</strong> Stop saving. <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/security/advisories/new">Report it privately</a>. If the private form is unavailable, do not post details publicly.</p>
+      <p><a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/issues/new?template=calendar.md">Correct a calendar date on GitHub</a></p>
     </section>
     <section class="section wrap split contact">
       <div>

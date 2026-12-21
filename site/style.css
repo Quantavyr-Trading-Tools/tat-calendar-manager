@@ -309,3 +309,20 @@ footer a { font-weight: 600 }
 .help-links strong { display: block; color: var(--blue); font-size: 19px; margin-bottom: 5px }
 .help-links a:hover, .help-links a:focus-visible { background: var(--pale); border-color: var(--blue) }
 #contact + .contact { border-top: 1px solid var(--line) }
+
+.feedback-grid, .feedback-fields { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(18px, 3vw, 42px) }
+.feedback-grid { margin-bottom: 36px }
+.feedback-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px }
+#feedback { padding: clamp(16px, 3vw, 30px); background: var(--pale); border: 1px solid var(--line); border-radius: 12px }
+#feedback label { display: block; font-weight: 600 }
+#feedback input, #feedback textarea, #feedback select { width: 100%; margin-top: 5px; background: white; border: 1px solid #879abb; border-radius: 6px; padding: 10px; font: 400 16px/1.5 "Segoe UI", sans-serif; color: var(--ink) }
+#feedback textarea { resize: vertical; display: block }
+#feedback > * + *, .feedback-tips p { margin-top: 16px }
+#feedback button { cursor: pointer }
+#feedback button:disabled { opacity: .7; cursor: wait }
+#feedback-status:empty { display: none }
+#feedback-status[data-state="error"] { color: #962e11 }
+#feedback-status[data-state="success"] { color: #135938; font-weight: 600 }
+@media (max-width: 760px) {
+  .feedback-grid, .feedback-fields { grid-template-columns: minmax(0, 1fr) }
+}

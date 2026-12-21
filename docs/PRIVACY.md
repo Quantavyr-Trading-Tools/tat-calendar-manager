@@ -22,6 +22,8 @@ In **Refresh Calendar**, clear **Refresh automatically at startup** and choose *
 
 ## Project site and support
 
-The static site uses local images and CSS. It adds no trackers, forms or cookies. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) logs visitors’ IP addresses for security. GitHub also handles downloads, account activity and submitted reports under its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+The static site uses local images and CSS. It does not load third-party tracking scripts. The download checker reads the two selected files locally. It never submits them. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) logs visitors’ IP addresses for security. GitHub also handles downloads, account activity and submitted reports under its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+
+**Direct feedback.** Only pressing **Send message** submits the topic, app version, message and any optional name or reply email to [Formspree](https://formspree.io/legal/privacy-policy/). Formspree receives connection information such as your IP address, processes the submission and forwards it to the maintainer’s Gmail inbox. This does not create a public issue. Leave out personal trading details, credentials, files and logs. Without a reply email the maintainer cannot respond directly.
 
 Maintainer [mablass](https://github.com/mablass) accepts [public issues](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/issues/new/choose) with synthetic data only. Keep real files, trading details and personal information out of reports. Follow the [private security reporting instructions](../SECURITY.md#report-a-vulnerability) for vulnerabilities.

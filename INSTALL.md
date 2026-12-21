@@ -37,7 +37,7 @@ Open [Check my download](https://quantavyr-trading-tools.github.io/tat-calendar-
 | You see a real TAT location or schedule | Stop the exercise. Decline access and use the browser demo. |
 | You accidentally saved changes or are unsure | Do not save again. Follow the [recovery instructions](SECURITY.md#if-something-goes-wrong). |
 
-Need help? [Ask a question](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/issues/new?template=question.yml) or [report an installation problem](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/issues/new?template=bug.yml). Posts are public. Keep personal information, screenshots and files out of them.
+Need help? [Send a message without a GitHub account](https://quantavyr-trading-tools.github.io/tat-calendar-manager/#contact). For public GitHub support, [ask a question](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/issues/new?template=question.yml) or [report an installation problem](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/issues/new?template=bug.yml). Posts are public. Keep personal information, screenshots and files out of them.
 
 **Update** — Close Calendar Manager, check the new installer and run it under the same Windows account. Back up your draft first. Version 0.3.12 can read earlier drafts, but older versions cannot open the new strategy format.
 
