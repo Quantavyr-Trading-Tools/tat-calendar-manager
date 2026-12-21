@@ -9,6 +9,7 @@ function Invoke-ReleaseGit {
 }
 if (Invoke-ReleaseGit status --porcelain --untracked-files=all) { throw 'Commit or set aside local changes first.' }
 $commit = Invoke-ReleaseGit rev-parse HEAD
+& "$PSScriptRoot/CheckReleaseSecurity.ps1" -Commit $commit
 $info = Invoke-ReleaseGit show "HEAD:desktop/AssemblyInfo.cs"
 if (($info -join ' ') -notmatch 'AssemblyFileVersion\("(\d+\.\d+\.\d+)\.0"\)') { throw 'Unknown version' }
 $v = $Matches[1]
@@ -20,7 +21,7 @@ $zip = Join-Path $stage "TAT-Calendar-Manager-Source-$v.zip"
 Invoke-ReleaseGit archive --format=zip --prefix=tat-calendar-manager/ "--output=$zip" $commit
 Expand-Archive -LiteralPath $zip -DestinationPath $work
 $src = Join-Path $work 'tat-calendar-manager'
-& "$src/scripts/CheckSource.ps1" -Archive
+& "$src/scripts/CheckSecurity.ps1" -Archive
 & "$src/desktop/Build.ps1" -IsccPath $IsccPath -MeasureCoverage
 & "$src/scripts/CheckRelease.ps1"
 & "$src/scripts/New-Sbom.ps1"

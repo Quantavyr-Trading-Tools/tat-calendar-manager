@@ -10,6 +10,8 @@ Windows CI runs `node scripts/CheckBrowser.cjs` with Edge and the locked Playwri
 
 ## Build from a commit
 
+Use the current main commit and authenticate GitHub CLI with read access to repository security alerts and Actions. The release script checks the Windows push run and CodeQL results for C#, JavaScript and Actions on that commit. Missing results, API failures, open secret alerts and high or critical code or dependency alerts block packaging. The extracted archive also undergoes the online npm audit. Keep the release assets private until review is complete.
+
 ```powershell
 .\scripts\New-Release.ps1 -Destination C:\temp\tcm-build
 ```
