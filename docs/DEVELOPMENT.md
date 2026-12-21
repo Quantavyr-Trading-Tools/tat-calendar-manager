@@ -4,7 +4,7 @@ Use the Windows prerequisites and a short local checkout path from the [build in
 
 ## Run the checks
 
-From the repository root in PowerShell, run:
+Use PowerShell 7 with Roslyn and install Node.js with npm. From the repository root, run the following commands.
 
 ```powershell
 .\scripts\check.ps1
@@ -12,11 +12,11 @@ git diff --check
 git diff --cached --check
 ```
 
-The check script builds the WPF app and runs synthetic SQLite and UI checks without building an installer. The executable is in `build/desktop/` and synthetic renders are under `build/desktop/screenshots/`.
+The check script checks source rules and site links, runs npm audit, builds the WPF app and runs synthetic SQLite and UI checks before building the installer. It verifies the setup version and SHA-256 without running the installer. It also generates a CycloneDX dependency inventory. The executable is in `build/desktop/` and synthetic renders are under `build/desktop/screenshots/`.
 
-Build the installer with `desktop/Build.ps1` after installing Inno Setup 6. See the [desktop build notes](../desktop/README.md) for installer and upgrade check prerequisites. Use [CheckRelease.ps1](../scripts/CheckRelease.ps1) after a release build to check versioned references and compare the seven site screenshots against fresh synthetic renders. See the [release checklist](RELEASE.md) for package verification.
+Install Inno Setup 6 and prepare the [Edge test dependencies](CHECKS.md) before running the checks. See the [desktop build notes](../desktop/README.md) for installer and upgrade check prerequisites. Use [CheckRelease.ps1](../scripts/CheckRelease.ps1) after a release build to check versioned references and compare the eight site screenshots against fresh synthetic renders. See the [release checklist](RELEASE.md) for package verification.
 
-Run `.\scripts\CheckSource.ps1` for local link and source safety checks.
+For local checks without registry access, run `.\scripts\CheckSource.ps1`, `.\scripts\CheckSite.ps1` and `.\desktop\Build.ps1 -SkipInstaller`. A current dependency audit requires access to the npm registry. An offline run cannot confirm the latest advisory status. See the [release checklist](RELEASE.md) for the separate Edge tests and GitHub security checks.
 
 ## Measure method coverage
 

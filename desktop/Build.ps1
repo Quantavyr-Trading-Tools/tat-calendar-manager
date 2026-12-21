@@ -1,11 +1,25 @@
 param(
     [switch]$SkipInstaller,
+    [switch]$CommitCheck,
     [switch]$MeasureCoverage,
-    [string]$IsccPath
+    [string]$IsccPath,
+    [string]$BrowserModules
 )
 
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
+$verify = !$SkipInstaller -or $CommitCheck
+if ($verify) {
+    & "$repoRoot/scripts/CheckSource.ps1" -Archive:$CommitCheck
+    & "$repoRoot/scripts/CheckSite.ps1"
+    if (!$BrowserModules) { $BrowserModules = "$repoRoot/build/site-tests/node_modules" }
+    $previousPath = $env:NODE_PATH
+    try {
+        if (Test-Path -LiteralPath $BrowserModules) { $env:NODE_PATH = $BrowserModules }
+        node "$repoRoot/scripts/CheckBrowser.cjs"
+        if ($LASTEXITCODE) { throw 'Site tests failed. See docs/CHECKS.md.' }
+    } finally { $env:NODE_PATH = $previousPath }
+}
 $buildDir = Join-Path $repoRoot 'build/desktop'
 $distDir = Join-Path $repoRoot 'dist/desktop'
 $compiler = Join-Path $env:WINDIR 'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
@@ -70,6 +84,10 @@ if ($MeasureCoverage) {
     if ($LASTEXITCODE -ne 0) { throw "Desktop tests failed (Exitcode $LASTEXITCODE)." }
 }
 
+if ($verify) {
+    & "$repoRoot/scripts/CheckRelease.ps1" -ReferencesOnly:($env:GITHUB_ACTIONS -eq 'true')
+    & "$repoRoot/scripts/New-Sbom.ps1"
+}
 if ($SkipInstaller) {
     Write-Host "App and test build completed: $buildDir"
     return

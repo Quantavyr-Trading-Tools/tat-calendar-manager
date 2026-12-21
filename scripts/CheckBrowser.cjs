@@ -1,6 +1,9 @@
 // Run against local files only. All network requests are intercepted.
 const { chromium } = require('playwright-core');
 const assert = require('node:assert/strict');
+assert.equal(require('playwright-core/package.json').version,
+  require('./browser/package-lock.json').packages['node_modules/playwright-core'].version,
+  'Refresh the site test dependencies as described in docs/CHECKS.md');
 const { createHash } = require('node:crypto');
 const { pathToFileURL } = require('node:url');
 const path = require('node:path');

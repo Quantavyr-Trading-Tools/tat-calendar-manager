@@ -8,6 +8,8 @@ See the [developer guide](docs/DEVELOPMENT.md) for the code layout and local ver
 
 ## Before opening a pull request
 
+Enable the [commit and installer checks](docs/CHECKS.md) once per clone. They run locally before each commit and installer build.
+
 - Keep changes focused and explain the behavior change. Cover any new regression case with synthetic data.
 - Preserve the [instance and write boundaries](SECURITY.md#evaluation-and-write-boundaries). Stop on ambiguous ownership or a stale review.
 - Keep calendar decisions deterministic. Update the catalog, source record, documentation, relevant protocol and test vectors together. Investigate digest changes before accepting them.

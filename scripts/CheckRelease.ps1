@@ -1,5 +1,6 @@
 # Run after Build.ps1 on the Windows machine used to produce the release images.
 # WPF rendering can differ across Windows font and theme configurations.
+param([switch]$ReferencesOnly)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $binary = Join-Path $root 'build/desktop/TAT-Calendar-Manager.exe'
@@ -17,6 +18,7 @@ foreach ($file in 'README.md','INSTALL.md','site/index.html','SECURITY.md','docs
     }
 }
 & "$root/scripts/CheckSite.ps1"
+if ($ReferencesOnly) { return }
 $images = @{
     events = '01-upcoming-events'
     calendar = '02-monthly-calendar'

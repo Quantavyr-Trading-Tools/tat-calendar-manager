@@ -19,7 +19,7 @@ Free beta 0.3.12 · Windows 10 or 11, 64-bit (x64) · English
 Open [Check my download](https://quantavyr-trading-tools.github.io/tat-calendar-manager/#verify) in your browser. Select the installer first and the small verification file second. The check runs on your PC. Neither file is uploaded.
 
 - **Files match** means the installer matches the supplied checksum. Only continue if you obtained both files from the [Quantavyr beta release](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/tag/v0.3.12) and trust the source.
-- **If the check fails**, leave the installer closed. Check that you selected both files for the same version. Stop if anything is missing or different.
+- **If the check fails**, leave the installer closed. Check that you selected both files for the same version. If Downloads contains a renamed copy such as `Setup (1).exe` or a checksum ending in `.sha256.txt`, download both files into an empty folder and keep the original filenames. Stop if anything is missing or different.
 - **Windows may say the publisher is unknown.** This beta has no digital signature. Matching files cannot confirm who made them. If Windows blocks the installer or you are unsure, stop and use the demo. Keep Windows protections enabled.
 
 ## Install, update or uninstall
@@ -81,15 +81,17 @@ GitHub also generates source archives. Their checksums differ from the named rel
 
 Extract the verified ZIP to a short local path such as `C:\src`. Deep folder nesting can make SQLite fail to open a temporary test backup with error 14. If that happens, use a shorter path and repeat the checks.
 
-Use the complete source tree. Review the code and scripts before running them. Open PowerShell 7 with Roslyn at the repository root. Install Node.js with npm for the security check. It sends browser test dependency names and versions to the public npm registry and stops if the audit fails or reports high or critical vulnerabilities. The build uses the x64 C# compiler at `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe`, WPF and `docs\source-review.json`.
+If you downloaded a release ZIP, follow the `INSTALL.md` included in that archive. The checks below apply to the current main branch. Review the code and scripts before running them. Open PowerShell 7 with Roslyn at the repository root. Prepare Inno Setup 6 and the [Edge test dependencies](docs/CHECKS.md) for the full check. Install Node.js with npm for the security check. It sends browser test dependency names and versions to the public npm registry and stops if the audit fails or reports high or critical vulnerabilities. The build uses the x64 C# compiler at `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe`, WPF and `docs\source-review.json`.
 
 ```powershell
 .\scripts\check.ps1
 ```
 
-This command runs `.\desktop\Build.ps1 -SkipInstaller`, which verifies the embedded calendar digests, builds the app and runs synthetic SQLite and WPF tests. You can also run the desktop build command directly. After a successful run, use `build\desktop\TAT-Calendar-Manager.exe` and follow the [quickstart](README.md#quickstart).
+This command verifies the calendar digests, builds the app, runs synthetic tests and rebuilds the installer. It checks the setup version and SHA-256 without installing the app. For app tests alone, run `.\desktop\Build.ps1 -SkipInstaller`. After a successful run, use `build\desktop\TAT-Calendar-Manager.exe` and follow the [quickstart](README.md#quickstart).
 
 ### Build a setup package
+
+Prepare the [Edge test dependencies](docs/CHECKS.md) before building an installer. The Git hook is only needed in a Git clone.
 
 Install [Inno Setup 6](https://jrsoftware.org/isdl.php) from its publisher. The build has been tested with Inno Setup 6.7.1. From the repository root, run the following command.
 
