@@ -2,7 +2,7 @@
 
 ## Evaluation and write boundaries
 
-Release testing for 0.3.11 uses synthetic SQLite databases. Use **TEST** in a clean Windows profile without TAT. Choose **Work offline** if prompted. TEST can refer to an actual database, so leave real TEST and LIVE data disconnected during evaluation.
+Release testing for 0.3.12 uses synthetic SQLite databases. Use **TEST** in a clean Windows profile without TAT. Choose **Work offline** if prompted. TEST can refer to an actual database, so leave real TEST and LIVE data disconnected during evaluation.
 
 See [privacy and network requests](docs/PRIVACY.md) for local storage, website hosting and third-party connections. Calendar downloads use HTTPS. With no saved settings the app checks GitHub for updates and requests the [Economy Facts release calendar](https://economyfacts.us/releases/calendar.json) at startup. Disable GitHub checks in **About & Sources**. **Refresh Calendar** lets you disable calendar checks or select other [providers](docs/SOURCES.md). Saved calendar preferences and saved GitHub opt-outs carry over on upgrade. Providers receive normal connection information such as your IP address and the application version. Requests contain no TAT paths, schedules, drafts or credentials. The per-user `%LOCALAPPDATA%\TAT Calendar Manager\Calendar` directory holds source settings and validated public dates, shared across TEST and LIVE. Avoid distributing these files. Local checksums detect damage and provide no proof of authorship.
 

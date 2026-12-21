@@ -1,4 +1,4 @@
-# TAT Calendar Manager 0.3.11 · Windows x64 beta
+# TAT Calendar Manager 0.3.12 · Windows x64 beta (draft)
 
 Plan blackout dates for Trade Automation Toolbox using a local calendar. Review market holidays, early closes, Fed meetings, US jobs and CPI dates. Set rules by category or override a single day.
 
@@ -6,9 +6,11 @@ Plan blackout dates for Trade Automation Toolbox using a local calendar. Review 
 
 ## Changes since 0.3.7
 
+- Version 0.3.12 adds strategy-specific rules and individual dates. Schedules inherit global settings until you override them. Plans with strategies require review and instance confirmation.
+
 - Recheck ownership records before committing and keep instance-specific drafts separate. The optional CycloneDX inventory describes the application dependencies.
 
-- **Save to TEST** can immediately update all active TEST trade schedules, including removal of app-owned dates, without another confirmation. Choose **Review dates** first for a detailed preview. LIVE, source warnings, insufficient coverage and legacy scope restrictions retain review and confirmation for eligible saves.
+- **Save to TEST** can immediately update eligible TEST schedules without strategies, including removal of app-owned dates, without another confirmation. Choose **Review dates** first for a detailed preview. LIVE, source warnings, insufficient coverage and legacy scope restrictions retain review and confirmation for eligible saves.
 - A separate result dialog reports verified changes, no changes or errors. If a write is unconfirmed, stop and follow the recovery guide before trying again.
 - GitHub update checks are on by default and include published prereleases with numeric tags. The app checks the first 30 releases for a newer vX.Y.Z. Download and installation remain manual. To opt out, clear **Check GitHub for updates at startup** in **About & Sources**, including after an upgrade from 0.3.10.
 
@@ -18,6 +20,6 @@ Plan blackout dates for Trade Automation Toolbox using a local calendar. Review 
 
 Windows 10 or later, x64, .NET Framework 4.8 or later and Windows SQLite are required. The installer and app are unsigned. Keep Windows protections enabled. Verify the setup or named source ZIP against its companion SHA-256 file from a trusted source. Extract the ZIP to a short path, review the scripts and run `.\scripts\check.ps1` from the extracted project root.
 
-[Installation](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/v0.3.11/INSTALL.md) · [Quickstart](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/v0.3.11/README.md#quickstart) · [Safety and recovery](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/v0.3.11/SECURITY.md) · [Privacy](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/v0.3.11/docs/PRIVACY.md)
+[Installation](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/main/INSTALL.md) · [Quickstart](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/main/README.md#quickstart) · [Safety and recovery](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/main/SECURITY.md) · [Privacy](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/main/docs/PRIVACY.md)
 
 Independent project unaffiliated with Trade Automation Toolbox. The MIT license applies to the project's own code and documentation. The ZIP checksum applies only to the named source package.

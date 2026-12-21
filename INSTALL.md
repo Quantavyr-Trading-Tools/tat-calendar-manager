@@ -1,19 +1,16 @@
 # Install or build TAT Calendar Manager
 
-Version 0.3.11 requires x64 Windows 10 or later with a desktop, .NET Framework 4.8 or later and the Windows component `winsqlite3.dll`. Use a clean Windows profile without TAT for synthetic evaluation. Both the app and setup are unsigned.
+Version 0.3.12 requires x64 Windows 10 or later with a desktop, .NET Framework 4.8 or later and the Windows component `winsqlite3.dll`. Use a clean Windows profile without TAT for synthetic evaluation. Both the app and setup are unsigned.
 
 ## Get the beta
 
-Open the [v0.3.11 pre-release](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/tag/v0.3.11). Choose a file and its matching `.sha256` file from the same release.
-
-- **Installer** — `TAT-Calendar-Manager-Setup-0.3.11.exe`. [Verify it](#verify-the-installer) before running setup. Windows may warn about an unknown publisher or block the file.
-- **Self-build** — [TAT-Calendar-Manager-Source-0.3.11.zip](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.11/TAT-Calendar-Manager-Source-0.3.11.zip). Use the [same verification steps](#verify-the-installer) with the ZIP filename before extracting. The checksum applies only to this named package. GitHub generates separate source archives with different bytes.
+Repository members can clone the [private source tree](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager). There is no published installer for this version.
 
 ## Build from source
 
-Extract the ZIP to a short local path such as `C:\src`. Deep folder nesting can make SQLite fail to open a temporary test backup with error 14. If that happens, extract to a shorter path and repeat the checks.
+Clone to a short local path such as `C:\src`. Deep folder nesting can make SQLite fail to open a temporary test backup with error 14. If that happens, use a shorter path and repeat the checks.
 
-Use the complete 0.3.11 source tree. Review the code and scripts before running them. Open Windows PowerShell or PowerShell 7 at the repository root. The build uses the x64 C# compiler at `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe`, WPF and `docs\source-review.json`.
+Use the complete 0.3.12 source tree. Review the code and scripts before running them. Open Windows PowerShell or PowerShell 7 at the repository root. The build uses the x64 C# compiler at `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe`, WPF and `docs\source-review.json`.
 
 ```powershell
 .\scripts\check.ps1
@@ -35,11 +32,11 @@ If `ISCC.exe` is outside its usual installation folders, pass its actual path us
 
 ## Verify the installer
 
-Use this check for your own successful build or a setup obtained through a source you already trust. To verify the source package, set `$setup` to `'TAT-Calendar-Manager-Source-0.3.11.zip'` instead. Place the downloaded file and its companion checksum in the same folder and open PowerShell there.
+Use this check for your own successful build or a setup obtained through a source you already trust. To verify the source package, set `$setup` to `'TAT-Calendar-Manager-Source-0.3.12.zip'` instead. Place the downloaded file and its companion checksum in the same folder and open PowerShell there.
 
 ```powershell
 & {
-    $setup = 'TAT-Calendar-Manager-Setup-0.3.11.exe'
+    $setup = 'TAT-Calendar-Manager-Setup-0.3.12.exe'
     $expected = (Get-Content -LiteralPath "$setup.sha256" -Raw -ErrorAction Stop).Trim()
     $actual = (Get-FileHash -LiteralPath $setup -Algorithm SHA256 -ErrorAction Stop).Hash
     if ($expected -ine "$actual  $setup") { throw 'Checksum or filename mismatch. Stop.' }

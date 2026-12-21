@@ -8,7 +8,7 @@ Drafts, settings, validated calendar dates, ownership records and database backu
 
 ## App updates
 
-**About & Sources → Check GitHub for updates at startup** is on by default. Version 0.3.10 did not record an unchecked box. After upgrading, clear it once to keep checks off. Changes are saved immediately for the next launch. When enabled, the app requests the first 30 public releases from api.github.com once per launch. It considers stable and beta releases with version tags such as v0.3.11. GitHub receives your IP address and app version. No TAT data is sent. Calendar settings and **Work offline** do not control this request.
+**About & Sources → Check GitHub for updates at startup** is on by default. Version 0.3.10 did not record an unchecked box. After upgrading, clear it once to keep checks off. Changes are saved immediately for the next launch. When enabled, the app requests the first 30 public releases from api.github.com once per launch. It considers stable and beta releases with version tags such as v0.3.12. GitHub receives your IP address and app version. No TAT data is sent. Calendar settings and **Work offline** do not control this request.
 
 The sidebar links to the release on GitHub if a newer version is available. You choose whether to open the link, download the installer and run it.
 

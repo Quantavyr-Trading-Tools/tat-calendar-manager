@@ -62,7 +62,7 @@ Choose **View dates** to inspect the local plan. Look for **Plan saved locally**
 
 ## Read a synthetic schedule review
 
-This example uses synthetic TEST schedules in 0.3.11. The schedule review requires a successful read from TAT. When working offline, choose **View dates** to inspect only your local calendar plan.
+This example uses synthetic TEST schedules in 0.3.12. The schedule review requires a successful read from TAT. When working offline, choose **View dates** to inspect only your local calendar plan.
 
 ![The synthetic TEST review shows six dates to update on three active schedules and two preserved manual entries](site/images/review.png)
 
