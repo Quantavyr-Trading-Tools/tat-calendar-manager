@@ -161,14 +161,44 @@ namespace TatCalendar
             Assert(before.SequenceEqual(managers.Select(m => Values(m.Database))), "No TAT changes on refresh");
         }
 
+        static void CheckAppReleases()
+        {
+            const string stable = "{\"tag_name\":\"v0.3.9\",\"draft\":false,\"prerelease\":false}";
+            const string beta = "{\"tag_name\":\"v0.3.10\",\"draft\":false,\"prerelease\":true}";
+            const string draft = "{\"tag_name\":\"v1.0.0\",\"draft\":true,\"prerelease\":false}";
+            Assert(AppRelease.Api == "https://api.github.com/repos/mablass/tat-calendar-manager/releases?per_page=30",
+                "Request one page of public releases including prereleases");
+            Assert(MainWindow.CheckRelease(() => "[" + stable + "," + beta + "," + draft + "]") == new Version("0.3.10"),
+                "Highest numeric tag wins even when marked as a prerelease");
+            Assert(MainWindow.CheckRelease(() => "[" + beta + "," + stable.Replace("0.3.9", "0.4.0") + "]") == new Version("0.4.0"),
+                "A newer stable release wins over a beta");
+            var page = String.Join(",", Enumerable.Repeat(stable, 29));
+            Assert(MainWindow.CheckRelease(() => "[" + page + "," + beta + "," + stable.Replace("0.3.9", "2.0.0") + "]")
+                == new Version("0.3.10"), "Consider the thirtieth release and ignore later entries");
+            foreach (var tag in new[] { "0.3.11", "V0.3.11", "v0.3", "v0.3.11.0", "v0.3.11-rc", "v0.3.011",
+                "v0.3.11\\n", "v0.3.11/extra", "v0.3.2147483648" })
+                Assert(MainWindow.CheckRelease(() => "[" + beta.Replace("v0.3.10", tag) + "," + stable + "]")
+                    == new Version("0.3.9"), "Ignore noncanonical tags without losing valid releases: " + tag);
+            Assert(MainWindow.CheckRelease(() => "[null,{}, {\"tag_name\":\"v1.2.3\"}," + draft + "]") == null,
+                "Require a published release with an explicit false draft flag");
+            Assert(MainWindow.CheckRelease(() => "[]") == null && MainWindow.CheckRelease(() => stable) == null &&
+                MainWindow.CheckRelease(() => "bad") == null && MainWindow.CheckRelease(() => { throw new IOException(); }) == null,
+                "Empty, malformed and offline responses cannot produce a release link");
+        }
+
         static void CheckUiFeeds(string root, string output)
         {
+            CheckAppReleases();
             MainWindow desktop;
             var window = OpenUi(root, out desktop);
             int calls = 0;
             try
             {
                 desktop.FetchCalendar = s => { Interlocked.Increment(ref calls); return FeedFixture(s); };
+                desktop.ShowRelease(typeof(MainWindow).Assembly.GetName().Version);
+                desktop.ShowRelease(new Version("0.0.1"));
+                var versionLabel = Ui<TextBlock>(window, "AppVersion");
+                Assert(!versionLabel.Inlines.OfType<Hyperlink>().Any(), "No update link for equal or older versions");
                 DriveDialogs(window, () => ClickUi(window, "About"), new UiDialogStep("AboutDialog", dialog =>
                 {
                     SeeUi(dialog, "TAT Calendar Manager");
@@ -182,6 +212,8 @@ namespace TatCalendar
                     SeeUi(dialog, "Federal Reserve");
                     SeeUi(dialog, "Cboe");
                     CaptureUi(window, "33-about-sources", root, output, dialog);
+                    var option = Ui<CheckBox>(dialog, "CheckAppUpdates");
+                    Assert(option.IsChecked == true, "App checks default on");
                     var license = Ui<Expander>(dialog, "AppLicense");
                     license.IsExpanded = true;
                     var notice = ((TextBlock)license.Content).Text;
@@ -197,12 +229,26 @@ namespace TatCalendar
                     CancelUi(dialog);
                 }));
                 Assert(calls == 0, "About and cancelled refresh do not start a download");
+                int releaseCalls = 0;
+                desktop.FetchRelease = () =>
+                {
+                    Interlocked.Increment(ref releaseCalls);
+                    return "[{\"tag_name\":\"v99.0.1\",\"draft\":false,\"prerelease\":true,\"html_url\":\"https://example.invalid/\"}]";
+                };
+                desktop.StartAppCheck();
+                desktop.StartAppCheck();
                 desktop.StartCalendar();
                 WaitUi(window);
                 Assert(calls == 1, "Only one download on startup");
                 DriveDialogs(window, () => ClickUi(window, "About"), new UiDialogStep("AboutDialog", dialog =>
                 {
                     SeeUi(dialog, "Last success");
+                    var option = Ui<CheckBox>(dialog, "CheckAppUpdates");
+                    Assert(option.IsChecked == true, "App checks persisted");
+                    option.IsChecked = false;
+                    ClickUi(option);
+                    Assert(releaseCalls == 1 && versionLabel.Inlines.OfType<Hyperlink>().Single().NavigateUri.AbsoluteUri ==
+                        "https://github.com/mablass/tat-calendar-manager/releases/tag/v99.0.1", "Single startup check with fixed release link");
                     CancelUi(dialog);
                 }));
                 DriveDialogs(window, () => ClickUi(window, "RefreshCalendar"), new UiDialogStep("CalendarSourcesDialog", dialog =>
@@ -229,13 +275,18 @@ namespace TatCalendar
             try
             {
                 desktop.FetchCalendar = s => { Interlocked.Increment(ref calls); throw new IOException(); };
+                int disabledCalls = 0;
+                desktop.FetchRelease = () => { Interlocked.Increment(ref disabledCalls); return "{}"; };
+                desktop.StartAppCheck();
                 desktop.StartCalendar();
                 WaitUi(window);
                 Assert(calls == 7, "Startup uses saved selection");
+                Assert(disabledCalls == 0, "Saved opt-out skips GitHub on restart");
                 SeeUi(window, "Check sources");
                 DriveDialogs(window, () => ClickUi(window, "About"), new UiDialogStep("AboutDialog", dialog =>
                 {
                     SeeUi(dialog, "Download rejected");
+                    Assert(Ui<CheckBox>(dialog, "CheckAppUpdates").IsChecked == false, "Opt-out remains visible after restart");
                     SeeUi(dialog, "Last success");
                     CancelUi(dialog);
                 }));

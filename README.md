@@ -2,11 +2,11 @@
 
 Plan blackout dates for Trade Automation Toolbox on Windows. The desktop app combines market holidays, Federal Reserve meetings and economic releases in one calendar. Set rules by event category, make exceptions for individual days and review the plan offline.
 
-**[Windows x64 beta 0.3.7 · Unsigned setup and SHA-256](https://github.com/mablass/tat-calendar-manager/releases/tag/v0.3.7)** · [Source ZIP](https://github.com/mablass/tat-calendar-manager/releases/download/v0.3.7/TAT-Calendar-Manager-Source-0.3.7.zip) · [Project page](https://mablass.github.io/tat-calendar-manager/)
+**[Windows x64 beta 0.3.11 · Unsigned setup and SHA-256](https://github.com/mablass/tat-calendar-manager/releases/tag/v0.3.11)** · [Source ZIP](https://github.com/mablass/tat-calendar-manager/releases/download/v0.3.11/TAT-Calendar-Manager-Source-0.3.11.zip) · [Project page](https://mablass.github.io/tat-calendar-manager/)
 
 The app reads the selected local TAT database with your permission. Review changes to future blackout dates across all active trade schedules before deciding whether to save. TEST and LIVE are separate.
 
-**Beta safety.** Evaluate with synthetic data in a clean Windows profile without TAT. The app can write to real schedules after explicit confirmation. Compatibility with real TAT databases and the effect on future scheduling are unverified.
+**Beta safety.** Evaluate with synthetic data in a clean Windows profile without TAT. **Save to TEST** can update real TEST schedules in one click. Use **Review dates** to inspect changes first. LIVE requires explicit confirmation. Compatibility with real TAT databases and the effect on future scheduling are unverified.
 
 [Installation and self-build](INSTALL.md) · [User guide](HOWTO.md) · [Safety and recovery](SECURITY.md) · [Windows changelog](CHANGELOG.md)
 
@@ -14,7 +14,7 @@ The app reads the selected local TAT database with your permission. Review chang
 
 ## Quickstart
 
-On a new profile, the app checks Economy Facts at startup for US inflation and jobs dates. It also works without internet access. **Work offline** skips the TAT database read. To stop future calendar requests, open **Refresh Calendar**, clear **Refresh automatically at startup** and choose **Save settings**.
+At startup the app checks GitHub for newer stable and beta releases by default. When an update is available, the sidebar links to the release for manual installation. Clear **Check GitHub for updates at startup** in **About & Sources** to opt out. On a new profile, the app also checks Economy Facts at startup for US inflation and jobs dates. It also works without internet access. **Work offline** skips the TAT database read. To stop automatic calendar requests, open **Refresh Calendar**, clear **Refresh automatically at startup** and choose **Save settings**.
 
 1. [Verify the installer or build the app](INSTALL.md). Open **TAT Calendar Manager** in the isolated profile. Leave **TEST** selected and choose **Work offline** if prompted.
 2. Keep the 90-day **Save period**. In **Calendar**, select a day in the period with no event and choose **Change to No Trade**. The day shows **No Trade** and **Manual Override**.

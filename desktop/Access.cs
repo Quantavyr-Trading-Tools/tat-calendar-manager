@@ -122,7 +122,8 @@ namespace TatCalendar
             }
             catch (Exception error)
             {
-                message = (saved ? "Changes were verified, but reloading failed. " + ActivationNote + " " : "") + AccessError(error);
+                message = (saved ? "Changes were verified, but reloading failed. " + ActivationNote + " " :
+                    plan == null ? "" : "Save to TAT " + selected.Name + " could not be verified. ") + AccessError(error);
             }
             finally
             {
@@ -141,6 +142,13 @@ namespace TatCalendar
                     notice = message;
                     Render();
                 }));
+            }
+            if (plan != null)
+            {
+                if (saved && refreshed != null)
+                    SaveResult("Saved to TAT " + selected.Name, "Updated " + CountLabel(plan.Changes.Count, "date") +
+                        " on " + CountLabel(plan.ChangedTemplates.Count, "schedule") + ". Changes verified.");
+                else SaveResult(saved ? "Saved, but reload failed" : "Save not verified", message);
             }
             return saved && refreshed != null;
         }
@@ -291,20 +299,49 @@ namespace TatCalendar
             return dialog.Window.ShowDialog() == true && field.Text == token;
         }
 
-        async void Preview(Action afterSave)
+        void SaveResult(string title, string details)
+        {
+            var dialog = new CalendarDialog(Window, "SaveResultDialog", title, details, 455);
+            var ok = (Button)dialog.Window.FindName("Cancel");
+            ok.Content = "OK";
+            ok.IsDefault = true;
+            ok.Style = (Style)Window.Resources["Primary"];
+            dialog.Window.ShowDialog();
+        }
+
+        bool DirectTestSave(ChangeSet plan)
+        {
+            return ReadyToSave(plan) && !live && target != null && !target.Live &&
+                plan.Source.TargetDb == target && plan.Source.OwnershipVerified &&
+                !plan.PreviouslyLimited && CatalogWarning(plan) == null &&
+                !updates.Warning && refreshError == null;
+        }
+
+        async void Preview(Action afterSave, bool saveButton = false)
         {
             if (busy) return;
             var plan = new ChangeSet(snapshot, draft, catalog, today().Date);
             if (afterSave != null && !ReadyToSave(plan)) return;
-            if (!ReviewPlan(plan)) return;
+            if (plan.Source != null && plan.Source.OwnershipVerified && String.IsNullOrEmpty(plan.Block) &&
+                plan.Changes.Count == 0 && draft.Persistent && !unsaved && !updates.Damaged)
+            {
+                notice = "Nothing changed in TAT " + AccessName + ". No updates needed for " +
+                    PeriodLabel(plan) + " based on the last read.";
+                Render();
+                SaveResult("Nothing to save", "No changes for TAT " + AccessName + " since the last read.");
+                return;
+            }
+            bool direct = saveButton && afterSave == null && DirectTestSave(plan);
+            if (!direct && !ReviewPlan(plan)) return;
             try { draft.CheckCurrent(); }
-            catch (Exception error) { notice = AccessError(error); Render(); return; }
-            if (!ConfirmPlan(plan)) return;
+            catch (Exception error) { notice = AccessError(error); Render(); SaveResult("Not saved", notice); return; }
+            if (!direct && !ConfirmPlan(plan)) return;
             if (snapshot != plan.Source || target != snapshot.TargetDb || today().Date != plan.Day ||
                 draft.PeriodEnd(plan.Day) != plan.End)
             {
                 notice = "The target or save period changed. Reload from TAT and review the plan again.";
                 Render();
+                SaveResult("Not saved", notice);
                 return;
             }
             bool saved = await AccessDatabase(target, plan);

@@ -99,7 +99,12 @@ namespace TatCalendar
 
         internal static string Download(Feed source)
         {
-            var request = WebRequest.CreateHttp(Url(source));
+            return DownloadText(Url(source));
+        }
+
+        internal static string DownloadText(string url)
+        {
+            var request = WebRequest.CreateHttp(url);
             request.UserAgent = "TAT-Calendar-Manager/" + typeof(CalendarUpdates).Assembly.GetName().Version;
             request.AllowAutoRedirect = false;
             request.Timeout = request.ReadWriteTimeout = 10000;

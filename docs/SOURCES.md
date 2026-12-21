@@ -2,7 +2,7 @@
 
 ## Offline calendar and optional updates
 
-Windows 0.3.7 loads a local baseline covering December 1, 2026 through December 31, 2027 in America/New_York. It combines [reviewed Fed and BLS dates](../desktop/termine.txt) with [US options rules](../desktop/MarketDays.cs). No Cboe CSV or downloaded holiday table ships with the app. **About & Sources** shows the application version, provider links, refresh modes and the last accepted update for each calendar.
+Windows 0.3.11 loads a local baseline covering December 1, 2026 through December 31, 2027 in America/New_York. It combines [reviewed Fed and BLS dates](../desktop/termine.txt) with [US options rules](../desktop/MarketDays.cs). No Cboe CSV or downloaded holiday table ships with the app. **About & Sources** shows the application version, provider links, refresh modes and the last accepted update for each calendar.
 
 | Calendar | Coverage and interpretation |
 |---|---|

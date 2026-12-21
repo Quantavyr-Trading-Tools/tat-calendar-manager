@@ -150,12 +150,14 @@ namespace TatCalendar
                 ? Visibility.Visible : Visibility.Collapsed;
             read.Style = (Style)Window.Resources["Primary"];
             preview.IsEnabled = !busy;
-            preview.Content = connected ? "Save to TAT" : "View dates";
+            bool direct = DirectTestSave(plan);
+            preview.Content = direct ? "Save to TEST" : connected ? "Save to TAT" : "View dates";
             preview.Style = (Style)Window.Resources[connected ? (object)"Primary" : typeof(Button)];
-            preview.ToolTip = available ? "Review the changes for " + PeriodLabel(plan) + " before saving to TAT " + AccessName + "."
+            preview.ToolTip = direct ? "Update all active TEST schedules now. Choose Review dates to inspect changes first."
+                : available ? "Review the changes for " + PeriodLabel(plan) + " before saving to TAT " + AccessName + "."
                 : !connected ? "View your plan without changing TAT."
                 : details || snapshot.Rows.Count == 0 ? "See why your plan cannot be saved to TAT."
-                : "There are no updates to save. Review the current dates.";
+                : "No updates needed based on the last read from TAT.";
 
             Control<TextBlock>("Connection").Text = connection;
             Control<TextBlock>("LocalState").Text = unsaved || !draft.Persistent ? "Local plan not saved" :

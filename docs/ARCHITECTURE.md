@@ -6,9 +6,13 @@ The per-user app uses C#, WPF and Windows SQLite. `Calendar.cs` loads the offlin
 
 `CalendarUi.cs` handles consent and optional startup refresh. `CalendarUpdates.cs` requests each enabled source independently from a fixed HTTPS URL with redirects disabled, a time limit and a 1 MiB decompressed response limit. `CalendarFeeds.cs` validates the structure, dates and coverage before replacement. The app saves a SHA-256 checksum, provider, UTC time, interval and normalized date/category pairs in one atomically replaced file per provider. The original response stays in memory. A local file lock serializes publication and the final calendar revision check through the TAT transaction. Network requests run outside the lock. A stale window must reopen and review changes.
 
-Only Economy Facts refreshes automatically on a fresh profile. Its JSON adapter selects `items` with `slug` equal to `cpi` or `jobs`, requires `agency` and `dateSource` to equal `BLS` and `status` to equal `official`, and compares `at` in UTC with `date` at 08:30 in New York. The second provider slot and `Bls.txt` filename remain stable for upgrades. The checksummed provider field distinguishes old BLS dates from Economy Facts. `About.cs` shows sources, active modes, timestamps and license links. It opens only fixed links on user action.
+Economy Facts is the sole calendar source that refreshes automatically on a fresh profile. Its JSON adapter selects `items` with `slug` equal to `cpi` or `jobs`, requires `agency` and `dateSource` to equal `BLS` and `status` to equal `official`, and compares `at` in UTC with `date` at 08:30 in New York. The second provider slot and `Bls.txt` filename remain stable for upgrades. The checksummed provider field distinguishes old BLS dates from Economy Facts. `About.cs` shows sources, active modes, timestamps and license links. It opens only fixed links on user action.
 
 Calendar decisions use New York dates. Given today's date, the eligible range is `today < date <= today + period`. This range applies to views, review and writes. Overrides and managed dates outside it retain their records. The app warns when the range runs past catalog coverage. Time passing never writes to the database.
+
+## App release checks
+
+The startup check in AppUpdates.cs is independent of the calendar and TAT read workflow. It defaults to enabled and stores the per-user preference in check-app-updates. It fetches the first 30 public GitHub releases and compares the highest stable or beta version with a vX.Y.Z tag against the running assembly version. A newer version creates a sidebar link to its release page for manual download and installation.
 
 ## Read and compare
 
@@ -18,6 +22,6 @@ Calendar decisions use New York dates. Given today's date, the eligible range is
 
 ## Save and verify
 
-`Workflow.cs`, `Access.cs` and `Dialogs.cs` handle review, write permission and exact instance confirmation. The same confirmation steps apply on exit and before changing instances. Both paths can keep the edits in the local draft.
+`Workflow.cs`, `Access.cs` and `Dialogs.cs` handle review, write permission and exact instance confirmation. The main **Save to TEST** button can write directly when there are eligible changes, a current persistent draft, a verified TEST target and ownership, full catalog coverage, no source warnings and no legacy scope restriction. Saves from review, exit or instance switches, saves to LIVE and eligible saves with warnings or legacy restrictions use the full confirmation flow. Both save paths use the same database checks and verification.
 
 `CalendarStore.cs` rechecks the target, schedule identities, New York date, period boundaries and daily tasks. For each affected date, `CalendarStore.Verify` blocks the entire save if a trade task or a task with an unclear type or start time is present. This synthetic-tested date check exempts only the exact non-trade types `EOD`, `Exit` and `System`. The running-task guard applies independently of type. Before updating blackout dates, it verifies a full backup. A new connection verifies the result. `Ledger.cs` associates app-owned dates with the file and schedule identities. After an interruption it compares the observed state with the prepared before and after states. Ambiguous results require investigation. See the [security boundaries and recovery guidance](../SECURITY.md).

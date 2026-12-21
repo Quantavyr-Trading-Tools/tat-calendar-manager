@@ -1,4 +1,4 @@
-# Check an earlier version against 0.3.7 under a new, shared test-only Inno identity.
+# Check an earlier version against 0.3.11 under a new, shared test-only Inno identity.
 # Never run an installer with the user's AppId and never start the application.
 # File preservation checks cover only neighboring files under the synthetic profile.
 param(
@@ -14,7 +14,7 @@ $install = Join-Path $fixtureProfile 'Programs\Calendar'
 $old = (Resolve-Path -LiteralPath $BaselineDirectory).Path
 $new = Join-Path $root 'build\desktop'
 $source = Join-Path $root 'desktop'
-$releaseVersion = '0.3.7'
+$releaseVersion = '0.3.11'
 $release = Join-Path $root "dist\desktop\TAT-Calendar-Manager-Setup-$releaseVersion.exe"
 $expected = (Get-Content -LiteralPath ($release + '.sha256') -Raw).Trim()
 if ("$((Get-FileHash -LiteralPath $release).Hash)  $([IO.Path]::GetFileName($release))" -ne $expected) { throw 'Checksum mismatch.' }
@@ -115,7 +115,7 @@ function Invoke-UpgradeFixture([string]$Version, [string]$PayloadDir) {
 }
 
 $baselineVersion = ([version](Get-Item -LiteralPath (Join-Path $old $binary)).VersionInfo.FileVersion).ToString(3)
-if ($baselineVersion -notin @('0.3.3','0.3.5','0.3.6')) { throw 'Unsupported upgrade baseline.' }
+if ($baselineVersion -notin @('0.3.3','0.3.5','0.3.6','0.3.9','0.3.10')) { throw 'Unsupported upgrade baseline.' }
 New-UpgradeFixture $baselineVersion $old $old
 New-UpgradeFixture $releaseVersion $source $new
 $sentinels = @{}

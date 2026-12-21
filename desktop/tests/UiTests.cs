@@ -918,6 +918,59 @@ namespace TatCalendar
             }));
         }
 
+        static void WaitSave(Window window, string title = "Saved to TAT TEST")
+        {
+            string result = null;
+            WaitUi(window, () =>
+            {
+                var dialog = window.OwnedWindows.Cast<Window>().FirstOrDefault(w => w.IsVisible && w.Name == "SaveResultDialog");
+                if (dialog != null)
+                {
+                    result = UiText(dialog);
+                    dialog.DialogResult = false;
+                }
+                return result != null;
+            }, "Save result appeared");
+            Assert(result.Contains(title), "Save result identifies outcome and instance: " + title);
+            if (title.StartsWith("Saved to"))
+                Assert(result.Contains("Updated ") && result.Contains("schedule") && result.Contains("Changes verified."),
+                    "Result reports verified counts");
+        }
+
+        static void CheckDirectSave(string root)
+        {
+            var targets = Fixture(root);
+            var test = targets.Single(t => !t.Live);
+            var live = targets.Single(t => t.Live);
+            string originalLive = Values(live.Database);
+            var day = new DateTime(2027, 1, 21);
+            var window = OpenUi(root);
+            try
+            {
+                ReadUi(window, "TEST");
+                AddUiBlackout(window, day);
+                Assert((string)Ui<Button>(window, "Preview").Content == "Save to TEST", "Direct save identifies TEST");
+                DriveDialogs(window, () => ClickUi(window, "Preview"));
+                WaitSave(window);
+                SeeUi(window, "Saved and verified");
+                Assert(new CalendarStore(test, () => Today).Managed(day) == 3, "Direct TEST save adds the blackout");
+                ClickUi(window, "Reset_20270121");
+                DriveDialogs(window, () => ClickUi(window, "Preview"));
+                WaitSave(window);
+                SeeUi(window, "Saved and verified");
+                Assert(new CalendarStore(test, () => Today).Existing(day) == 0, "Direct TEST save removes the managed blackout");
+                AddUiBlackout(window, day);
+                using (File.Open(test.Database, FileMode.Open, FileAccess.Read, FileShare.None))
+                {
+                    DriveDialogs(window, () => ClickUi(window, "Preview"));
+                    WaitSave(window, "Save not verified");
+                }
+                Assert(new CalendarStore(test, () => Today).Existing(day) == 0, "Failed write leaves TEST unchanged");
+                Assert(originalLive == Values(live.Database) && !Directory.Exists(live.StateRoot), "Direct save leaves LIVE untouched");
+            }
+            finally { CloseUi(window); }
+        }
+
         static void CheckUiExit(string root, string output)
         {
             var targets = Fixture(root);
@@ -960,6 +1013,7 @@ namespace TatCalendar
                 DriveDialogs(window, window.Close, review,
                     UiReview(window, "TEST", "All active schedules", "1, 2, 4", root, output, true, false),
                     UiConfirm(window, "TEST", root, output, true, false));
+                WaitSave(window);
                 WaitUi(window, () => !window.IsVisible, "Verified exit save closes the window");
                 var store = new CalendarStore(test, () => Today);
                 Assert(store.Managed(localDate) == 3 && store.Managed(addedDate) == 3 &&
@@ -1002,6 +1056,7 @@ namespace TatCalendar
                     new UiDialogStep("SwitchDialog", d => ClickUi(d, "ReviewSave")),
                     UiReview(window, "TEST", "All active schedules", "1, 2, 4", root, output, true, false),
                     UiConfirm(window, "TEST", root, output, true, false));
+                WaitSave(window);
                 WaitUi(window, () => Ui<TextBlock>(window, "State").Text == "LIVE", "Verified TEST save completes the switch to LIVE");
                 var store = new CalendarStore(test, () => Today);
                 Assert(store.Managed(localDate) == 3 && store.Managed(addedDate) == 3 &&
@@ -1143,7 +1198,7 @@ namespace TatCalendar
                 DriveDialogs(window, () => ClickUi(window, "Preview"),
                     UiReview(window, "TEST", "All active schedules", "1, 2, 4", root, output, true, false),
                     UiConfirm(window, "TEST", root, output, true, false));
-                WaitUi(window);
+                WaitSave(window);
                 SeeUi(window, "Saved and verified");
                 SeeCheck(window, "up to date");
                 var shortSave = new CalendarStore(test, () => Today);
@@ -1162,15 +1217,21 @@ namespace TatCalendar
                         CaptureUi(window, "20-expanded-write-preview", root, output, dialog);
                     }),
                     UiConfirm(window, "TEST", root, output, true, false));
-                WaitUi(window);
+                WaitSave(window);
                 SeeUi(window, "Saved and verified");
                 SeeCheck(window, "up to date");
                 Assert(!HasNewBadge(window, holiday), "Verified save clears the New marker on a covered date");
-                OpenReadOnlyPreview(window, "Save to TAT", dialog =>
+                string unchanged = Values(test.Database);
+                DriveDialogs(window, () => ClickUi(window, "Preview"), new UiDialogStep("SaveResultDialog", dialog =>
                 {
-                    SeeUi(dialog, "There are no updates to save.");
-                    CaptureUi(window, "18-no-updates-to-save", root, output, dialog);
-                });
+                    SeeUi(dialog, "Nothing to save");
+                    SeeUi(dialog, "No changes for TAT TEST");
+                    Assert((string)Ui<Button>(dialog, "Cancel").Content == "OK", "One OK button");
+                    CancelUi(dialog);
+                }));
+                SeeUi(window, "Nothing changed in TAT TEST. No updates needed");
+                Assert(Values(test.Database) == unchanged, "Repeated Save leaves TEST unchanged after the result dialog");
+                CaptureUi(window, "18-no-updates-to-save", root, output);
                 var savedTest = new CalendarStore(test, () => Today);
                 Assert(savedTest.Managed(Second) == 3 && savedTest.Managed(laterDate) == 3 && savedTest.Managed(holiday) == 3 &&
                     savedTest.Managed(First) == 2 && savedTest.Existing(First) == 3 &&
@@ -1213,7 +1274,7 @@ namespace TatCalendar
                         ClickUi(dialog, "PermitWrite");
                     }),
                     UiConfirm(window, "TEST", root, output, true, false));
-                WaitUi(window);
+                WaitSave(window);
                 var reduced = new CalendarStore(test, () => Today);
                 Assert(reduced.Managed(christmas) == 0 && reduced.Managed(First) == 0 && reduced.Existing(First) == 1 &&
                     reduced.Managed(laterDate) == 3 && reduced.Managed(holiday) == 3 &&
@@ -1227,7 +1288,7 @@ namespace TatCalendar
                 DriveDialogs(window, () => ClickUi(window, "Preview"),
                     UiReview(window, "LIVE", "All active schedules", "1, 2, 4", root, output, true, false),
                     UiConfirm(window, "LIVE", root, output, true, false));
-                WaitUi(window);
+                WaitSave(window, "Saved to TAT LIVE");
                 SeeUi(window, "Saved and verified");
                 Assert(new CalendarStore(live, () => Today).Managed(Second) == 3 && Values(test.Database) == beforeLive,
                     "LIVE write only changes LIVE fixtures");
@@ -1338,6 +1399,7 @@ namespace TatCalendar
                 CheckUnavailableDraft(Path.Combine(root, "BadDraft"));
                 CheckUnsavedDraft(Path.Combine(root, "Unsaved"));
                 CheckUiTargetResolution(Path.Combine(root, "Discovery"), output);
+                CheckDirectSave(Path.Combine(root, "DirectSave"));
                 CheckUiStartup(Path.Combine(root, "Startup"), output);
                 CheckUiRollingPeriod(Path.Combine(root, "RollingPeriod"), output);
                 CheckUiCatalog(Path.Combine(root, "Catalog"), output);

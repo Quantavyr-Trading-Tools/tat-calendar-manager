@@ -1,5 +1,22 @@
 # Windows changelog
 
+## 0.3.11 · Windows x64 beta
+
+- **Check GitHub for updates at startup** is now on by default, including after upgrading from 0.3.10. Clear it in **About & Sources** to save an opt-out across launches.
+- The startup check considers stable and beta releases among the first 30 public releases on GitHub. If a newer release has a version tag such as v0.3.11, the sidebar links to the highest available version. Download and installation are manual.
+
+## 0.3.10 · Local Windows build
+
+- Enable **Check GitHub for app updates at startup** in **About & Sources**. This optional check is off by default. A sidebar link opens the newer release in your browser. Installation stays manual.
+
+## 0.3.9 · Local Windows build
+
+- Show the save outcome in a dialog with **OK**, including verified writes, no changes since the last read and save failures.
+
+## 0.3.8 · Local Windows build
+
+- Offer direct **Save to TEST** for eligible changes across all active trade schedules. **Review dates**, exit, instance changes and LIVE still use the full confirmation flow. Source warnings, catalog gaps and legacy scope restrictions also require review and confirmation for eligible saves.
+
 ## 0.3.7 · Windows x64 beta
 
 - Read the MIT license offline in **About & Sources**. The app and unsigned installer identify the publisher as mablass.

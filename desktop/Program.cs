@@ -26,7 +26,7 @@ namespace TatCalendar
                 CultureInfo.DefaultThreadCurrentUICulture = english;
                 var app = new Application();
                 var desktop = new MainWindow(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), CalendarStore.NewYork);
-                desktop.Window.ContentRendered += delegate { desktop.StartCalendar(); };
+                desktop.Window.ContentRendered += delegate { desktop.StartAppCheck(); desktop.StartCalendar(); };
                 app.Run(desktop.Window);
             }
             catch (Exception error)
@@ -88,7 +88,7 @@ namespace TatCalendar
             Bind("RefreshCalendar", ShowCalendarSources);
             Bind("About", ShowAbout);
             Bind("Refresh", ReloadConnection);
-            Bind("Preview", () => Preview(null));
+            Bind("Preview", () => Preview(null, true));
             for (int i = 0; i < Navigation.Length; i++)
             {
                 int selected = i;
@@ -281,7 +281,8 @@ namespace TatCalendar
                 });
             }
             string guide = Guide(plan);
-            bool saved = !String.IsNullOrEmpty(guide) && guide.StartsWith("Saved and verified", StringComparison.Ordinal);
+            bool saved = !String.IsNullOrEmpty(guide) && (guide.StartsWith("Saved and verified", StringComparison.Ordinal) ||
+                guide.StartsWith("Nothing changed in TAT ", StringComparison.Ordinal));
             if (!busy && snapshot != null && (String.IsNullOrEmpty(guide) ||
                 (saved && String.IsNullOrEmpty(plan.Block) && !plan.CanApply)))
                 intro.Children.Add(ComparisonBanner(plan, saved ? guide : null));

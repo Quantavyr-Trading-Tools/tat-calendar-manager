@@ -11,13 +11,13 @@ When there are no saved settings, Economy Facts refreshes automatically at start
 1. Select **Refresh Calendar** in the lower left. Choose **Economy Facts** for CPI and the monthly US jobs report. Select **Federal Reserve** for FOMC meetings or **Cboe** for US options if desired. Check [provider terms](docs/SOURCES.md) before enabling a source.
 2. Select **Refresh now** to save the selection and download dates. To run these checks each time the app opens, select **Refresh automatically at startup**. **Save settings** alone makes no request.
 3. Open **Refresh Calendar** again to see the last successful local time and coverage for each provider. **Check sources** means a download or local check failed. A failed request keeps the last valid dates or the offline calendar. Refresh any unreadable cache before saving to TAT.
-4. Review the event list and any local overrides. A refresh never writes to TAT. To stop all future requests, clear the startup option and select **Save settings**. Previously validated dates stay on the PC.
+4. Review the event list and any local overrides. A refresh never writes to TAT. To stop automatic calendar requests, clear the startup option and select **Save settings**. Previously validated dates stay on the PC.
 
 ![Source selection and startup setting](site/images/refresh.png)
 
 ## About & Sources
 
-Select **About & Sources** above the version number. Each source shows whether it updates at startup, runs manually or has downloads turned off. **Source** opens the provider’s page and **Feed** opens the file or page the app reads. Links open in your browser only when selected. Expand **App license** to read the MIT license offline. See [privacy and network requests](docs/PRIVACY.md) for what stays on the PC.
+Select **About & Sources** above the version number. **Check GitHub for updates at startup** is on by default. Clear it to stop release checks on future launches. When a newer stable or beta release is found, the sidebar links to its GitHub page. Download and installation are manual. Each calendar source shows whether it updates at startup, runs manually or has downloads turned off. **Source** opens the provider’s page and **Feed** opens the file or page the app reads. Links open in your browser only when selected. Expand **App license** to read the MIT license offline. See [privacy and network requests](docs/PRIVACY.md) for what stays on the PC.
 
 **Last success** is the local time of the last accepted download. **Built-in BLS dates** and **Calculated dates** describe offline data. **Earlier BLS cache** means the app still uses dates saved by an older version. A failed update keeps those dates available. Check important dates against the linked schedules, especially after a postponement.
 
@@ -49,13 +49,15 @@ Choose **View dates** to inspect the local plan. Look for **Plan saved locally**
 
 ## Read a synthetic schedule review
 
-The following example uses a synthetic TEST database. You can inspect the screenshot while working offline.
+The following screenshots show synthetic data from an earlier version. You can inspect the review while working offline.
 
 ![The synthetic TEST review shows six dates to update on three active schedules and two preserved manual entries](site/images/review.png)
 
 January 1 is already on schedule 1. Schedules 2 and 4 are missing it. The comparison counts one new date and the review proposes two additions for that date. **Schedules** lists the scope and **Dates kept** shows preserved manual entries. Proposed removals of app-owned dates have a separate count.
 
-**Review dates** opens the same review as **Save to TAT**. If authorization proceeds through the entire confirmation flow, the app can write to the selected database. For offline evaluation, leave real TEST and LIVE data disconnected. [Evaluation and write boundaries](SECURITY.md#evaluation-and-write-boundaries)
+After saving, a result window shows the number of dates and schedules updated or explains a failure. Choose **OK** to close it. When the last read shows no changes for the save period, **Save to TAT** displays **Nothing to save** without writing. Use **Reload from TAT** if schedules may have changed elsewhere.
+
+**Save to TEST** starts a write to the connected TEST database without another prompt. It appears when the target and ownership are verified, there are eligible changes, calendar coverage and sources are clear and the draft has no legacy schedule restriction. The plan includes all active trade schedules and can remove app-owned dates. Choose **Review dates** to inspect the plan and use the full confirmation flow if you decide to save from the review. Saving from the exit or instance-change prompt, saving to LIVE and saving through eligible plans with warnings or legacy scope restrictions also require review and confirmation. For offline evaluation, leave real TEST and LIVE data disconnected. [Evaluation and write boundaries](SECURITY.md#evaluation-and-write-boundaries)
 
 ## Troubleshooting
 

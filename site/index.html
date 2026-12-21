@@ -32,14 +32,14 @@
   <main id="main">
     <div class="wrap hero">
       <div class="intro">
-        <div class="eyebrow"><span class="dot"></span> Windows x64 &nbsp; / &nbsp; Beta 0.3.7</div>
+        <div class="eyebrow"><span class="dot"></span> Windows x64 &nbsp; / &nbsp; Beta 0.3.11</div>
         <h1>Plan your<br><em>blackout dates.</em></h1>
         <p>Review market holidays, Fed meetings and economic releases in one calendar. Set rules, preview your plan offline and review changes before saving to your local Trade Automation Toolbox database.</p>
         <div class="actions">
           <a class="primary" href="#quickstart">Try a local plan <span aria-hidden="true">↓</span></a>
           <a href="#build">Build from source <span aria-hidden="true">↘</span></a>
         </div>
-        <p class="note"><strong>For evaluation with synthetic data.</strong> This app can change real schedules after confirmation. Use a clean Windows profile without TAT.</p>
+        <p class="note"><strong>For evaluation with synthetic data.</strong> Save to TEST can change real TEST schedules immediately when eligible. LIVE requires confirmation. Use a clean Windows profile without TAT.</p>
       </div>
       <fieldset class="gallery">
         <legend class="sr">Choose a screenshot. Open the image to see it full size.</legend>
@@ -102,7 +102,7 @@
       <div>
         <div class="eyebrow">How-to</div>
         <h2>Read the calendar</h2>
-        <p>New profiles check Economy Facts at startup for CPI and US jobs dates. In <a href="images/refresh.png">Refresh Calendar</a>, turn off automatic checks or enable the Federal Reserve and Cboe calendars. Upgrades keep your choices.</p>
+        <p>New profiles check Economy Facts at startup for CPI and US jobs dates. The app also checks GitHub for new stable and beta releases by default. Turn this off in About &amp; Sources. In <a href="images/refresh.png">Refresh Calendar</a>, turn off automatic checks or enable the Federal Reserve and Cboe calendars. Upgrades retain calendar preferences. After upgrading from 0.3.10, clear the GitHub checkbox once to opt out.</p>
         <p>Open <a href="images/about.png">About &amp; Sources</a> to see the version, providers and last successful updates. If a request fails, the last valid dates remain available. The offline calendar covers December 2026 through December 2027.</p>
       </div>
       <div>
@@ -129,7 +129,7 @@
         </details>
         <details>
           <summary>Does the app update TAT automatically?</summary>
-          <p>No. Edits save to a local draft. A save can write to a real database after review, write permission and exact instance confirmation. It is limited to future blackout dates in the confirmed period on all active trade schedules. The app preserves manual blackout dates, daily tasks and other fields. It removes only dates with verified app ownership. Stop if target or date ownership is ambiguous. Keep real TEST and LIVE data disconnected during evaluation. Compatibility and the effect on future scheduling are unverified.</p>
+          <p>No. Edits save to a local draft. An eligible Save to TEST applies changes immediately. Use Review dates for an optional preview. LIVE, source warnings, incomplete catalog coverage and legacy schedule selections require review and confirmation. It is limited to future blackout dates in the selected period on all active trade schedules. The app preserves manual blackout dates, daily tasks and other fields. It removes only dates with verified app ownership. Stop if target or date ownership is ambiguous. Keep real TEST and LIVE data disconnected during evaluation. Compatibility and the effect on future scheduling are unverified.</p>
         </details>
       </div>
     </section>
@@ -140,20 +140,20 @@
         <div class="paths">
           <div>
             <h3>Windows installer <span class="flag">Unsigned</span></h3>
-            <p><a class="download" href="https://github.com/mablass/tat-calendar-manager/releases/tag/v0.3.7">Get setup and SHA-256 on GitHub ↗</a></p>
+            <p><a class="download" href="https://github.com/mablass/tat-calendar-manager/releases/tag/v0.3.11">Get setup and SHA-256 on GitHub ↗</a></p>
             <p>For a setup you built or obtained from a trusted source, compare the full SHA-256 digest with the companion file before opening it. Both setup and the app are unsigned.</p>
-            <pre tabindex="0"><code>$setup = 'TAT-Calendar-Manager-Setup-0.3.7.exe'
+            <pre tabindex="0"><code>$setup = 'TAT-Calendar-Manager-Setup-0.3.11.exe'
 (Get-FileHash $setup -Algorithm SHA256).Hash
 Get-Content "$setup.sha256"</code></pre>
             <p>A match checks the bytes against the reference digest. Publisher authentication requires separate proof. Stop if the filename or digest differs, the source is uncertain or Windows blocks the file. Keep protections enabled.</p>
           </div>
           <div id="build">
             <h3>Build from source</h3>
-            <p><a class="download" href="https://github.com/mablass/tat-calendar-manager/releases/download/v0.3.7/TAT-Calendar-Manager-Source-0.3.7.zip">Download source ZIP · 0.3.7 ↓</a></p>
-            <p>Verify the ZIP against its <a href="https://github.com/mablass/tat-calendar-manager/releases/download/v0.3.7/TAT-Calendar-Manager-Source-0.3.7.zip.sha256">SHA-256 file</a>. Extract the complete 0.3.7 source tree to a short local path such as <code>C:\src</code>. Review the scripts, then run this in PowerShell from the repository root.</p>
+            <p><a class="download" href="https://github.com/mablass/tat-calendar-manager/releases/download/v0.3.11/TAT-Calendar-Manager-Source-0.3.11.zip">Download source ZIP · 0.3.11 ↓</a></p>
+            <p>Verify the ZIP against its <a href="https://github.com/mablass/tat-calendar-manager/releases/download/v0.3.11/TAT-Calendar-Manager-Source-0.3.11.zip.sha256">SHA-256 file</a>. Extract the complete 0.3.11 source tree to a short local path such as <code>C:\src</code>. Review the scripts, then run this in PowerShell from the repository root.</p>
             <pre tabindex="0"><code>.\scripts\check.ps1</code></pre>
             <p>This runs <code>.\desktop\Build.ps1 -SkipInstaller</code> to check the event catalog, build the app and run synthetic tests. After a successful run, find <code>build\desktop\TAT-Calendar-Manager.exe</code>.</p>
-            <p>To package your own unsigned setup, install Inno Setup 6 and run <code>.\desktop\Build.ps1</code> without the switch. Build outputs can differ between machines. <a href="https://github.com/mablass/tat-calendar-manager/blob/v0.3.7/INSTALL.md">Full installation guide</a></p>
+            <p>To package your own unsigned setup, install Inno Setup 6 and run <code>.\desktop\Build.ps1</code> without the switch. Build outputs can differ between machines. <a href="https://github.com/mablass/tat-calendar-manager/blob/v0.3.11/INSTALL.md">Full installation guide</a></p>
           </div>
         </div>
       </div>
@@ -168,7 +168,7 @@ Get-Content "$setup.sha256"</code></pre>
       <div>
         <h3>Privacy and data sources</h3>
         <p>This page uses local images and no analytics. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a> logs IP addresses for security.</p>
-        <p>The app keeps schedules and backups on your PC. Calendar providers receive your IP address and app version. <b>Work offline</b> skips the TAT read. Use <b>Refresh Calendar</b> to turn off startup downloads.</p>
+        <p>The app keeps schedules and backups on your PC. Enabled calendar providers and GitHub receive your IP address and app version. No TAT data is sent. <b>Work offline</b> skips the TAT read but does not stop network requests. Turn off calendar startup downloads in <b>Refresh Calendar</b> and GitHub checks in <b>About &amp; Sources</b>. Disconnect before first launch to prevent initial requests.</p>
         <p><a href="https://github.com/mablass/tat-calendar-manager/blob/main/docs/PRIVACY.md">Privacy details</a> · <a href="https://github.com/mablass/tat-calendar-manager/blob/main/docs/SOURCES.md">Provider terms</a> · <a href="https://github.com/mablass/tat-calendar-manager/blob/main/HOWTO.md">User guide</a></p>
       </div>
     </section>

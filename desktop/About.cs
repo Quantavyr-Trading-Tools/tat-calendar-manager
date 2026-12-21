@@ -56,6 +56,7 @@ namespace TatCalendar
                 "Version " + version + "  ·  Windows x64 beta  ·  Independent of Trade Automation Toolbox\n" +
                 "Plan blackout dates in New York time. Calendar updates never change TAT.", 645);
             ((Button)dialog.Window.FindName("Cancel")).Content = "Close";
+            AddAppUpdates(dialog);
             AboutSource(dialog, Feed.EconomyFacts, "CPI and US employment",
                 "Economy Facts publishes the Bureau of Labor Statistics (BLS) schedule. We use only the Consumer Price Index and Employment Situation dates.",
                 "https://economyfacts.us/calendar/sources");
