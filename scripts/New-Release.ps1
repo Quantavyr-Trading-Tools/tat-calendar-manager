@@ -22,9 +22,8 @@ $zip = Join-Path $stage "TAT-Calendar-Manager-Source-$v.zip"
 Invoke-ReleaseGit archive --format=zip --prefix=tat-calendar-manager/ "--output=$zip" $commit
 Expand-Archive -LiteralPath $zip -DestinationPath $work
 $src = Join-Path $work 'tat-calendar-manager'
-& "$src/scripts/CheckSecurity.ps1" -Archive
-& "$src/desktop/Build.ps1" -IsccPath $IsccPath -MeasureCoverage -BrowserModules "$root/build/site-tests/node_modules"
-& "$src/scripts/CheckRelease.ps1"
+& "$src/scripts/CheckSecurity.ps1" -DependenciesOnly
+& "$src/desktop/Build.ps1" -ReleaseArchive -IsccPath $IsccPath -MeasureCoverage -BrowserModules "$root/build/site-tests/node_modules"
 $setup = "TAT-Calendar-Manager-Setup-$v.exe"
 $bom = "TAT-Calendar-Manager-$v.cdx.json"
 $digests = foreach ($name in $setup,$bom,[IO.Path]::GetFileName($zip)) {

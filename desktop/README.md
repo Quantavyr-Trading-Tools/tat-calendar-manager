@@ -14,4 +14,4 @@ The Windows workflow builds and checks the installer on a fresh runner. It publi
 
 ## Release review
 
-After building on the release machine, run `.\scripts\CheckRelease.ps1` from the repository root. It compares release links and the eight website screenshots with the synthetic WPF renders. Review visual differences before replacing images. Fonts and themes on another machine may affect the comparison.
+The installer build runs `.\scripts\CheckRelease.ps1` automatically. On the local release machine it compares release links and the eight website screenshots with the synthetic WPF renders. Review visual differences before replacing images. Fonts and themes on another machine may affect the comparison.

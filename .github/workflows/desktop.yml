@@ -17,9 +17,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Audit dependencies, source rules and workflow pins
+      - name: Audit locked dependencies
         shell: pwsh
-        run: .\scripts\CheckSecurity.ps1
+        run: .\scripts\CheckSecurity.ps1 -DependenciesOnly
       - name: Prepare locked Edge test dependencies
         shell: pwsh
         run: |
@@ -32,7 +32,7 @@ jobs:
       - name: Install Inno Setup 6
         shell: pwsh
         run: choco install innosetup --yes --no-progress --version=6.7.1
-      - name: Check site in Edge and verify desktop app, inventory and installer
+      - name: Check source, workflow pins, site in Edge, desktop app, inventory and installer
         shell: pwsh
         run: .\desktop\Build.ps1 -MeasureCoverage
       - name: Install, update and uninstall without launching TAT
