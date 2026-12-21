@@ -207,9 +207,13 @@ namespace TatCalendar
 #if CHECK_UI
                         if (CommitCheckpoint != null) CommitCheckpoint(false);
 #endif
-                        CheckPeriod(selection.Keys, end);
-                        commitAttempted = true;
-                        db.Exec("COMMIT");
+                        using (ledger.HoldPrepared(pending))
+                        {
+                            TargetDb.CheckWriter();
+                            CheckPeriod(selection.Keys, end);
+                            commitAttempted = true;
+                            db.Exec("COMMIT");
+                        }
 #if CHECK_UI
                         if (CommitCheckpoint != null) CommitCheckpoint(true);
 #endif

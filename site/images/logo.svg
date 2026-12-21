@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="TAT Calendar Manager">
+  <rect width="64" height="64" rx="13" fill="#255bdb"/>
+  <g stroke="white" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13 16h38v35H13zM13 26h38M23 11v9M41 11v9"/>
+    <path d="m24 38 6 5 10-10" stroke="#bfe0ff" stroke-width="4.5"/>
+  </g>
+</svg>

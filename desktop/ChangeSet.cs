@@ -34,6 +34,11 @@ namespace TatCalendar
                 Block = "Local plan only. Connect to TAT to compare and apply these dates.";
                 return;
             }
+            if (!draft.MatchesInstance(source.TargetDb))
+            {
+                Block = "This plan belongs to another instance. Reopen Calendar Manager and review the plan.";
+                return;
+            }
 
             foreach (var row in source.Rows)
             {

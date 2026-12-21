@@ -47,9 +47,14 @@ namespace TatCalendar
         string CheckFile { get { return Path.Combine(local, "TAT Calendar Manager", "check-app-updates"); } }
         bool AppChecksEnabled()
         {
-            try { return File.ReadAllText(CheckFile).Trim() == "enabled"; }
+            try
+            {
+                Target.CheckPath(CheckFile);
+                return File.ReadAllText(CheckFile).Trim() == "enabled";
+            }
             catch (FileNotFoundException) { return true; }
             catch (DirectoryNotFoundException) { return true; }
+            catch (InvalidDataException) { return false; }
             catch (IOException) { return false; }
             catch (UnauthorizedAccessException) { return false; }
         }
@@ -111,8 +116,7 @@ namespace TatCalendar
             {
                 try
                 {
-                    Directory.CreateDirectory(Path.GetDirectoryName(CheckFile));
-                    File.WriteAllText(CheckFile, option.IsChecked == true ? "enabled" : "disabled");
+                    CalendarUpdates.WriteSetting(CheckFile, option.IsChecked == true ? "enabled" : "disabled");
                     status.Text = "Saved for the next start. No automatic installation.";
                 }
                 catch (Exception)

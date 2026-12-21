@@ -125,7 +125,8 @@ namespace TatCalendar
             // Never assume an older, interrupted or partly deleted state is a new installation.
             Target.Require(!Directory.EnumerateFiles(folder, "*.pending").Any() &&
                 !Directory.EnumerateFiles(folder, oldPattern).Any(), Damaged);
-            if (File.Exists(path)) return File.ReadAllText(path);
+            try { return File.ReadAllText(path); }
+            catch (FileNotFoundException) { }
             Target.Require(!Directory.EnumerateFiles(folder, "*.db3.bak").Any(), Damaged);
             return null;
         }
@@ -146,6 +147,19 @@ namespace TatCalendar
         internal string Prepare(string baseline, List<Template> before, List<Template> after)
         {
             return Write(baseline, Snapshot(before) + "\n" + Snapshot(after));
+        }
+
+        // Keep the recovery record readable and prevent replacement through COMMIT.
+        internal IDisposable HoldPrepared(string pending)
+        {
+            Target.CheckPath(path);
+            var guard = File.Open(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+            try
+            {
+                Target.Require(Load() == pending, Damaged);
+                return guard;
+            }
+            catch { guard.Dispose(); throw; }
         }
 
         internal void Confirm(string pending, List<Template> after)

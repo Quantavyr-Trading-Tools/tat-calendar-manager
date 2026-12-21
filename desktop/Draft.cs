@@ -39,6 +39,10 @@ namespace TatCalendar
             }
         }
         internal bool Persistent { get { return path != null && !saveFailed; } }
+        internal bool MatchesInstance(Target target)
+        {
+            return instance == null || instance == (target.Live ? "live" : "test");
+        }
         internal bool HasSavedDraft { get { return original != null; } }
 
         internal static int RuleCount { get { return defaults.Count; } }

@@ -1,5 +1,6 @@
 param(
     [switch]$SkipInstaller,
+    [switch]$MeasureCoverage,
     [string]$IsccPath
 )
 
@@ -43,20 +44,31 @@ $references = @(
     (Join-Path $framework 'System.Runtime.Serialization.dll'),
     (Join-Path $framework 'System.Xaml.dll')
 )
-$common = @('/nologo','/platform:x64','/codepage:65001',"/win32icon:$iconPath",
+$common = @('/nologo','/warnaserror+','/platform:x64','/codepage:65001',"/win32icon:$iconPath",
     "/resource:$repoRoot/LICENSE,LICENSE",
     "/resource:$PSScriptRoot/Main.xaml,Main.xaml", "/resource:$PSScriptRoot/termine.txt,termine.txt")
 foreach ($reference in $references) { $common += "/reference:$reference" }
 & $compiler $common /target:winexe /optimize+ /main:TatCalendar.Program "/out:$app" $sources
 if ($LASTEXITCODE -ne 0) { throw "App compilation failed (Exitcode $LASTEXITCODE)." }
 
+if ($MeasureCoverage) {
+    . (Join-Path $repoRoot 'scripts/Coverage.ps1')
+    $sources = @(New-CoverageSources $sources $buildDir)
+}
 $testSources = @($sources) + @(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'tests') -Filter '*.cs' -File -ErrorAction SilentlyContinue | Sort-Object Name | ForEach-Object { $_.FullName })
 if ($testSources.Count -le $sources.Count) { throw 'No desktop tests found.' }
 $testExe = Join-Path $buildDir 'TAT-Calendar-Manager.Tests.exe'
 & $compiler $common /target:exe /define:CHECK_UI /main:TatCalendar.Tests "/out:$testExe" $testSources
 if ($LASTEXITCODE -ne 0) { throw "Test compilation failed (Exitcode $LASTEXITCODE)." }
-& $testExe
-if ($LASTEXITCODE -ne 0) { throw "Desktop tests failed (Exitcode $LASTEXITCODE)." }
+if ($MeasureCoverage) {
+    $run = Start-Process -FilePath $testExe -PassThru -Wait -WindowStyle Hidden -RedirectStandardOutput (Join-Path $buildDir 'test-output.txt') -RedirectStandardError (Join-Path $buildDir 'test-errors.txt')
+    Get-Content (Join-Path $buildDir 'test-output.txt')
+    if ($run.ExitCode) { throw (Get-Content (Join-Path $buildDir 'test-errors.txt') -Raw) }
+    Write-CoverageResult $buildDir $run.Id
+} else {
+    & $testExe
+    if ($LASTEXITCODE -ne 0) { throw "Desktop tests failed (Exitcode $LASTEXITCODE)." }
+}
 
 if ($SkipInstaller) {
     Write-Host "App and test build completed: $buildDir"

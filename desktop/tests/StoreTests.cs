@@ -180,6 +180,7 @@ namespace TatCalendar
                 CheckDailyTasks(Path.Combine(root, "DailyTasks"));
 #if CHECK_UI
                 CheckRecovery(Path.Combine(root, "Recovery"));
+                CheckStorageFaults(Path.Combine(root, "Faults"));
                 CheckExpired(Path.Combine(root, "Expired"));
                 CheckDraft(Path.Combine(root, "Draft"));
                 CheckCalendarFeeds(Path.Combine(root, "Feeds"));

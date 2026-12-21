@@ -1,6 +1,6 @@
 # Plan and review blackout dates
 
-[Quickstart](README.md#quickstart) · [Safety and recovery](SECURITY.md)
+[Quickstart](README.md#quickstart) · [TEST and LIVE FAQ](docs/FAQ.md) · [Safety and recovery](SECURITY.md)
 
 Use **TEST** in a clean Windows profile without TAT. Choose **Work offline** if prompted. The screenshots use synthetic data and show separate examples.
 

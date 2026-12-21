@@ -4,7 +4,7 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $binary = Join-Path $root 'build/desktop/TAT-Calendar-Manager.exe'
 $version = ([version](Get-Item -LiteralPath $binary).VersionInfo.FileVersion).ToString(3)
-foreach ($file in 'README.md','INSTALL.md','site/index.html','SECURITY.md','docs/SOURCES.md','CHANGELOG.md') {
+foreach ($file in 'README.md','INSTALL.md','site/index.html','SECURITY.md','docs/SOURCES.md','CHANGELOG.md','site/images/badge-version.svg','docs/RELEASE-NOTES.md') {
     $text = Get-Content -LiteralPath (Join-Path $root $file) -Raw -Encoding UTF8
     if (!$text.Contains($version)) { throw "Missing $version in $file" }
     if ($file -in 'README.md','INSTALL.md','site/index.html') {

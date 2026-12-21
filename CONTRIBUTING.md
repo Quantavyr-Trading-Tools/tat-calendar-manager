@@ -4,6 +4,8 @@ Use a clean Windows profile and synthetic examples. Keep real TAT files, broker 
 
 For a **bug**, include the app version, Windows version, minimal steps and the expected and observed behavior. For a **calendar correction**, include the release, category, old and proposed New York dates, official public source and revision date. Specify the product and session when applicable.
 
+See the [developer guide](docs/DEVELOPMENT.md) for the code layout and local verification, and the [code of conduct](CODE_OF_CONDUCT.md) for participation in project discussions.
+
 ## Before opening a pull request
 
 - Keep changes focused and explain the behavior change. Cover any new regression case with synthetic data.

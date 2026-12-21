@@ -22,7 +22,8 @@ namespace TatCalendar
         static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
         static readonly UTF8Encoding Utf8 = new UTF8Encoding(false, true);
         readonly string folder;
-        readonly string[] revisions = new string[3];
+        const int CacheLimit = 16 * 1024, RecoveryLimit = 1024 * 1024;
+        readonly CacheFile[] revisions = new CacheFile[3];
         readonly CalendarFeed[] feeds = new CalendarFeed[3];
         readonly DateTime[] stamps = new DateTime[3];
         readonly string[] faults = new string[3];
@@ -47,7 +48,7 @@ namespace TatCalendar
             folder = Path.Combine(local, "TAT Calendar Manager", "Calendar");
             try
             {
-                string settings = Read("settings");
+                string settings = Text(Read("settings"));
                 if (settings == null) Automatic = true;
                 else if (settings.Length == 4 && settings.All(c => c == '0' || c == '1'))
                 {
@@ -61,10 +62,17 @@ namespace TatCalendar
                 int i = (int)source;
                 try
                 {
-                    string value = revisions[i] = Read(CacheName(source));
+                    revisions[i] = Read(CacheName(source));
+                    string value = Text(revisions[i]);
                     if (value != null) feeds[i] = Decode(value, source, out stamps[i]);
                 }
-                catch (Exception) { broken[i] = true; faults[i] = "Unreadable cache"; }
+                catch (Exception)
+                {
+                    broken[i] = true;
+                    faults[i] = revisions[i] != null ? "Unreadable cache" :
+                        @"Close the app. Check access to %LOCALAPPDATA%\TAT Calendar Manager\Calendar\" +
+                        CacheName(source) + ".txt. Move files over 1 MiB aside, restart and refresh.";
+                }
             }
         }
 
@@ -134,7 +142,7 @@ namespace TatCalendar
             Parallel.ForEach(Sources, source =>
             {
                 int i = (int)source;
-                if (!Enabled[i]) return;
+                if (!Enabled[i] || (broken[i] && revisions[i] == null)) return;
                 try
                 {
                     var old = feeds[i];
@@ -152,7 +160,7 @@ namespace TatCalendar
                 }
                 catch (Exception) { faults[i] = "Download rejected"; }
             });
-            using (HoldCurrent(true))
+            using (HoldCurrent(fresh))
             {
                 foreach (var data in fresh.Where(f => f != null))
                 {
@@ -161,11 +169,12 @@ namespace TatCalendar
                     string value = Encode(data, stamp);
                     try
                     {
+                        var revision = new CacheFile(Utf8.GetBytes(value));
                         Write(CacheName(data.Source), value);
                         if (data.Source == Feed.EconomyFacts) legacyBls = false;
                         feeds[i] = data;
                         stamps[i] = stamp;
-                        revisions[i] = value;
+                        revisions[i] = revision;
                         broken[i] = false;
                         faults[i] = null;
                     }
@@ -209,24 +218,76 @@ namespace TatCalendar
             return data;
         }
 
-        string Read(string name)
+        // Never decode more than 16 KiB. For recovery only, fingerprint a
+        // bounded oversized file so a later refresh can detect a changed tail.
+        sealed class CacheFile
+        {
+            internal readonly byte[] Content;
+            readonly byte[] oversizedDigest;
+
+            internal CacheFile(byte[] bytes)
+            {
+                if (bytes.Length > CacheLimit) throw new InvalidDataException();
+                Content = bytes;
+            }
+
+            internal CacheFile(Stream file)
+            {
+                if (file.Length > RecoveryLimit) throw new InvalidDataException();
+                using (var sha = SHA256.Create()) oversizedDigest = sha.ComputeHash(file);
+            }
+
+            internal bool Matches(CacheFile other)
+            {
+                return other != null && (Content == null
+                    ? other.Content == null && oversizedDigest.SequenceEqual(other.oversizedDigest)
+                    : other.Content != null && Content.SequenceEqual(other.Content));
+            }
+        }
+
+        CacheFile Read(string name)
         {
             var path = Path.Combine(folder, name + ".txt");
             Target.CheckPath(path);
-            if (!File.Exists(path)) return null;
-            if (new FileInfo(path).Length > 16384) throw new InvalidDataException();
-            return File.ReadAllText(path, Utf8);
+            try
+            {
+                using (var file = new BinaryReader(File.OpenRead(path)))
+                {
+                    if (file.BaseStream.Length > CacheLimit) return new CacheFile(file.BaseStream);
+                    return new CacheFile(file.ReadBytes(CacheLimit + 1));
+                }
+            }
+            catch (FileNotFoundException) { return null; }
+            catch (DirectoryNotFoundException) { return null; }
+        }
+
+        static string Text(CacheFile value)
+        {
+            if (value == null) return null;
+            if (value.Content == null) throw new InvalidDataException();
+            using (var reader = new StreamReader(new MemoryStream(value.Content), Utf8))
+                return reader.ReadToEnd();
         }
 
         void Write(string name, string content)
         {
-            var path = Path.Combine(folder, name + ".txt");
+            WriteSetting(Path.Combine(folder, name + ".txt"), content);
+        }
+
+        internal static void WriteSetting(string path, string content)
+        {
+            Target.CheckPath(path);
+            Directory.CreateDirectory(Path.GetDirectoryName(path));
             Target.CheckPath(path);
             string temp = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
             try
             {
                 using (var file = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
-                using (var writer = new StreamWriter(file, Utf8)) writer.Write(content);
+                {
+                    byte[] data = Utf8.GetBytes(content);
+                    file.Write(data, 0, data.Length);
+                    file.Flush(true);
+                }
                 if (File.Exists(path)) File.Replace(temp, path, null);
                 else File.Move(temp, path);
             }
@@ -241,16 +302,28 @@ namespace TatCalendar
             return File.Open(path, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
         }
 
-        internal IDisposable HoldCurrent(bool updating = false)
+        internal IDisposable HoldCurrent()
         {
-            Target.Require(updating || !Damaged,
+            return HoldCurrent(null);
+        }
+
+        IDisposable HoldCurrent(CalendarFeed[] fresh)
+        {
+            Target.Require(fresh != null || !Damaged,
                 "A calendar cache is damaged. Refresh the affected source and review again before saving.");
             var guard = Lock();
             try
             {
                 foreach (var source in Sources)
-                    Target.Require(Read(CacheName(source)) == revisions[(int)source],
+                {
+                    // Refresh replaces only successful downloads. A TAT save
+                    // still verifies every source, including disabled ones.
+                    if (fresh != null && fresh[(int)source] == null) continue;
+                    var current = Read(CacheName(source));
+                    var expected = revisions[(int)source];
+                    Target.Require(current == null ? expected == null : current.Matches(expected),
                         "Calendar data changed in another window. Restart and review again.");
+                }
                 return guard;
             }
             catch { guard.Dispose(); throw; }

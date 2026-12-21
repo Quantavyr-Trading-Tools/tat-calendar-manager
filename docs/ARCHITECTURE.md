@@ -1,5 +1,23 @@
 # Windows desktop architecture
 
+The WPF application combines a local calendar draft with a permissioned read of the selected TAT instance. A save is a separate action with its own validation and verification.
+
+```mermaid
+flowchart TD
+    Catalog["Bundled calendar"] --> Plan["Local plan for the selected instance"]
+    Sources["Validated calendar refresh"] --> Plan
+    Draft["Separate TEST or LIVE draft"] --> Plan
+    Database["Selected local TAT database"] --> Read["Approved read"]
+    Read --> Compare["Compare active trade schedules"]
+    Plan --> Compare
+    Compare --> Save["Explicit save with instance-specific checks"]
+    Save --> Backup["Recheck target, scope and tasks, then verify backup"]
+    Backup --> Write["Update eligible future blackout dates"]
+    Write --> Verify["Verify result and reconcile ownership ledger"]
+```
+
+[Developer guide](DEVELOPMENT.md) · [TEST and LIVE FAQ](FAQ.md) · [Safety and recovery](../SECURITY.md)
+
 ## Calendar and drafts
 
 The per-user app uses C#, WPF and Windows SQLite. `Calendar.cs` loads the offline event catalog and applies validated intervals by source. `MarketDays.cs` calculates standard US options sessions. `Draft.cs` stores independent TEST and LIVE drafts with rules, day overrides and a save period of 30, 90, 180 or 365 days. Older drafts read as 90 days. The next local edit writes draft format 2.

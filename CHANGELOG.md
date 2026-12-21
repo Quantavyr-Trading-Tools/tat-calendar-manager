@@ -2,6 +2,10 @@
 
 ## 0.3.11 · Windows x64 beta
 
+- Recheck the writer and lock the prepared ownership record through the database commit. Reject drafts bound to the wrong instance.
+- Save the app update preference atomically. Check malformed calendar caches before replacing them.
+- Explore the local walkthrough, FAQ and developer guide. Release builds include a separate CycloneDX dependency inventory.
+
 - **Check GitHub for updates at startup** is now on by default, including after upgrading from 0.3.10. Clear it in **About & Sources** to save an opt-out across launches.
 - The startup check considers stable and beta releases among the first 30 public releases on GitHub. If a newer release has a version tag such as v0.3.11, the sidebar links to the highest available version. Download and installation are manual.
 

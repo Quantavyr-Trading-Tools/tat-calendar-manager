@@ -158,7 +158,65 @@ namespace TatCalendar
             int calls = 0;
             corrupt.Refresh(Today, s => { Interlocked.Increment(ref calls); return s == Feed.Cboe ? csv : ""; });
             using (corrupt.HoldCurrent()) Assert(calls == 1 && !corrupt.Warning, "Cboe-only refresh repairs cache");
+            var cachePath = Path.Combine(folder, "Cboe.txt");
+            File.WriteAllBytes(cachePath, new byte[] { 0xc3, 0x28 });
+            var malformed = new CalendarUpdates(root);
+            Assert(malformed.Damaged && malformed.Warning, "Invalid UTF-8 marks the cache as damaged");
+            Block(() => { using (malformed.HoldCurrent()) { } }, "Unreadable bytes prevent saving");
+            File.WriteAllBytes(cachePath, new byte[] { 0xc3, 0x29 });
+            Block(() => malformed.Refresh(Today, FeedFixture), "Do not repair a different damaged revision");
+            malformed = new CalendarUpdates(root);
+            malformed.Refresh(Today, FeedFixture);
+            using (malformed.HoldCurrent())
+                Assert(!malformed.Damaged && !new CalendarUpdates(root).Damaged, "Refresh repairs invalid UTF-8");
+            File.Delete(settingsPath);
+            Directory.CreateDirectory(settingsPath);
+            Assert(!new CalendarUpdates(root).Automatic, "Unreadable settings do not enable automatic downloads");
+            CheckOversizedCache(Path.Combine(root, "Size"));
             Assert(before.SequenceEqual(managers.Select(m => Values(m.Database))), "No TAT changes on refresh");
+        }
+
+        static void CheckOversizedCache(string root)
+        {
+            var folder = Path.Combine(root, "TAT Calendar Manager", "Calendar");
+            Directory.CreateDirectory(folder);
+            string path = Path.Combine(folder, "Cboe.txt");
+            new CalendarUpdates(root).Configure(false, new[] { false, false, true });
+            foreach (int size in new[] { 16385, 1024 * 1024 })
+            {
+                var bytes = new byte[size];
+                File.WriteAllBytes(path, bytes);
+                var stale = new CalendarUpdates(root);
+                Assert(stale.Damaged && !stale.HasCache, "Oversized cache cannot supply dates");
+                Block(() => { using (stale.HoldCurrent()) { } }, "Oversized cache blocks saving to TAT");
+                bytes[size - 1] = 1;
+                File.WriteAllBytes(path, bytes);
+                Block(() => stale.Refresh(Today, FeedFixture), "Detect a changed tail outside the decoding limit");
+                Assert(File.ReadAllBytes(path).SequenceEqual(bytes), "Stale refresh preserves the new revision");
+                var repair = new CalendarUpdates(root);
+                repair.Refresh(Today, FeedFixture);
+                using (repair.HoldCurrent())
+                    Assert(!repair.Warning && !new CalendarUpdates(root).Damaged && new FileInfo(path).Length <= 16384,
+                        "Refresh repairs a bounded oversized revision");
+            }
+
+            var huge = new byte[1024 * 1024 + 1];
+            File.WriteAllBytes(path, huge);
+            var limited = new CalendarUpdates(root);
+            limited.Configure(false, new[] { false, true, true });
+            int calls = 0;
+            limited.Refresh(Today, source => { Interlocked.Increment(ref calls); return FeedFixture(source); });
+            Assert(calls == 1 && limited.Status(Feed.EconomyFacts).Contains("Last success") &&
+                File.Exists(Path.Combine(folder, "Bls.txt")), "One blocked source does not prevent other updates");
+            Assert(limited.Damaged && limited.Status(Feed.Cboe).Contains("Cboe.txt") &&
+                limited.Status(Feed.Cboe).Contains("1 MiB") && File.ReadAllBytes(path).SequenceEqual(huge),
+                "Very large files remain untouched with explicit recovery instructions");
+            Block(() => { using (limited.HoldCurrent()) { } }, "Repair required before TAT saves");
+            File.Move(path, path + ".old");
+            var restarted = new CalendarUpdates(root);
+            restarted.Refresh(Today, FeedFixture);
+            using (restarted.HoldCurrent())
+                Assert(!restarted.Damaged && !restarted.Warning, "Moving the excessive file aside allows recovery");
         }
 
         static void CheckAppReleases()
@@ -287,6 +345,16 @@ namespace TatCalendar
                 {
                     SeeUi(dialog, "Download rejected");
                     Assert(Ui<CheckBox>(dialog, "CheckAppUpdates").IsChecked == false, "Opt-out remains visible after restart");
+                    string setting = Path.Combine(root, "TAT Calendar Manager", "check-app-updates");
+                    using (File.OpenRead(setting))
+                    {
+                        var option = Ui<CheckBox>(dialog, "CheckAppUpdates");
+                        option.IsChecked = true;
+                        ClickUi(option);
+                        Assert(option.IsChecked == false && File.ReadAllText(setting) == "disabled",
+                            "Failed replacement preserves the previous GitHub preference");
+                        SeeUi(dialog, "Could not save this setting");
+                    }
                     SeeUi(dialog, "Last success");
                     CancelUi(dialog);
                 }));

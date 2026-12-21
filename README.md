@@ -1,5 +1,9 @@
 # TAT Calendar Manager
 
+![TAT Calendar Manager for Windows](site/images/social.png)
+
+[![Version 0.3.11 beta](site/images/badge-version.svg)](CHANGELOG.md) [![License MIT](site/images/badge-license.svg)](LICENSE) [![Platform Windows x64](site/images/badge-platform.svg)](INSTALL.md) [![Build Windows workflow](site/images/badge-build.svg)](.github/workflows/desktop.yml)
+
 Plan blackout dates for Trade Automation Toolbox on Windows. The desktop app combines market holidays, Federal Reserve meetings and economic releases in one calendar. Set rules by event category, make exceptions for individual days and review the plan offline.
 
 **[Windows x64 beta 0.3.11 · Unsigned setup and SHA-256](https://github.com/mablass/tat-calendar-manager/releases/tag/v0.3.11)** · [Source ZIP](https://github.com/mablass/tat-calendar-manager/releases/download/v0.3.11/TAT-Calendar-Manager-Source-0.3.11.zip) · [Project page](https://mablass.github.io/tat-calendar-manager/)
@@ -8,7 +12,7 @@ The app reads the selected local TAT database with your permission. Review chang
 
 **Beta safety.** Evaluate with synthetic data in a clean Windows profile without TAT. **Save to TEST** can update real TEST schedules in one click. Use **Review dates** to inspect changes first. LIVE requires explicit confirmation. Compatibility with real TAT databases and the effect on future scheduling are unverified.
 
-[Installation and self-build](INSTALL.md) · [User guide](HOWTO.md) · [Safety and recovery](SECURITY.md) · [Windows changelog](CHANGELOG.md)
+[Installation and self-build](INSTALL.md) · [User guide](HOWTO.md) · [FAQ](docs/FAQ.md) · [Safety and recovery](SECURITY.md)
 
 ![Upcoming Events in an offline TEST draft showing a shortened session and two market holidays](site/images/events.png)
 
@@ -30,7 +34,9 @@ The app filters the Bureau of Labor Statistics release calendar via [Economy Fac
 
 [Monthly calendar](site/images/calendar.png) · [Trading rules](site/images/rules.png) · [Offline plan](site/images/plan.png) · [Synthetic schedule review](site/images/review.png)
 
-## Support and licensing
+## Development and support
+
+[Developer guide](docs/DEVELOPMENT.md) · [Architecture](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md) · [Windows changelog](CHANGELOG.md) · [Code of conduct](CODE_OF_CONDUCT.md)
 
 [Report a bug or calendar correction](https://github.com/mablass/tat-calendar-manager/issues/new/choose) using [synthetic examples](CONTRIBUTING.md). Use [private reporting](SECURITY.md#report-a-vulnerability) for security issues. [Privacy](docs/PRIVACY.md)
 
