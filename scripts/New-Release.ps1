@@ -10,6 +10,7 @@ function Invoke-ReleaseGit {
 if (Invoke-ReleaseGit status --porcelain --untracked-files=all) { throw 'Commit or set aside local changes first.' }
 $commit = Invoke-ReleaseGit rev-parse HEAD
 & "$PSScriptRoot/CheckReleaseSecurity.ps1" -Commit $commit
+if ($env:GITHUB_ACTIONS -eq 'true') { $env:GH_TOKEN = $null }
 $info = Invoke-ReleaseGit show "HEAD:desktop/AssemblyInfo.cs"
 if (($info -join ' ') -notmatch 'AssemblyFileVersion\("(\d+\.\d+\.\d+)\.0"\)') { throw 'Unknown version' }
 $v = $Matches[1]
