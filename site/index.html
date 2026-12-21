@@ -5,6 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TAT Calendar Manager 0.3.12 · Quantavyr Trading Tools</title>
   <meta name="description" content="Plan Trade Automation Toolbox blackout dates on Windows. Set rules for market events, make exceptions and preview future dates offline.">
+  <link rel="canonical" href="https://quantavyr-trading-tools.github.io/tat-calendar-manager/">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "TAT Calendar Manager",
+      "operatingSystem": "Windows 10 or 11 (x64)",
+      "applicationCategory": "BusinessApplication",
+      "softwareVersion": "0.3.12",
+      "url": "https://quantavyr-trading-tools.github.io/tat-calendar-manager/",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    }
+  </script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Quantavyr Trading Tools">
   <meta property="og:title" content="TAT Calendar Manager 0.3.12 · Quantavyr Trading Tools">
@@ -41,13 +54,13 @@
       <div class="wrap hero-grid">
         <div class="intro">
           <p class="eyebrow">Quantavyr Trading Tools · Windows x64 · Beta 0.3.12</p>
-          <h1>Choose days <em>to skip trading.</em></h1>
-          <p class="lead">Plan blackout dates for Trade Automation Toolbox (TAT). Skip Fed meeting days across your schedules or make an exception for just one strategy.</p>
+          <h1>One calendar <em>for your TAT strategies.</em></h1>
+          <p class="lead">Set blackout dates once for all your Trade Automation Toolbox (TAT) schedules. Skip Fed decisions across the board and block inflation reports only for the strategies you choose.</p>
           <div class="actions">
             <a class="button primary" href="#demo">Try the demo <span aria-hidden="true">↓</span></a>
             <a class="button secondary" href="#install">Windows download</a>
           </div>
-          <p class="note"><strong>Already using TAT?</strong> Start with the browser demo. It shows sample schedules without connecting to TAT. <a href="#safety">Before installing the beta</a></p>
+          <p class="note"><strong>Already using TAT?</strong> Start with the browser demo. It uses sample schedules. Install this unsigned beta only in a separate Windows account without TAT. <a href="#safety">Before installing the beta</a></p>
         </div>
         <figure class="hero-shot">
           <a class="shot-link" href="images/events.png">
@@ -64,7 +77,30 @@
     <section class="section wrap" id="demo" aria-labelledby="demo-heading">
       <div class="section-heading">
         <h2 id="demo-heading">From rules to a plan</h2>
-        <p>Pick a step or press Play walkthrough. These are sample screens. You can leave TAT open. Nothing will change on your PC.</p>
+        <p id="sample-intro" hidden>Two sample strategies use separate schedules. Change a rule and compare their plans. This demo runs in your browser without connecting to TAT or saving your choices.</p>
+      </div>
+      <div id="sample" hidden>
+        <fieldset>
+          <legend>January 2027 · Sample rules</legend>
+          <label><input type="checkbox" id="fed" checked> Skip the Fed decision for both strategies</label>
+          <label><input type="checkbox" id="cpi"> Skip the CPI report for Strategy A only</label>
+          <button type="button" class="button secondary" id="reset-plan">Reset example</button>
+        </fieldset>
+        <div>
+          <table>
+            <caption>Planned blackout dates</caption>
+            <thead><tr><th scope="col">Event</th><th scope="col">Strategy A</th><th scope="col">Strategy B</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Jan 13 · CPI</th><td id="a-cpi"></td><td>Normal</td></tr>
+              <tr><th scope="row">Jan 27 · Fed</th><td id="a-fed"></td><td id="b-fed"></td></tr>
+            </tbody>
+          </table>
+          <p role="status" id="plan-summary"></p>
+        </div>
+      </div>
+      <div class="section-heading">
+        <h3>Walkthrough of the Windows app</h3>
+        <p>These screenshots show a separate example with six blackout dates. Choose a step or play the walkthrough.</p>
       </div>
       <div class="demo" data-demo>
         <div class="demo-controls" hidden>
@@ -95,7 +131,7 @@
           <figure class="demo-step" id="step-calendar">
             <figcaption>
               <h3>2. Make an exception for one day</h3>
-              <p>In <strong>Calendar</strong>, select a date inside the save period to change the decision. In this example, a <strong>Normal</strong> override removes January 27 from the local blackout plan even though it has an FOMC rate decision.</p>
+              <p>In <strong>Calendar</strong>, select a date inside the save period to change the decision. Changing January 27 to <strong>Normal</strong> reduces the plan from six dates to five. Choose <strong>Reset Override</strong> to restore the Fed rule and all six dates before the next step.</p>
             </figcaption>
             <a class="shot-link" href="images/calendar.png">
               <img class="screenshot" src="images/calendar.png" width="1366" height="768" loading="lazy" alt="January 2027 calendar with market holidays and a yellow manual override on January 27.">
@@ -105,7 +141,7 @@
           <figure class="demo-step" id="step-plan">
             <figcaption>
               <h3>3. Inspect the offline draft</h3>
-              <p>Choose <strong>View dates</strong> to open <strong>Local Calendar Preview</strong>. It lists the blackout dates in your save period and works without a TAT read.</p>
+              <p>Choose <strong>View dates</strong> to open <strong>Local Calendar Preview</strong>. After the reset, January 27 is back in the six planned dates. This preview works without reading TAT.</p>
             </figcaption>
             <a class="shot-link" href="images/plan.png">
               <img class="screenshot" src="images/plan.png" width="1366" height="768" loading="lazy" alt="Local Calendar Preview lists six planned blackout dates in an offline TEST draft.">
@@ -152,7 +188,7 @@
     <section class="section wrap" id="safety" aria-labelledby="safety-heading">
       <div class="section-heading">
         <h2 id="safety-heading">What changes in TAT?</h2>
-        <p>Editing the calendar changes your draft only. A separate save can change real schedules. We have not verified this beta with real TAT data. Keep both TEST and LIVE disconnected.</p>
+        <p>Editing the calendar changes your draft only. A separate save can change real schedules. Keep both TEST and LIVE disconnected during practice.</p>
       </div>
       <div class="boundary-grid">
         <article class="boundary test">
@@ -176,7 +212,7 @@
         <div class="faq">
           <details>
             <summary>Do I need to close TAT or leave Calendar Manager running?</summary>
-            <p>You can leave TAT open for this browser demo. Calendar Manager saves your draft on your PC, so you can close it after planning. Closing it does not undo dates already saved to TAT. We have not verified how a running TAT handles external changes.</p>
+            <p>You can leave TAT open for this browser demo. Calendar Manager saves your draft on your PC, so you can close it after planning. Closing it does not undo dates already saved to TAT. Seeing a date in Schedules does not confirm when TAT will apply it.</p>
           </details>
           <details>
             <summary>Will Calendar Manager find my TAT installation?</summary>
@@ -225,12 +261,13 @@
         <div class="section-heading">
           <h2 id="install-heading">Download for Windows</h2>
           <p>Free beta 0.3.12 for 64-bit Windows 10 or 11. Use a separate Windows account without TAT. If that’s not possible, <a href="#demo">try the demo instead</a>.</p>
+          <p class="risk"><strong>Use at your own risk.</strong> Saving to TEST or LIVE writes directly to the selected TAT database. Incorrect dates can affect trading and cause financial loss. Try the demo first, then practice offline with sample data. Before any database write, verify your backup and review every affected schedule. Never rely on a saved date alone to prevent a trade. This beta comes without warranty. <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/v0.3.12/LICENSE">MIT license and liability terms</a></p>
         </div>
         <div class="package-grid">
           <article class="package">
             <h3>1. Download both files <span class="flag">Unsigned</span></h3>
             <p>Save both files in Downloads. Keep their original names and leave the installer closed for now.</p>
-            <a class="button primary" href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-Setup-0.3.12.exe">Download for Windows ↓</a>
+            <a id="setup-download" class="button primary" href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-Setup-0.3.12.exe">Download for Windows ↓</a>
             <p><a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-Setup-0.3.12.exe.sha256">Download verification file (.sha256)</a></p>
             <p>If the small file opens as text, save it with its original name. Both files are also on the <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/tag/v0.3.12">GitHub release page</a>.</p>
             <p><strong>Windows may show an unknown publisher.</strong> If Windows blocks setup or you are unsure, stop. Keep Windows protections enabled.</p>
@@ -313,6 +350,7 @@
     <section class="section wrap split contact">
       <div>
         <h2>About the project</h2>
+        <p><strong>Why we built it</strong> · Entering the same holidays across multiple schedules makes it easy to miss one. This free, open-source project brings them into one calendar while keeping strategy exceptions visible.</p>
         <p>A <a href="https://github.com/Quantavyr-Trading-Tools">Quantavyr Trading Tools</a> project maintained by <a href="https://github.com/mablass">mablass</a>.</p>
       </div>
       <div>
@@ -331,6 +369,11 @@
     <a href="#top">Back to top ↑</a>
   </footer>
 
+  <dialog id="zoom" aria-label="Full-size screenshot">
+    <form method="dialog"><button class="button secondary">Close image</button></form>
+    <div tabindex="0" role="region" aria-label="Scroll to explore the screenshot"><img alt=""></div>
+  </dialog>
+  <script src="sample.js"></script>
   <script>
     const demo = document.querySelector('[data-demo]');
     const controls = demo.querySelector('.demo-controls');
@@ -403,6 +446,7 @@
       }
     });
 
+    document.querySelector('#zoom').addEventListener('open-image', pause);
     showStep(0);
     controls.hidden = false;
   </script>

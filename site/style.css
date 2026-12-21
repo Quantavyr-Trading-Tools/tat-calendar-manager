@@ -290,7 +290,8 @@ footer a { font-weight: 600 }
   .step-picker span { flex-basis: 21px; min-height: 21px }
 }
 
-.obtain .section-heading a { color: white }
+.obtain .section-heading a, .obtain .risk strong { color: white }
+.obtain .risk { margin-top: 16px; padding-left: 14px; border-left: 3px solid #ffc06a }
 .package.next { margin-top: 20px }
 .package details { border: 0; padding-bottom: 0 }
 .package label { display: block; font-weight: 600; margin-top: 12px }
@@ -325,4 +326,34 @@ footer a { font-weight: 600 }
 #feedback-status[data-state="success"] { color: #135938; font-weight: 600 }
 @media (max-width: 760px) {
   .feedback-grid, .feedback-fields { grid-template-columns: minmax(0, 1fr) }
+}
+
+#sample {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  align-items: center;
+  gap: 24px;
+  padding: clamp(14px, 3vw, 36px);
+  margin-bottom: 36px;
+  background: var(--pale);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+#sample fieldset { border: 0; min-width: 0; padding: 0; margin: 0 }
+#sample legend, #sample caption { text-align: left; font-weight: 700; padding: 0 0 8px }
+#sample label { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer }
+#sample input { flex: 0 0 20px; height: 20px; margin: 0; accent-color: var(--blue) }
+#sample table { width: 100%; background: white; border-collapse: collapse }
+#sample th, #sample td { padding: 10px 5px; border: 1px solid var(--line); text-align: center }
+#sample .blocked { color: #962b21; background: #fff1ee; font-weight: 650 }
+#sample button, #zoom button { cursor: pointer }
+#plan-summary, #reset-plan { margin-top: 12px }
+#zoom { max-width: 96vw; max-height: 96vh; border: 0; border-radius: 12px; padding: 12px }
+#zoom::backdrop { background: rgb(10 27 52 / 75%) }
+#zoom form { text-align: right; margin-bottom: 10px }
+#zoom div { overflow: auto; max-height: calc(96vh - 90px) }
+#zoom img { max-width: none }
+@media (max-width: 460px) {
+  #sample table { font-size: 14px; table-layout: fixed }
+  #sample th, #sample td { overflow-wrap: anywhere; padding-inline: 2px }
 }

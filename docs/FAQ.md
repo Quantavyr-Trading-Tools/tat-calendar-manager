@@ -6,7 +6,7 @@ They select different local TAT databases and different drafts, ownership record
 
 ## Can one strategy skip a date while another keeps trading?
 
-The local 0.3.12 build supports [strategy exceptions](../HOWTO.md#set-exceptions-for-a-strategy). Assign active schedules manually. A schedule shared by several trading templates still has one blackout list, so separate settings require distinct schedules. Changing a rule only changes the local draft. Plans with strategies require review and confirmation before saving to either instance.
+The Windows beta supports [strategy exceptions](../HOWTO.md#set-exceptions-for-a-strategy). Assign active schedules manually. A schedule shared by several trading templates still has one blackout list, so separate settings require distinct schedules. Changing a rule only changes the local draft. Plans with strategies require review and confirmation before saving to either instance.
 
 ## Does Save to TEST show a confirmation?
 

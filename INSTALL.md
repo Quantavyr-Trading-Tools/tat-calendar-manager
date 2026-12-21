@@ -6,6 +6,8 @@ Free beta 0.3.12 · Windows 10 or 11, 64-bit (x64) · English
 
 **Only install this beta for practice.** Use a separate Windows account without TAT or real trading data. TEST inside Calendar Manager is a choice of database, not a way to isolate your computer. If you are unsure about your setup, use the demo instead.
 
+> **Use at your own risk.** Saving to TEST or LIVE writes directly to the selected TAT database. Incorrect dates can affect trading and cause financial loss. Try the demo first, then practice offline with sample data. Before any database write, verify your backup and review every affected schedule. Never rely on a saved date alone to prevent a trade. This beta comes without warranty. [MIT license and liability terms](LICENSE)
+
 ## Get the beta
 
 1. Download the [Windows installer](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-Setup-0.3.12.exe). Its name is `TAT-Calendar-Manager-Setup-0.3.12.exe`. Leave it in Downloads for now.

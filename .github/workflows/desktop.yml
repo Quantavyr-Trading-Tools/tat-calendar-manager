@@ -21,6 +21,17 @@ jobs:
       - name: Check documentation, source rules and workflow pins
         shell: pwsh
         run: .\scripts\CheckSource.ps1
+      - name: Check release links and run local site tests in Edge
+        shell: pwsh
+        run: |
+          .\scripts\CheckSite.ps1
+          $deps = Join-Path $env:RUNNER_TEMP 'site-tests'
+          New-Item -ItemType Directory -Path $deps
+          Copy-Item scripts/browser/package*.json $deps
+          npm ci --prefix $deps --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE) { throw 'Browser test dependencies failed' }
+          $env:NODE_PATH = Join-Path $deps 'node_modules'
+          node scripts/CheckBrowser.cjs
       - name: Install Inno Setup 6
         shell: pwsh
         run: choco install innosetup --yes --no-progress --version=6.7.1

@@ -2,6 +2,12 @@
 
 Use a clean Windows x64 checkout with Git, PowerShell 7 with Roslyn, [build prerequisites](../INSTALL.md#build-from-source) and Inno Setup 6. Review [the release notes](RELEASE-NOTES.md) and update all versioned references and synthetic screenshots before committing.
 
+## Verify the project site
+
+After updating AssemblyFileVersion, run `./scripts/CheckSite.ps1 -SyncVersion` to update the site version and release URLs. Review the diff, README, test limits, installation guide and release notes together. Run `./scripts/CheckSource.ps1` and `./scripts/CheckSite.ps1` before packaging. The checks use local files. Confirm the six public assets and tagged documentation after publication.
+
+Windows CI runs `node scripts/CheckBrowser.cjs` with Edge and the locked Playwright Core dependency from scripts/browser installed outside the source tree. The tests intercept the feedback request. Never send live feedback during testing.
+
 ## Build from a commit
 
 ```powershell

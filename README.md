@@ -4,11 +4,13 @@
 
 **Plan which days your Trade Automation Toolbox (TAT) schedules should skip.** Choose holidays, Fed meetings or economic announcements once. For example, you can skip inflation report days for one options strategy while the others follow your usual rules.
 
-**Already have TAT on this PC?** [Try the four-step demo](https://quantavyr-trading-tools.github.io/tat-calendar-manager/#demo) first. It uses example schedules in your browser. You can leave TAT open. Nothing is installed, read from TAT or saved to it.
+**Already have TAT on this PC?** [Try the interactive demo](https://quantavyr-trading-tools.github.io/tat-calendar-manager/#demo) first. Toggle a Fed rule for both strategies, then skip the CPI report for just one. A four-step walkthrough shows the Windows app. You can leave TAT open. Nothing is installed, read from TAT or saved to it.
 
 [Download for Windows](https://quantavyr-trading-tools.github.io/tat-calendar-manager/#install) · [Installation guide](INSTALL.md) · [Get help](#help-and-development) · [What's new in 0.3.12](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/tag/v0.3.12)
 
-> **Before installing** — This unsigned beta is for practice in a separate Windows account without TAT or real trading data. If you only have one Windows account and use it for TAT, stick to the browser demo. We have not verified compatibility with real TAT databases.
+> **Before installing** — This unsigned beta is for practice in a separate Windows account without TAT or real trading data. If you only have one Windows account and use it for TAT, stick to the browser demo.
+
+> **Use at your own risk.** Saving to TEST or LIVE writes directly to the selected TAT database. Incorrect dates can affect trading and cause financial loss. Try the demo first, then practice offline with sample data. Before any database write, verify your backup and review every affected schedule. Never rely on a saved date alone to prevent a trade. This beta comes without warranty. [MIT license and liability terms](LICENSE)
 
 ![Calendar Manager showing upcoming events, dates and the days marked No Trade](site/images/events.png)
 
