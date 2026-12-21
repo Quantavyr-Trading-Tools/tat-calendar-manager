@@ -4,10 +4,10 @@ Version 0.3.11 requires x64 Windows 10 or later with a desktop, .NET Framework 4
 
 ## Get the beta
 
-Open the [v0.3.11 pre-release](https://github.com/mablass/tat-calendar-manager/releases/tag/v0.3.11). Choose a file and its matching `.sha256` file from the same release.
+Open the [v0.3.11 pre-release](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/tag/v0.3.11). Choose a file and its matching `.sha256` file from the same release.
 
 - **Installer** — `TAT-Calendar-Manager-Setup-0.3.11.exe`. [Verify it](#verify-the-installer) before running setup. Windows may warn about an unknown publisher or block the file.
-- **Self-build** — [TAT-Calendar-Manager-Source-0.3.11.zip](https://github.com/mablass/tat-calendar-manager/releases/download/v0.3.11/TAT-Calendar-Manager-Source-0.3.11.zip). Use the [same verification steps](#verify-the-installer) with the ZIP filename before extracting. The checksum applies only to this named package. GitHub generates separate source archives with different bytes.
+- **Self-build** — [TAT-Calendar-Manager-Source-0.3.11.zip](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.11/TAT-Calendar-Manager-Source-0.3.11.zip). Use the [same verification steps](#verify-the-installer) with the ZIP filename before extracting. The checksum applies only to this named package. GitHub generates separate source archives with different bytes.
 
 ## Build from source
 

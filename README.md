@@ -6,7 +6,7 @@
 
 Plan blackout dates for Trade Automation Toolbox on Windows. The desktop app combines market holidays, Federal Reserve meetings and economic releases in one calendar. Set rules by event category, make exceptions for individual days and review the plan offline.
 
-**[Windows x64 beta 0.3.11 · Unsigned setup and SHA-256](https://github.com/mablass/tat-calendar-manager/releases/tag/v0.3.11)** · [Source ZIP](https://github.com/mablass/tat-calendar-manager/releases/download/v0.3.11/TAT-Calendar-Manager-Source-0.3.11.zip) · [Project page](https://mablass.github.io/tat-calendar-manager/)
+**[Windows x64 beta 0.3.11 · Unsigned setup and SHA-256](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/tag/v0.3.11)** · [Source ZIP](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.11/TAT-Calendar-Manager-Source-0.3.11.zip) · [Project page](https://quantavyr-trading-tools.github.io/tat-calendar-manager/)
 
 The app reads the selected local TAT database with your permission. Review changes to future blackout dates across all active trade schedules before deciding whether to save. TEST and LIVE are separate.
 
@@ -38,7 +38,7 @@ The app filters the Bureau of Labor Statistics release calendar via [Economy Fac
 
 [Developer guide](docs/DEVELOPMENT.md) · [Architecture](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md) · [Windows changelog](CHANGELOG.md) · [Code of conduct](CODE_OF_CONDUCT.md)
 
-[Report a bug or calendar correction](https://github.com/mablass/tat-calendar-manager/issues/new/choose) using [synthetic examples](CONTRIBUTING.md). Use [private reporting](SECURITY.md#report-a-vulnerability) for security issues. [Privacy](docs/PRIVACY.md)
+[Report a bug or calendar correction](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/issues/new/choose) using [synthetic examples](CONTRIBUTING.md). Use [private reporting](SECURITY.md#report-a-vulnerability) for security issues. [Privacy](docs/PRIVACY.md)
 
 The [MIT License](LICENSE) covers the project’s own code and documentation. Calendar providers and Trade Automation Toolbox have [separate terms](docs/SOURCES.md).
 

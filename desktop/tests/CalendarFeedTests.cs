@@ -224,7 +224,7 @@ namespace TatCalendar
             const string stable = "{\"tag_name\":\"v0.3.9\",\"draft\":false,\"prerelease\":false}";
             const string beta = "{\"tag_name\":\"v0.3.10\",\"draft\":false,\"prerelease\":true}";
             const string draft = "{\"tag_name\":\"v1.0.0\",\"draft\":true,\"prerelease\":false}";
-            Assert(AppRelease.Api == "https://api.github.com/repos/mablass/tat-calendar-manager/releases?per_page=30",
+            Assert(AppRelease.Api == "https://api.github.com/repos/Quantavyr-Trading-Tools/tat-calendar-manager/releases?per_page=30",
                 "Request one page of public releases including prereleases");
             Assert(MainWindow.CheckRelease(() => "[" + stable + "," + beta + "," + draft + "]") == new Version("0.3.10"),
                 "Highest numeric tag wins even when marked as a prerelease");
@@ -306,7 +306,7 @@ namespace TatCalendar
                     option.IsChecked = false;
                     ClickUi(option);
                     Assert(releaseCalls == 1 && versionLabel.Inlines.OfType<Hyperlink>().Single().NavigateUri.AbsoluteUri ==
-                        "https://github.com/mablass/tat-calendar-manager/releases/tag/v99.0.1", "Single startup check with fixed release link");
+                        "https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/tag/v99.0.1", "Single startup check with fixed release link");
                     CancelUi(dialog);
                 }));
                 DriveDialogs(window, () => ClickUi(window, "RefreshCalendar"), new UiDialogStep("CalendarSourcesDialog", dialog =>

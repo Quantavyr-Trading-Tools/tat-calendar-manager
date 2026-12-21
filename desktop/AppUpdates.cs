@@ -15,7 +15,7 @@ namespace TatCalendar
     internal sealed class AppRelease
     {
         const int PageSize = 30;
-        internal static readonly string Api = "https://api.github.com/repos/mablass/tat-calendar-manager/releases?per_page=" + PageSize;
+        internal static readonly string Api = "https://api.github.com/repos/Quantavyr-Trading-Tools/tat-calendar-manager/releases?per_page=" + PageSize;
         [DataMember(Name = "tag_name")] public string Tag { get; set; }
         [DataMember(Name = "draft")] public bool? Draft { get; set; }
 
@@ -43,7 +43,7 @@ namespace TatCalendar
 
     internal sealed partial class MainWindow
     {
-        const string ReleasePage = "https://github.com/mablass/tat-calendar-manager/releases/tag/v";
+        const string ReleasePage = "https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/tag/v";
         string CheckFile { get { return Path.Combine(local, "TAT Calendar Manager", "check-app-updates"); } }
         bool AppChecksEnabled()
         {

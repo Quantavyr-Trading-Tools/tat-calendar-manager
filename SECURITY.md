@@ -27,6 +27,6 @@ The setup and app are unsigned. Follow the [verification instructions](INSTALL.m
 
 ## Report a vulnerability
 
-Use [GitHub private vulnerability reporting](https://github.com/mablass/tat-calendar-manager/security/advisories/new) for possible unauthorized writes, loss of dates, data exposure or installer tampering. If the form is unavailable, wait for a private channel. Never post vulnerability details in public issues or pull requests.
+Use [GitHub private vulnerability reporting](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/security/advisories/new) for possible unauthorized writes, loss of dates, data exposure or installer tampering. If the form is unavailable, wait for a private channel. Never post vulnerability details in public issues or pull requests.
 
 Include the app version, Windows version, expected behavior, observed impact and a minimal synthetic example. Keep real databases, backups, logs, screenshots, personal paths, account details and ownership records private.

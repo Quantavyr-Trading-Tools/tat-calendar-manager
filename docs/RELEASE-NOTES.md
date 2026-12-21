@@ -18,6 +18,6 @@ Plan blackout dates for Trade Automation Toolbox using a local calendar. Review 
 
 Windows 10 or later, x64, .NET Framework 4.8 or later and Windows SQLite are required. The installer and app are unsigned. Keep Windows protections enabled. Verify the setup or named source ZIP against its companion SHA-256 file from a trusted source. Extract the ZIP to a short path, review the scripts and run `.\scripts\check.ps1` from the extracted project root.
 
-[Installation](https://github.com/mablass/tat-calendar-manager/blob/v0.3.11/INSTALL.md) · [Quickstart](https://github.com/mablass/tat-calendar-manager/blob/v0.3.11/README.md#quickstart) · [Safety and recovery](https://github.com/mablass/tat-calendar-manager/blob/v0.3.11/SECURITY.md) · [Privacy](https://github.com/mablass/tat-calendar-manager/blob/v0.3.11/docs/PRIVACY.md)
+[Installation](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/v0.3.11/INSTALL.md) · [Quickstart](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/v0.3.11/README.md#quickstart) · [Safety and recovery](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/v0.3.11/SECURITY.md) · [Privacy](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/v0.3.11/docs/PRIVACY.md)
 
 Independent project unaffiliated with Trade Automation Toolbox. The MIT license applies to the project's own code and documentation. The ZIP checksum applies only to the named source package.

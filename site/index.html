@@ -9,8 +9,8 @@
   <meta property="og:site_name" content="TAT Calendar Manager">
   <meta property="og:title" content="TAT Calendar Manager · Plan blackout dates on Windows">
   <meta property="og:description" content="Explore the Windows beta with a guided walkthrough built from synthetic examples.">
-  <meta property="og:url" content="https://mablass.github.io/tat-calendar-manager/">
-  <meta property="og:image" content="https://mablass.github.io/tat-calendar-manager/images/social.png">
+  <meta property="og:url" content="https://quantavyr-trading-tools.github.io/tat-calendar-manager/">
+  <meta property="og:image" content="https://quantavyr-trading-tools.github.io/tat-calendar-manager/images/social.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
   <meta property="og:image:alt" content="TAT Calendar Manager project preview">
@@ -163,14 +163,14 @@
           <p><strong>LIVE saves always require confirmation.</strong> Review the changes, acknowledge the active schedules, allow write access and type the exact instance name.</p>
         </article>
       </div>
-      <p class="boundary-note">Every write requires a verified backup and is limited to future blackout dates within the save period on active trade schedules. Edits save to a local draft. Manual dates, daily tasks and other fields are preserved. Only verified app-owned dates can be removed. <a href="https://github.com/mablass/tat-calendar-manager/blob/v0.3.11/SECURITY.md#evaluation-and-write-boundaries">Full write and recovery guidance</a></p>
+      <p class="boundary-note">Every write requires a verified backup and is limited to future blackout dates within the save period on active trade schedules. Edits save to a local draft. Manual dates, daily tasks and other fields are preserved. Only verified app-owned dates can be removed. <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/v0.3.11/SECURITY.md#evaluation-and-write-boundaries">Full write and recovery guidance</a></p>
     </section>
 
     <section class="section band" id="how-to" aria-labelledby="faq-heading">
       <div class="wrap split">
         <div class="section-heading">
           <h2 id="faq-heading">Frequently asked questions</h2>
-          <p>See the <a href="https://github.com/mablass/tat-calendar-manager/blob/v0.3.11/HOWTO.md">user guide</a> for detailed steps and troubleshooting.</p>
+          <p>See the <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/v0.3.11/HOWTO.md">user guide</a> for detailed steps and troubleshooting.</p>
         </div>
         <div class="faq">
           <details>
@@ -208,7 +208,7 @@
           <article class="package">
             <h3>Windows setup <span class="flag">Unsigned</span></h3>
             <p>Get the installer and matching SHA-256 file from the v0.3.11 release. The app is also unsigned.</p>
-            <a class="button primary" href="https://github.com/mablass/tat-calendar-manager/releases/tag/v0.3.11">Setup and SHA-256 <span aria-hidden="true">↗</span></a>
+            <a class="button primary" href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/tag/v0.3.11">Setup and SHA-256 <span aria-hidden="true">↗</span></a>
             <p>For a file from a trusted source, compare the full SHA-256 digest and filename with the companion file before opening it.</p>
             <pre tabindex="0"><code>$setup = 'TAT-Calendar-Manager-Setup-0.3.11.exe'
 (Get-FileHash -LiteralPath $setup -Algorithm SHA256).Hash
@@ -217,12 +217,12 @@ Get-Content -LiteralPath "$setup.sha256"</code></pre>
           </article>
           <article class="package" id="build">
             <h3>Build from source</h3>
-            <p><a href="https://github.com/mablass/tat-calendar-manager/releases/download/v0.3.11/TAT-Calendar-Manager-0.3.11.cdx.json">Dependency inventory (CycloneDX)</a> · <a href="https://github.com/mablass/tat-calendar-manager/releases/download/v0.3.11/TAT-Calendar-Manager-0.3.11.cdx.json.sha256">SHA-256</a></p>
-            <p>Verify the source ZIP against its <a href="https://github.com/mablass/tat-calendar-manager/releases/download/v0.3.11/TAT-Calendar-Manager-Source-0.3.11.zip.sha256">SHA-256 file</a> before extracting.</p>
-            <a class="button secondary" href="https://github.com/mablass/tat-calendar-manager/releases/download/v0.3.11/TAT-Calendar-Manager-Source-0.3.11.zip">Source ZIP <span aria-hidden="true">↓</span></a>
+            <p><a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.11/TAT-Calendar-Manager-0.3.11.cdx.json">Dependency inventory (CycloneDX)</a> · <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.11/TAT-Calendar-Manager-0.3.11.cdx.json.sha256">SHA-256</a></p>
+            <p>Verify the source ZIP against its <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.11/TAT-Calendar-Manager-Source-0.3.11.zip.sha256">SHA-256 file</a> before extracting.</p>
+            <a class="button secondary" href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.11/TAT-Calendar-Manager-Source-0.3.11.zip">Source ZIP <span aria-hidden="true">↓</span></a>
             <p>Extract to a short path such as <code>C:\src</code>. Review the scripts, then run this in PowerShell from the repository root.</p>
             <pre tabindex="0"><code>.\scripts\check.ps1</code></pre>
-            <p>The command builds the app at <code>build\desktop\TAT-Calendar-Manager.exe</code> and runs synthetic checks. To build a setup package with Inno Setup 6, follow the <a href="https://github.com/mablass/tat-calendar-manager/blob/v0.3.11/INSTALL.md">installation guide</a>.</p>
+            <p>The command builds the app at <code>build\desktop\TAT-Calendar-Manager.exe</code> and runs synthetic checks. To build a setup package with Inno Setup 6, follow the <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/v0.3.11/INSTALL.md">installation guide</a>.</p>
           </article>
         </div>
       </div>
@@ -231,22 +231,22 @@ Get-Content -LiteralPath "$setup.sha256"</code></pre>
     <section class="section wrap split contact" id="contact">
       <div>
         <h2>Project and support</h2>
-        <p>Maintained by <a href="https://github.com/mablass">mablass</a>. Use <a href="https://github.com/mablass/tat-calendar-manager/issues/new/choose">GitHub Issues</a> for bugs or calendar corrections. Include synthetic examples only.</p>
-        <p><a href="https://github.com/mablass/tat-calendar-manager/security/advisories/new">Report a vulnerability privately</a></p>
+        <p>Maintained by <a href="https://github.com/mablass">mablass</a>. Use <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/issues/new/choose">GitHub Issues</a> for bugs or calendar corrections. Include synthetic examples only.</p>
+        <p><a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/security/advisories/new">Report a vulnerability privately</a></p>
       </div>
       <div>
         <h3>Privacy and data sources</h3>
         <p>This site uses local assets and has no analytics. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a> logs IP addresses for security.</p>
         <p>The app keeps schedules and backups on your PC. Enabled calendar providers and GitHub receive your IP address and app version. Requests contain no TAT data.</p>
-        <p><a href="https://github.com/mablass/tat-calendar-manager/blob/v0.3.11/docs/PRIVACY.md">Privacy details</a> · <a href="https://github.com/mablass/tat-calendar-manager/blob/v0.3.11/docs/SOURCES.md">Provider terms</a></p>
+        <p><a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/v0.3.11/docs/PRIVACY.md">Privacy details</a> · <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/v0.3.11/docs/SOURCES.md">Provider terms</a></p>
       </div>
     </section>
   </main>
 
   <footer class="wrap bar">
     <span>Independent of Trade Automation Toolbox.</span>
-    <a href="https://github.com/mablass/tat-calendar-manager">GitHub</a>
-    <a href="https://github.com/mablass/tat-calendar-manager/blob/v0.3.11/LICENSE">MIT License</a>
+    <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager">GitHub</a>
+    <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/v0.3.11/LICENSE">MIT License</a>
     <a href="#top">Back to top ↑</a>
   </footer>
 

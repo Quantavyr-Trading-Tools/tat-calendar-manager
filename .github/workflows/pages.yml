@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   package:
-    if: inputs.publish_site && github.repository == 'mablass/tat-calendar-manager' && github.ref == 'refs/heads/main'
+    if: inputs.publish_site && github.repository == 'Quantavyr-Trading-Tools/tat-calendar-manager' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
