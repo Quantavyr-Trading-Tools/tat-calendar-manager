@@ -16,13 +16,13 @@ namespace TatCalendar
         readonly string original;
         const string Damaged = "Local ownership records are missing or damaged. Check the backups and ownership file.";
 
-        static string Hash(string value)
+        internal static string Hash(string value)
         {
             using (var hash = SHA256.Create())
                 return Convert.ToBase64String(hash.ComputeHash(Encoding.UTF8.GetBytes(value)));
         }
 
-        static bool ValidDigest(string value)
+        internal static bool ValidDigest(string value)
         {
             if (value.Length != 44) return false;
             try

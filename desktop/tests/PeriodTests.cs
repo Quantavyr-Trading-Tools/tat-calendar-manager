@@ -81,7 +81,7 @@ namespace TatCalendar
             Func<ChangeSet> review = () => new ChangeSet(OpenFixture(target), draft, catalog, Today);
             var shortPlan = review();
             Assert(shortPlan.End == last && shortPlan.Preserved == 1 && shortPlan.Changes.Keys.SequenceEqual(new[] { tomorrow, last }) &&
-                shortPlan.Desired.Keys.All(shortPlan.InPeriod) && shortPlan.Affected.Keys.All(shortPlan.InPeriod),
+                shortPlan.Desired.Keys.All(shortPlan.InPeriod) && shortPlan.Changes.Values.All(change => change.Add.Count > 0),
                 "Review starts tomorrow, includes day 30 and excludes later manual, managed and planned dates");
             string before = Values(target.Database);
             var mixed = Choose(tomorrow, true);
@@ -89,7 +89,7 @@ namespace TatCalendar
             Block(() => shortPlan.Source.Save(mixed, shortPlan.Selected, shortPlan.End),
                 "An out-of-period removal invalidates the whole write");
             Assert(Values(target.Database) == before, "Mixed invalid writes leave every row unchanged");
-            shortPlan.Source.Save(shortPlan.Changes, shortPlan.Selected, shortPlan.End);
+            shortPlan.Source.Save(shortPlan);
             store = OpenFixture(target);
             Assert(store.Managed(tomorrow) == 3 && store.Managed(last) == 3 && store.Existing(Today) == 1 &&
                 store.Existing(next) == 1 && store.Managed(custom) == 1 && store.Managed(far) == 1 && !review().CanApply,
@@ -97,23 +97,23 @@ namespace TatCalendar
 
             draft.PeriodDays = 90;
             var expanded = review();
-            Assert(expanded.Preserved == 2 && expanded.Changes.Count == 2 && expanded.Changes[next] &&
-                !expanded.Changes[custom] && expanded.Affected[custom].Single() == 2 && !expanded.Desired.ContainsKey(far),
+            Assert(expanded.Preserved == 2 && expanded.Changes.Count == 2 && expanded.Changes[next].Add.Count > 0 &&
+                expanded.Changes[custom].Add.Count == 0 && expanded.Changes[custom].Remove.Single() == 2 && !expanded.Desired.ContainsKey(far),
                 "Expansion exposes a dormant addition and only the newly included custom removal");
-            expanded.Source.Save(expanded.Changes, expanded.Selected, expanded.End);
+            expanded.Source.Save(expanded);
             draft.PeriodDays = 30;
             draft.Overrides.Clear();
             var reduced = review();
-            Assert(reduced.Changes.Keys.SequenceEqual(new[] { tomorrow, last }) && reduced.Changes.Values.All(add => !add),
+            Assert(reduced.Changes.Keys.SequenceEqual(new[] { tomorrow, last }) && reduced.Changes.Values.All(change => change.Add.Count == 0 && change.Remove.Count > 0),
                 "Shrinking only proposes removals within the new window");
-            reduced.Source.Save(reduced.Changes, reduced.Selected, reduced.End);
+            reduced.Source.Save(reduced);
             store = OpenFixture(target);
             Assert(store.Existing(tomorrow) == 0 && store.Existing(last) == 0 && store.Existing(custom) == 0 &&
                 store.Managed(far) == 1 && store.Existing(next) == 3 && store.Managed(next) == 2 && store.Existing(First) == 1,
                 "Shrinking preserves later managed and manual dates after an in-period save");
             var rolling = new ChangeSet(new CalendarStore(target, () => tomorrow), draft, catalog, tomorrow);
-            Assert(rolling.End == next && rolling.Changes.Count == 1 && !rolling.Changes[next] &&
-                rolling.Affected[next].SequenceEqual(new long[] { 2, 4 }),
+            Assert(rolling.End == next && rolling.Changes.Count == 1 && rolling.Changes[next].Add.Count == 0 &&
+                rolling.Changes[next].Remove.SequenceEqual(new long[] { 2, 4 }),
                 "The next New York day brings exactly one new date into review");
 
             Func<int> backups = () => Directory.EnumerateFiles(target.StateRoot, "*.db3.bak").Count();

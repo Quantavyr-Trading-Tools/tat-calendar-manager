@@ -51,7 +51,7 @@ namespace TatCalendar
             else
             {
                 var additions = plan.Changes.Keys.Where(plan.IsAddition).ToArray();
-                int removals = plan.Changes.Count - additions.Length;
+                int removals = plan.Changes.Values.Count(change => change.Remove.Count != 0);
                 title = additions.Length == 0 ? CountLabel(removals, "blackout date") + " to remove" :
                     CountLabel(additions.Length, "new blackout date") + (removals == 0 ? "" : "  ·  " + removals + " to remove");
                 title += "  ·  TAT " + AccessName;

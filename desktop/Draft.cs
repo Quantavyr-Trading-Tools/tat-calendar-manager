@@ -9,7 +9,7 @@ namespace TatCalendar
 {
     internal enum ScopeMode { All, Groups, Templates }
 
-    internal sealed class CalendarDraft
+    internal sealed partial class CalendarDraft
     {
         static readonly Dictionary<string, bool> defaults = new Dictionary<string, bool>(StringComparer.Ordinal)
         {
@@ -96,20 +96,21 @@ namespace TatCalendar
             return date == date.Date && date > today.Date && date <= end;
         }
 
-        internal bool IsBlocked(DateTime day, CalendarCatalog catalog)
+        internal bool IsBlocked(DateTime day, CalendarCatalog catalog, Strategy strategy = null)
         {
-            bool blocked;
-            if (Overrides.TryGetValue(day.Date, out blocked)) return blocked;
-            return catalog.On(day).Any(series => Rules[series.Key]);
+            bool value;
+            if (strategy != null && strategy.Overrides.TryGetValue(day.Date, out value)) return value;
+            if (Overrides.TryGetValue(day.Date, out value)) return value;
+            return EventDecision(day, catalog, strategy);
         }
 
-        internal SortedDictionary<DateTime, bool> Plan(CalendarCatalog catalog, DateTime today)
+        internal SortedDictionary<DateTime, bool> Plan(CalendarCatalog catalog, DateTime today, Strategy strategy = null)
         {
             var result = new SortedDictionary<DateTime, bool>();
             DateTime end = PeriodEnd(today);
             foreach (DateTime day in catalog.Series.SelectMany(series => series.Dates)
-                .Concat(Overrides.Keys).Distinct().Where(day => InPeriod(day, today, end)))
-                result.Add(day, IsBlocked(day, catalog));
+                .Concat(CustomDates()).Distinct().Where(day => InPeriod(day, today, end)))
+                result.Add(day, IsBlocked(day, catalog, strategy));
             return result;
         }
 
@@ -124,9 +125,9 @@ namespace TatCalendar
             catch (UnauthorizedAccessException error) { throw new IOException("The local calendar draft could not be read.", error); }
         }
 
-        string Header(int days)
+        string Header(int days, bool strategies)
         {
-            return "TAT Calendar Draft 2 " + instance + " " + days.ToString(CultureInfo.InvariantCulture);
+            return "TAT Calendar Draft " + (strategies ? "3 " : "2 ") + instance + " " + days.ToString(CultureInfo.InvariantCulture);
         }
 
         void Load()
@@ -138,9 +139,10 @@ namespace TatCalendar
                 !Enum.TryParse(lines[1], out Scope) || Scope.ToString() != lines[1] ||
                 !Enum.IsDefined(typeof(ScopeMode), Scope))
                 throw InvalidDraft();
+            bool strategies = lines[0].StartsWith("TAT Calendar Draft 3 ", StringComparison.Ordinal);
             // Version 1 had no saved period. Leave it intact until the next local edit.
             if (lines[0] != "TAT Calendar Draft 1 " + instance)
-                PeriodDays = PeriodOptions.FirstOrDefault(days => lines[0] == Header(days));
+                PeriodDays = PeriodOptions.FirstOrDefault(days => lines[0] == Header(days, strategies));
 
             ReadIds(lines[2], GroupIds);
             ReadIds(lines[3], TemplateIds);
@@ -154,7 +156,10 @@ namespace TatCalendar
             }
             if (Rules.Count != RuleCount) throw InvalidDraft();
 
-            for (int i = 5; i < lines.Length; i++)
+            int end = strategies ? Array.FindIndex(lines, 5, line => line.StartsWith("S|", StringComparison.Ordinal)) : lines.Length;
+            if (end < 0) throw InvalidDraft();
+            if (strategies) ReadStrategies(lines, end);
+            for (int i = 5; i < end; i++)
             {
                 var parts = lines[i].Split('=');
                 DateTime date;
@@ -220,13 +225,13 @@ namespace TatCalendar
         {
             if (path == null) throw new IOException("The local calendar draft folder is unavailable.");
             saveFailed = true;
-            if (!Enum.IsDefined(typeof(ScopeMode), Scope) || Rules.Count != RuleCount ||
+            if (!ValidStrategies() || !Enum.IsDefined(typeof(ScopeMode), Scope) || Rules.Count != RuleCount ||
                 Rules.Keys.Any(key => !IsRuleKey(key)) || Overrides.Keys.Any(day => day != day.Date))
                 throw new InvalidDataException("The calendar draft contains invalid values.");
 
             var lines = new List<string>
             {
-                Header(PeriodDays),
+                Header(PeriodDays, Strategies.Count > 0),
                 Scope.ToString(),
                 WriteIds(GroupIds),
                 WriteIds(TemplateIds),
@@ -236,7 +241,9 @@ namespace TatCalendar
             foreach (var entry in Overrides.OrderBy(entry => entry.Key))
                 lines.Add(entry.Key.ToString(DateFormat, CultureInfo.InvariantCulture) + "=" + (entry.Value ? "1" : "0"));
 
+            if (Strategies.Count > 0) lines.Add(StrategySection());
             string data = String.Join("\n", lines);
+            if (Strategies.Count > 0) data += "\nEnd|" + Ledger.Hash(data);
             string guard = path + ".lock";
             string temporary = null;
             try

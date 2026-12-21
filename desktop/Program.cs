@@ -186,6 +186,8 @@ namespace TatCalendar
 
         void LoadDraft()
         {
+            selectedStrategy = null;
+            strategyReview = false;
             notice = null;
             unsaved = false;
             try { draft = new CalendarDraft(local, live); }
@@ -264,9 +266,10 @@ namespace TatCalendar
             body.Children.Add(intro);
             string[] headings = { "Upcoming Events", "Calendar", "Trading Rules" };
             string[] descriptions = {
-                "Only dates in the save period can change in TAT. Each change applies to all active trade schedules.",
+                plan.HasStrategies ? "Select a date status to edit global or strategy settings. Read TAT to compare active schedules." :
+                    "Only dates in the save period can change in TAT. Each change applies to all active trade schedules.",
                 "The calendar and Upcoming Events share one save period. Select a day to see why it is marked Normal or No Trade.",
-                "Plan when calendar events block trading by default. A manual override takes precedence."
+                "Global rules apply to every schedule unless you choose a strategy exception. Single dates take priority."
             };
             intro.Children.Add(Label(headings[view], 27, Navy, true));
             string warning = CatalogWarning(plan);

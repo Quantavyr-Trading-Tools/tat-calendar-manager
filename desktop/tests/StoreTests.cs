@@ -185,6 +185,7 @@ namespace TatCalendar
                 CheckDraft(Path.Combine(root, "Draft"));
                 CheckCalendarFeeds(Path.Combine(root, "Feeds"));
                 CheckPeriod(Path.Combine(root, "Period"));
+                CheckStrategies(Path.Combine(root, "Strategies"));
                 CheckScope(Path.Combine(root, "Scope"));
                 CheckScheduleState(Path.Combine(root, "ScheduleState"));
                 CheckUpgrade(Path.Combine(root, "Upgrade"));

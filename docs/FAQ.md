@@ -4,6 +4,10 @@
 
 They select different local TAT databases and different drafts, ownership records and backups. TEST maps to `test.db3` and LIVE maps to `data.db3`. Check **TAT location** before approving a read. Use a disposable Windows profile without TAT for evaluation. [Evaluation and write boundaries](../SECURITY.md#evaluation-and-write-boundaries)
 
+## Can one strategy skip a date while another keeps trading?
+
+The local 0.3.12 build supports [strategy exceptions](../HOWTO.md#set-exceptions-for-a-strategy). Assign active schedules manually. A schedule shared by several trading templates still has one blackout list, so separate settings require distinct schedules. Changing a rule only changes the local draft. Plans with strategies require review and confirmation before saving to either instance.
+
 ## Does Save to TEST show a confirmation?
 
 When the direct save is available, clicking **Save to TEST** starts a write to the connected database. Select **Review dates** to inspect the proposed additions, removals and affected schedules first. Saving from that review and saving to LIVE require write permission and exact instance confirmation. Every save uses the same backup and verification checks. [Synthetic schedule review](../HOWTO.md#read-a-synthetic-schedule-review)

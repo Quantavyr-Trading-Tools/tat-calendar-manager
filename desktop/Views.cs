@@ -125,9 +125,9 @@ namespace TatCalendar
         {
             DateTime current = displayedDay;
             DateTime last = draft.PeriodEnd(current);
-            var events = catalog.Series.SelectMany(item => item.Dates).Concat(draft.Overrides.Keys).Concat(TatDates()).Distinct()
+            var events = catalog.Series.SelectMany(item => item.Dates).Concat(draft.CustomDates()).Concat(TatDates()).Distinct()
                 .Where(day => day > current && day <= last)
-                .Where(day => !blackoutOnly || draft.IsBlocked(day, catalog) || HasTatDate(day)).OrderBy(day => day).ToArray();
+                .Where(day => !blackoutOnly || plan.Desired.ContainsKey(day) && plan.Desired[day] || HasTatDate(day)).OrderBy(day => day).ToArray();
 
             var output = new DockPanel();
             var controls = new DockPanel { Margin = new Thickness(0, 0, 0, 10) };
@@ -230,6 +230,7 @@ namespace TatCalendar
         void ToggleDay(DateTime day)
         {
             if (busy || !IsInSavePeriod(day)) return;
+            if (draft.Strategies.Count > 0) { ShowDay(day); return; }
             draft.Overrides[day] = !draft.IsBlocked(day, catalog);
             SaveDraft();
         }
@@ -270,8 +271,8 @@ namespace TatCalendar
 
             var details = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 12, 0) };
             var entries = catalog.On(day).ToArray();
-            bool overridden = draft.Overrides.ContainsKey(day);
-            bool blackout = draft.IsBlocked(day, catalog);
+            bool overridden = draft.Overrides.ContainsKey(day) || draft.Strategies.Any(s => s.Overrides.ContainsKey(day));
+            bool blackout = plan.Desired.ContainsKey(day) && plan.Desired[day];
             bool tatDate = HasTatDate(day);
             foreach (var item in entries)
             {
@@ -300,12 +301,20 @@ namespace TatCalendar
                 status.BorderBrush = LineBrush;
             }
             status.ToolTip = "Change the local plan to " + Status(!blackout);
+            if (plan.HasStrategies)
+            {
+                status.Content = PlannedStatus(day, plan);
+                status.ToolTip = "Edit global or strategy settings for this date";
+                AutomationProperties.SetName(status, Date(day) + " · " + status.Content + " · " + status.ToolTip);
+            }
             Put(row, 2, status);
 
             var reason = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-            var marker = Label(Reason(day), 12, overridden ? Gold : Slate, overridden);
+            bool custom = draft.Strategies.Any(s => s.Overrides.ContainsKey(day) ||
+                entries.Any(entry => s.Rules.ContainsKey(entry.Key)));
+            var marker = Label(custom ? "Strategy settings" : Reason(day), 12, overridden ? Gold : Slate, overridden);
             var explanation = new DockPanel();
-            if (overridden)
+            if (overridden && !plan.HasStrategies)
             {
                 var reset = Register("Reset_" + suffix, MakeButton("Reset", () => ResetDay(day), "Reset override for " + Date(day)));
                 reset.ToolTip = "Use the event rules for this date";
@@ -319,7 +328,7 @@ namespace TatCalendar
             reason.Children.Add(explanation);
             if (pending)
             {
-                int missing = plan.Affected[day].Length;
+                int missing = plan.Changes[day].Add.Count;
                 reason.Children.Add(Label(missing == plan.Included.Count ? "Missing in TAT" :
                     "Missing on " + missing + " of " + plan.Included.Count + " schedules", 12, Blue, true));
             }
@@ -339,6 +348,7 @@ namespace TatCalendar
             DateTime earliest = PeriodStart(current);
             var dialog = new CalendarDialog(Window, "ManualBlackoutDialog", "Add Blackout Date",
                 "Choose a New York trading date in the save period to mark as No Trade.", 500);
+            var scope = draft.Strategies.Count == 0 ? null : DayScope(dialog);
             var picker = new DatePicker
             {
                 SelectedDateFormat = DatePickerFormat.Long, DisplayDate = earliest,
@@ -370,7 +380,7 @@ namespace TatCalendar
                     picker.Focus();
                     return;
                 }
-                draft.Overrides[picker.SelectedDate.Value.Date] = true;
+                DayValues(scope == null ? 0 : scope.SelectedIndex)[picker.SelectedDate.Value.Date] = true;
                 month = First(picker.SelectedDate.Value);
                 dialog.Window.DialogResult = true;
             };
@@ -465,7 +475,8 @@ namespace TatCalendar
                 return disabled;
             }
             var events = catalog.On(day).ToArray();
-            bool overridden = draft.Overrides.ContainsKey(day), blackout = draft.IsBlocked(day, catalog);
+            bool overridden = draft.Overrides.ContainsKey(day) || draft.Strategies.Any(s => s.Overrides.ContainsKey(day));
+            bool blackout = comparison.Desired.ContainsKey(day) && comparison.Desired[day];
             bool tatDate = HasTatDate(day);
             var stack = new StackPanel();
             var number = new DockPanel();
@@ -483,7 +494,7 @@ namespace TatCalendar
             if (blackout || overridden || tatDate || events.Length != 0)
             {
                 var plan = new WrapPanel();
-                var status = Label(Status(blackout), 11, blackout ? Red : Navy, true);
+                var status = Label(PlannedStatus(day, comparison), 11, blackout ? Red : Navy, true);
                 status.Margin = new Thickness(0, 0, 5, 0);
                 plan.Children.Add(status);
                 if (overridden) plan.Children.Add(CalendarChip("Manual Override", SoftGold, Gold));
@@ -496,7 +507,8 @@ namespace TatCalendar
                 if (tatDate) tags.Children.Add(CalendarChip("TAT blackout", Ink("#E8EDF4"), Navy));
                 stack.Children.Add(tags);
             }
-            string accessible = Date(day) + " · Local plan: " + Status(blackout) + " · " + Reason(day);
+            string accessible = Date(day) + " · Local plan: " + PlannedStatus(day, comparison) +
+                (comparison.HasStrategies ? " · Edit global or strategy settings" : " · " + Reason(day));
             if (pending) accessible += " · New blackout date for TAT";
             if (tatDate) accessible += " · TAT blackout: " + ActualStatus(day);
             if (events.Length > 0) accessible += " · " + String.Join(" · ", events.Select(item => item.Title));
@@ -530,6 +542,7 @@ namespace TatCalendar
         void ShowDay(DateTime day)
         {
             if (busy || !IsInSavePeriod(day)) return;
+            if (draft.Strategies.Count > 0) { StrategyDay(day); return; }
             bool blackout = draft.IsBlocked(day, catalog);
             bool overridden = draft.Overrides.ContainsKey(day);
             var dialog = new CalendarDialog(Window, "DayDialog", Date(day),
@@ -564,13 +577,15 @@ namespace TatCalendar
         {
             var output = new DockPanel { MinWidth = 700, MaxWidth = 820, HorizontalAlignment = HorizontalAlignment.Left };
             var controls = new DockPanel { Margin = new Thickness(0, 0, 0, 10) };
-            var restore = Register("RestoreDefaults", MakeButton("Restore Defaults", RestoreRules));
+            AtTop(output, StrategyBar());
+            var strategy = selectedStrategy;
+            var restore = Register("RestoreDefaults", MakeButton(strategy == null ? "Restore Defaults" : "Reset strategy", RestoreRules));
             DockPanel.SetDock(restore, Dock.Right);
             controls.Children.Add(restore);
             DateTime current = displayedDay;
             DateTime last = draft.PeriodEnd(current);
-            int planned = draft.Plan(catalog, current).Count(item => item.Value);
-            int overrides = draft.Overrides.Keys.Count(day => day > current && day <= last);
+            int planned = draft.Plan(catalog, current, strategy).Count(item => item.Value);
+            int overrides = (strategy == null ? draft.Overrides : strategy.Overrides).Keys.Count(day => day > current && day <= last);
             controls.Children.Add(Label(planned + (planned == 1 ? " blackout date" : " blackout dates")
                 + "  ·  " + overrides + (overrides == 1 ? " manual override" : " manual overrides") + " in the save period", 13, Slate));
             AtTop(output, controls);
@@ -578,8 +593,8 @@ namespace TatCalendar
             var table = new DockPanel();
             var header = RuleColumns();
             Put(header, 0, Label("Event category", 12, Slate, true));
-            Put(header, 1, Label("Default rule", 12, Slate, true));
-            Put(header, 2, Label("Edit local rule", 12, Slate, true));
+            Put(header, 1, Label(strategy == null ? "Default rule" : "Global rule", 12, Slate, true));
+            Put(header, 2, Label(strategy == null ? "Edit global rule" : "Strategy rule", 12, Slate, true));
             AtTop(table, new Border
             {
                 Background = Ink("#F2F6FB"), Child = header, BorderBrush = LineBrush, BorderThickness = new Thickness(0, 0, 0, 1),
@@ -599,13 +614,25 @@ namespace TatCalendar
                 category.Children.Add(Label(series.Title, 14, Navy, true));
                 category.VerticalAlignment = VerticalAlignment.Center;
                 Put(rule, 0, category);
-                var defaultRule = Label(Status(defaults[key]), 13, Slate);
-                Put(rule, 1, defaultRule);
-                Put(rule, 2, StatusButton("Rule_" + key, draft.Rules[key], delegate
+                Put(rule, 1, Label(Status(strategy == null ? defaults[key] : draft.Rules[key]), 13, Slate));
+                if (strategy == null)
+                    Put(rule, 2, StatusButton("Rule_" + key, draft.Rules[key], delegate
+                    {
+                        draft.Rules[key] = !draft.Rules[key];
+                        SaveDraft();
+                    }, series.Title));
+                else
                 {
-                    draft.Rules[key] = !draft.Rules[key];
-                    SaveDraft();
-                }, series.Title));
+                    int choice = Choice(strategy.Rules, key);
+                    var picker = Pick("Rule_" + key, series.Title + " for " + strategy.Name,
+                        new[] { "Use global", "Normal", "No Trade" }, choice, index =>
+                        {
+                            SetChoice(strategy.Rules, key, index);
+                            SaveDraft();
+                        });
+                    if (choice != 0) picker.Foreground = choice == 2 ? Red : Green;
+                    Put(rule, 2, picker);
+                }
                 rules.Children.Add(new Border { Child = rule, BorderBrush = LineBrush, BorderThickness = new Thickness(0, 0, 0, 1), MinHeight = 50 });
             }
             table.Children.Add(Scroll(rules));
@@ -627,9 +654,14 @@ namespace TatCalendar
         void RestoreRules()
         {
             DateTime reviewedDay = displayedDay;
-            var dialog = new CalendarDialog(Window, "RestoreDefaultsDialog", "Restore Defaults",
-                "Restore the seven event rules for " + (live ? "LIVE" : "TEST") + " and clear manual overrides in the save period.", 520);
-            dialog.Button("ConfirmRestore", "Restore Defaults", delegate { }, true);
+            var strategy = selectedStrategy;
+            string title = strategy == null ? "Restore Defaults" : "Reset strategy";
+            var dialog = new CalendarDialog(Window, "RestoreDefaultsDialog", title,
+                strategy == null ? "Restore the seven global event rules for " + AccessName +
+                " and clear global overrides in the save period. Strategy exceptions stay in place." :
+                "Reset all event rules and dates in the save period for " + strategy.Name +
+                " to follow global settings. Other strategies stay unchanged.", 520);
+            dialog.Button("ConfirmRestore", title, delegate { }, true);
             if (dialog.Window.ShowDialog() != true) return;
             if (today().Date != reviewedDay)
             {
@@ -637,7 +669,13 @@ namespace TatCalendar
                 Render();
                 return;
             }
-            draft.RestoreDefaults(reviewedDay);
+            if (strategy == null) draft.RestoreDefaults(reviewedDay);
+            else
+            {
+                strategy.Rules.Clear();
+                foreach (var date in strategy.Overrides.Keys.Where(IsInSavePeriod).ToArray())
+                    strategy.Overrides.Remove(date);
+            }
             SaveDraft();
         }
     }

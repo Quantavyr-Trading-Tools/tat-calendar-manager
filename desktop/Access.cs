@@ -138,7 +138,7 @@ namespace TatCalendar
                         Discover();
                     }
                     else connection = "Connected · " + CountLabel(snapshot.Rows.Count, "active schedule");
-                    if (saved) initialPlan = PlanIdentity();
+                    if (saved) { initialPlan = PlanIdentity(); strategyReview = false; }
                     notice = message;
                     Render();
                 }));
@@ -177,9 +177,53 @@ namespace TatCalendar
         {
             foreach (var row in plan.Included)
             {
-                string info = ChangeSet.Describe(row);
+                string info = ChangeSet.Describe(row) + (plan.HasStrategies ? "    ·    " + plan.StrategyLabel(row) : "");
                 if (!String.IsNullOrEmpty(row.Conflict)) info += "\nNeeds attention: " + row.Conflict;
                 yield return info;
+            }
+        }
+
+        IEnumerable<string> UpdateLines(ChangeSet plan)
+        {
+            foreach (var pair in plan.Changes)
+                foreach (var ids in new[] { pair.Value.Add, pair.Value.Remove })
+                {
+                    if (ids.Count == 0) continue;
+                    var rows = plan.Included.Where(r => ids.Contains(r.Id));
+                    string action = (ids == pair.Value.Add ? "Add" : "Remove managed") + "    ·    " + AccessDate(pair.Key);
+                    if (plan.HasStrategies)
+                    {
+                        yield return action + "    ·    " + String.Join("    ·    ", rows.GroupBy(plan.StrategyLabel)
+                            .Select(g => g.Key + "  " + String.Join(", ", g.Select(r => "#" + r.Key))));
+                        continue;
+                    }
+                    string names = String.Join(", ", rows.Select(r => r.Name).Where(name => !String.IsNullOrWhiteSpace(name)));
+                    yield return action + (names.Length == 0 ? "" : "    ·    " + names) +
+                        "    ·    Schedule IDs: " + String.Join(", ", ids);
+                }
+        }
+
+        IEnumerable<string> LocalLines(ChangeSet plan)
+        {
+            foreach (var entry in plan.Desired.Where(p => p.Value))
+            {
+                string reason = draft.Overrides.ContainsKey(entry.Key) ? "Manual Override" :
+                    String.Join(" / ", catalog.On(entry.Key).Select(s => s.Title));
+                if (plan.HasStrategies)
+                {
+                    if (plan.Source == null)
+                        reason = String.Join(", ", new Strategy[] { null }.Concat(draft.Strategies)
+                            .Where(s => draft.IsBlocked(entry.Key, catalog, s))
+                            .Select(s => s == null ? CalendarDraft.Global : s.Name));
+                    else if (plan.PlannedCount(entry.Key) < 0) reason = CalendarDraft.Global;
+                    else reason = String.Join(", ", plan.Included.Where(row =>
+                    {
+                        Strategy strategy;
+                        plan.Assignments.TryGetValue(row.Id, out strategy);
+                        return draft.IsBlocked(entry.Key, catalog, strategy);
+                    }).Select(plan.StrategyLabel).Distinct());
+                }
+                yield return AccessDate(entry.Key) + "    ·    " + reason;
             }
         }
 
@@ -227,14 +271,7 @@ namespace TatCalendar
                 BorderBrush = new SolidColorBrush(Color.FromRgb(216,225,237)) };
             if (saving)
             {
-                tabs.Items.Add(AccessTab("Dates to update", "PreviewChanges", plan.Changes.Select(p =>
-                {
-                    string names = String.Join(", ", plan.Included.Where(r => plan.Affected[p.Key].Contains(r.Id))
-                        .Select(r => r.Name).Where(name => !String.IsNullOrWhiteSpace(name)));
-                    return (p.Value ? "Add" : "Remove managed") + "    ·    " + AccessDate(p.Key) +
-                        (names.Length == 0 ? "" : "    ·    " + names) +
-                        "    ·    Schedule IDs: " + String.Join(", ", plan.Affected[p.Key]);
-                }), dialog));
+                tabs.Items.Add(AccessTab("Dates to update", "PreviewChanges", UpdateLines(plan), dialog));
             }
             if (showSchedules)
             {
@@ -248,9 +285,7 @@ namespace TatCalendar
             }
             if (!saving)
             {
-                tabs.Items.Add(AccessTab("Local plan", "PreviewPlan", plan.Desired.Where(p => p.Value).Select(p =>
-                    AccessDate(p.Key) + "    ·    " + (draft.Overrides.ContainsKey(p.Key) ? "Manual Override" :
-                    String.Join(" / ", catalog.On(p.Key).Select(s => s.Title)))), dialog));
+                tabs.Items.Add(AccessTab("Local plan", "PreviewPlan", LocalLines(plan), dialog));
                 if (String.IsNullOrEmpty(plan.Block)) tabs.SelectedIndex = tabs.Items.Count - 1;
             }
             dialog.Content.Children.Add(tabs);
@@ -281,8 +316,8 @@ namespace TatCalendar
             dialog.Line("Save period  ·  " + PeriodLabel(plan) + " (New York)");
             string warning = CatalogWarning(plan);
             if (warning != null) dialog.Notice(warning);
-            int additions = plan.Changes.Where(p => p.Value).Sum(p => plan.Affected[p.Key].Length);
-            int removals = plan.Changes.Where(p => !p.Value).Sum(p => plan.Affected[p.Key].Length);
+            int additions = plan.Changes.Values.Sum(p => p.Add.Count);
+            int removals = plan.Changes.Values.Sum(p => p.Remove.Count);
             dialog.Line(CountLabel(plan.Changes.Count, "distinct date") + "    ·    " +
                 CountLabel(additions, "addition") + "    ·    " + CountLabel(removals, "removal"));
             dialog.Line("A full database backup will be verified before saving.");
@@ -313,7 +348,7 @@ namespace TatCalendar
         {
             return ReadyToSave(plan) && !live && target != null && !target.Live &&
                 plan.Source.TargetDb == target && plan.Source.OwnershipVerified &&
-                !plan.PreviouslyLimited && CatalogWarning(plan) == null &&
+                !plan.HasStrategies && !strategyReview && !plan.PreviouslyLimited && CatalogWarning(plan) == null &&
                 !updates.Warning && refreshError == null;
         }
 

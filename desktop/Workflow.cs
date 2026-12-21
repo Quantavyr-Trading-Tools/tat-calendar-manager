@@ -52,7 +52,7 @@ namespace TatCalendar
         string PlanIdentity()
         {
             return draft.PeriodDays + "|" + String.Join(",", draft.Rules.OrderBy(p => p.Key).Select(p => p.Key + "=" + p.Value)) + "|" +
-                String.Join(",", draft.Overrides.OrderBy(p => p.Key).Select(p => p.Key.Ticks + "=" + p.Value));
+                String.Join(",", draft.Overrides.OrderBy(p => p.Key).Select(p => p.Key.Ticks + "=" + p.Value)) + "|" + draft.StrategySection();
         }
 
         bool ReadyToSave(ChangeSet plan)

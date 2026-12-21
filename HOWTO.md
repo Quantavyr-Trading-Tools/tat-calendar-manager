@@ -33,13 +33,26 @@ The bundled catalog covers December 2026 through December 31, 2027. If the perio
 
 ## Set a category rule
 
-In **Trading Rules**, select the button under **Edit local rule**. Market Holiday and FOMC Rate Decision default to **No Trade**. The other five categories default to **Normal**. If several events share a date, one **No Trade** rule blocks the day unless it has an override. **Restore Defaults** resets all seven rules and clears overrides in the current period after confirmation.
+In **Trading Rules**, leave **Rules for** set to **Global rules**. Select the button under **Edit global rule**. Market Holiday and FOMC Rate Decision default to **No Trade**. The other five categories default to **Normal**. If several events share a date, one **No Trade** rule blocks the day unless it has an override. **Restore Defaults** resets all seven global rules and clears global overrides in the current period after confirmation. Strategy exceptions stay in place.
 
 ![Trading Rules lists default and local decisions for seven categories](site/images/rules.png)
 
+## Set exceptions for a strategy
+
+In the local 0.3.12 build you can skip setup entirely. New and unassigned schedules use global settings. TEST and LIVE keep separate strategies.
+
+1. Open **Trading Rules → Manage strategies…**, enter a name and choose **Add strategy**. After a successful read, assign one or more active schedules to that name. Each schedule can have one strategy. Choose **Apply locally**.
+2. Select the strategy under **Rules for**. Leave **Use global** wherever the rule should follow future global edits. Select **Normal** or **No Trade** to keep an explicit setting even when the global rule changes.
+3. For a single date, click a day in **Calendar** or its status in **Upcoming Events**. Choose **Applies to** and set **This date only**. **Inherit** removes that date exception. **Add Blackout Date** also offers a scope.
+4. Review the effective plan. A strategy date wins over a global date. Without a date override, each category uses its strategy rule or the global rule. Any effective **No Trade** category blocks the day. **Reset strategy** restores inheritance for every category and for dates in the current period. Assignments remain in place.
+
+For example, set CPI to **No Trade** only for Iron Condor, assigned to two of three schedules. With a global setting of **Normal**, the overview shows **No Trade 2/3**. Set one CPI date to **Normal** for Iron Condor to skip only that occurrence. The next CPI date still follows the strategy rule.
+
+Offline, **Varies** means local settings disagree. After a read, the overview counts active schedules. A strategy without assigned schedules affects none. If a link becomes outdated, review the schedule IDs in **Manage strategies…**, clear outdated links and assign the intended schedules again. Removing a local strategy returns its schedules to global rules. Existing manual TAT entries are preserved. A strategy draft needs version 0.3.12 or later.
+
 ## Make an exception and undo it
 
-In **Calendar**, select a day and choose **Change to Normal** or **Change to No Trade**. Use **Add Blackout Date** to add an available date directly. Choose **Reset Override** in the day dialog or **Reset** in the event list to follow the rules again.
+Without strategies, in **Calendar**, select a day and choose **Change to Normal** or **Change to No Trade**. Use **Add Blackout Date** to add an available date directly. Choose **Reset Override** in the day dialog or **Reset** in the event list to follow the rules again.
 
 The **No Trade** label describes your plan. **Closed** describes the regular exchange session. A yellow **Manual Override** label identifies a date with its own setting.
 
@@ -57,7 +70,7 @@ January 1 is already on schedule 1. Schedules 2 and 4 are missing it. The compar
 
 After saving, a result window shows the number of dates and schedules updated or explains a failure. Choose **OK** to close it. When the last read shows no changes for the save period, **Save to TAT** displays **Nothing to save** without writing. Use **Reload from TAT** if schedules may have changed elsewhere.
 
-**Save to TEST** starts a write to the connected TEST database without another prompt. It appears when the target and ownership are verified, there are eligible changes, calendar coverage and sources are clear and the draft has no legacy schedule restriction. The plan includes all active trade schedules and can remove app-owned dates. Choose **Review dates** to inspect the plan and use the full confirmation flow if you decide to save from the review. Saving from the exit or instance-change prompt, saving to LIVE and saving through eligible plans with warnings or legacy scope restrictions also require review and confirmation. For offline evaluation, leave real TEST and LIVE data disconnected. [Evaluation and write boundaries](SECURITY.md#evaluation-and-write-boundaries)
+**Save to TEST** starts a write to the connected TEST database without another prompt. It appears when the target and ownership are verified, there are eligible changes, calendar coverage and sources are clear and the draft has no strategies or legacy schedule restriction. Plans with strategies require a review and typed confirmation even in TEST. The plan includes all active trade schedules and can remove app-owned dates. Choose **Review dates** to inspect the plan and use the full confirmation flow if you decide to save from the review. Saving from the exit or instance-change prompt, saving to LIVE and saving through eligible plans with warnings or legacy scope restrictions also require review and confirmation. For offline evaluation, leave real TEST and LIVE data disconnected. [Evaluation and write boundaries](SECURITY.md#evaluation-and-write-boundaries)
 
 ## Troubleshooting
 

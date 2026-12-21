@@ -63,7 +63,7 @@ namespace TatCalendar
             Assert(partial.Source.HasTradeSchedules && partial.Included.Single().Id == 8 &&
                 partial.Block.StartsWith("Inventory incomplete.") && !partial.CanApply,
                 "A valid schedule does not hide an unidentifiable active row");
-            Block(() => partial.Source.Save(partial.Changes, partial.Selected, partial.End), "Incomplete inventory cannot write");
+            Block(() => partial.Source.Save(partial), "Incomplete inventory cannot write");
             Assert(!Directory.Exists(target.StateRoot), "Schedule discovery creates no ownership state");
         }
     }

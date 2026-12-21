@@ -4,7 +4,7 @@
 
 The app looks for local TAT files in the selected TEST or LIVE location. You choose whether to read schedules. **Work offline** skips this read. Changing blackout dates requires a deliberate save. The **Save to TEST** button starts a write immediately when the plan qualifies. LIVE and other save paths use review and confirmation. [Write boundaries](../SECURITY.md#evaluation-and-write-boundaries) The app has no account, usage analytics or automatic crash reporting.
 
-Drafts, settings, validated calendar dates, ownership records and database backups stay on your PC under `%LOCALAPPDATA%\TAT Calendar Manager`. A full backup can include sensitive information beyond the calendar. TEST and LIVE have separate drafts and database records. Calendar preferences and validated dates are shared. Uninstalling leaves local records and applied changes in place. Keep recovery files together and secure. [Recovery guidance](../SECURITY.md#if-something-goes-wrong)
+Drafts, settings, validated calendar dates, ownership records and database backups stay on your PC under `%LOCALAPPDATA%\TAT Calendar Manager`. A full backup can include sensitive information beyond the calendar. TEST and LIVE have separate drafts and database records. Drafts with strategies include local strategy names, exceptions, schedule IDs and fingerprints used to validate assignments. Calendar preferences and validated dates are shared. Uninstalling leaves local records and applied changes in place. Keep recovery files together and secure. [Recovery guidance](../SECURITY.md#if-something-goes-wrong)
 
 ## App updates
 

@@ -1309,14 +1309,14 @@ namespace TatCalendar
             var snapshot = new CalendarStore(test, () => Today);
             var plan = new ChangeSet(snapshot, draft, catalog, Today);
             Assert(plan.Changes.Count == 17 && plan.ChangedTemplates.Count == 24, "365-day bulk preview covers 17 dates and 24 schedules");
-            snapshot.Save(plan.Changes, plan.Selected, plan.End);
+            snapshot.Save(plan);
             snapshot = new CalendarStore(test, () => Today);
             Assert(snapshot.Rows.All(row => row.Owned.Count == (row.Id == 1 ? 16 : 17))
                 && snapshot.Managed(First) == 23 && snapshot.Existing(First) == 24, "Bulk apply preserves one existing manual entry");
             draft.Rules["closed"] = false;
             draft.Rules["decision"] = false;
             plan = new ChangeSet(snapshot, draft, catalog, Today);
-            snapshot.Save(plan.Changes, plan.Selected, plan.End);
+            snapshot.Save(plan);
             snapshot = new CalendarStore(test, () => Today);
             Assert(snapshot.Rows.All(row => row.Owned.Count == 0) && snapshot.Existing(First) == 1,
                 "Bulk rollback removes only owned entries");
@@ -1391,6 +1391,8 @@ namespace TatCalendar
             SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext());
             try
             {
+                CheckMixedStrategySave(Path.Combine(root, "StrategySave"));
+                CheckStrategyUi(Path.Combine(root, "Strategies"), output);
                 CheckUiOffline(Path.Combine(root, "Offline"), output);
                 CheckUiFeeds(Path.Combine(root, "Feeds"), output);
                 CheckUiWritePeriod(Path.Combine(root, "WritePeriod"), output);

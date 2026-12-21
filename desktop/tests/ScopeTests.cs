@@ -33,7 +33,7 @@ namespace TatCalendar
             var all = new ChangeSet(snapshot, draft, catalog, Today);
             Assert(!all.CanApply && !all.PreviouslyLimited && all.Selected.SetEquals(new long[] { 1, 2, 4 }) &&
                 all.Block.Contains("#4") && all.Block.Contains("TradeExactDates"), "A conflicting schedule blocks the entire plan");
-            Block(() => snapshot.Save(all.Changes, all.Selected, all.End), "Conflicting schedules cannot be silently skipped");
+            Block(() => snapshot.Save(all), "Conflicting schedules cannot be silently skipped");
             Block(() => snapshot.Save(Choose(First, true), new HashSet<long>()), "Empty confirmed scope rejected");
             Block(() => snapshot.Save(Choose(First, true), new HashSet<long> { 2, 999 }), "Unknown schedule rejected");
 
@@ -42,18 +42,18 @@ namespace TatCalendar
             var groups = new ChangeSet(snapshot, draft, catalog, Today);
             Assert(groups.PreviouslyLimited && !groups.CanApply && groups.Selected.SetEquals(all.Selected) &&
                 groups.Block == all.Block, "Legacy group choices cannot hide a conflict in another group");
-            Block(() => snapshot.Save(groups.Changes, groups.Selected, groups.End), "All reviewed IDs include the conflicting schedule");
+            Block(() => snapshot.Save(groups), "All reviewed IDs include the conflicting schedule");
             Alter(target, "UPDATE ScheduleMaster SET TradeExactDates=NULL WHERE ScheduleMasterID=4");
             snapshot = OpenFixture(target);
             groups = new ChangeSet(snapshot, draft, catalog, Today);
             Assert(groups.CanApply && groups.Selected.SetEquals(all.Selected) &&
-                groups.Affected[First].SequenceEqual(new long[] { 2, 4 }),
+                groups.Changes[First].Add.SequenceEqual(new long[] { 2, 4 }),
                 "Empty and missing legacy groups do not limit the review or replace manual entries");
             var partial = new ChangeSet(snapshot, draft, catalog, Today);
             partial.Selected.Remove(4);
             Block(() => snapshot.Save(partial), "The application cannot save a subset of active schedules");
             Alter(target, "UPDATE ScheduleGroup SET ScheduleGroupName='Renamed' WHERE ScheduleGroupID=0");
-            Block(() => snapshot.Save(groups.Changes, groups.Selected, groups.End), "Group rename invalidates the preview");
+            Block(() => snapshot.Save(groups), "Group rename invalidates the preview");
 
             // Recreate historical writes with explicit recipient IDs. The store must never expand them.
             snapshot = OpenFixture(target);
@@ -78,29 +78,29 @@ namespace TatCalendar
             Assert(templates.PreviouslyLimited && templates.CanApply && templates.Scope == "All active schedules" &&
                 templates.Selected.SetEquals(all.Selected) && templates.ChangedTemplates.SetEquals(new long[] { 2, 4 }) &&
                 templates.Preserved == 1 && templates.Changes.Count == 2 &&
-                !templates.Changes[First] && templates.Affected[First].Single() == 2 &&
-                templates.Changes[Second] && templates.Affected[Second].Single() == 4,
+                templates.Changes[First].Add.Count == 0 && templates.Changes[First].Remove.Single() == 2 &&
+                templates.Changes[Second].Remove.Count == 0 && templates.Changes[Second].Add.Single() == 4,
                 "A saved limited draft exposes additions and managed removals beyond its former selection");
             Assert(Values(target.Database) == before && draft.Scope == ScopeMode.Templates &&
                 draft.TemplateIds.SetEquals(new long[] { 1, 3 }), "Preview leaves TAT and the legacy draft intact");
             draft.CheckCurrent();
             Alter(target, "INSERT INTO ScheduleMaster VALUES(6,-15,1,'Trade',NULL,NULL,'New schedule')");
-            Block(() => snapshot.Save(templates.Changes, templates.Selected, templates.End), "New schedule invalidates an approved inventory");
+            Block(() => snapshot.Save(templates), "New schedule invalidates an approved inventory");
             snapshot = OpenFixture(target);
             Assert(snapshot.Groups.ContainsKey(-15) && snapshot.Rows.Any(row => row.Id == 6) &&
                 String.IsNullOrEmpty(snapshot.WriteBlockReason) && Values(target.Database) == before + "|-",
                 "Newly discovered schedule and prior data remain unchanged after a stale save");
             templates = new ChangeSet(snapshot, draft, catalog, Today);
             Alter(target, "DELETE FROM ScheduleMaster WHERE ScheduleMasterID=4");
-            Block(() => snapshot.Save(templates.Changes, templates.Selected, templates.End),
+            Block(() => snapshot.Save(templates),
                 "Unowned schedule removal invalidates an approved inventory");
             snapshot = OpenFixture(target);
             templates = new ChangeSet(snapshot, draft, catalog, Today);
             Assert(templates.PreviouslyLimited && templates.CanApply && templates.Selected.SetEquals(new long[] { 1, 2, 6 }) &&
-                templates.Affected[First].Single() == 2 && templates.Affected[Second].Single() == 6,
+                templates.Changes[First].Remove.Single() == 2 && templates.Changes[Second].Add.Single() == 6,
                 "Fresh review includes the new schedule and excludes the deleted one");
             before = Values(target.Database);
-            var backup = snapshot.Save(templates.Changes, templates.Selected, templates.End);
+            var backup = snapshot.Save(templates);
             snapshot = OpenFixture(target);
             Assert(Values(backup) == before && snapshot.Existing(First) == 1 && snapshot.Managed(First) == 0 &&
                 snapshot.Rows.Single(row => row.Id == 1).Dates.Contains(First) && snapshot.Managed(Second) == 3 &&

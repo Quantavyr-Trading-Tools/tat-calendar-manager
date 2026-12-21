@@ -1,5 +1,11 @@
 # Windows changelog
 
+## 0.3.12 · Local Windows build
+
+- Start every schedule with global rules. Assign schedules to local strategies in **Trading Rules** and override individual categories or dates.
+- Review separate additions and managed removals per strategy, including opposite changes on the same day. Changed or missing assignments block saving until reviewed.
+- Strategy drafts use format 3. Older builds cannot load them. Drafts without strategies stay in format 2.
+
 ## 0.3.11 · Windows x64 beta
 
 - Recheck the writer and lock the prepared ownership record through the database commit. Reject drafts bound to the wrong instance.

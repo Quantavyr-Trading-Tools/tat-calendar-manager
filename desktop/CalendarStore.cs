@@ -98,7 +98,15 @@ namespace TatCalendar
         // Fixtures must also reproduce historical, limited-schedule writes.
         internal string Save(SortedDictionary<DateTime, bool> selection, ISet<long> selectedIds, DateTime end)
         {
-            return SaveDates(selection, selectedIds, end);
+            var changes = new SortedDictionary<DateTime, ScheduleChanges>();
+            foreach (var p in selection)
+            {
+                var rows = Rows.Where(r => selectedIds.Contains(r.Id));
+                changes.Add(p.Key, new ScheduleChanges(
+                    rows.Where(r => p.Value && !r.Dates.Contains(p.Key)).Select(r => r.Id),
+                    rows.Where(r => !p.Value && r.Owned.Contains(p.Key)).Select(r => r.Id)));
+            }
+            return SaveDates(changes, selectedIds, end);
         }
 #endif
 
@@ -143,7 +151,7 @@ namespace TatCalendar
         }
 
         // Only write to the exact IDs and within the period approved in both dialogs.
-        string SaveDates(SortedDictionary<DateTime, bool> selection, ISet<long> selectedIds, DateTime end)
+        string SaveDates(SortedDictionary<DateTime, ScheduleChanges> selection, ISet<long> selectedIds, DateTime end)
         {
             Target.Require(WriteBlockReason == "", WriteBlockReason);
             Target.Require(Ledger.Snapshot(Rows) == preview, "The preview changed. Reload from TAT before saving.");
@@ -152,14 +160,21 @@ namespace TatCalendar
             Target.Require(ids.Count > 0 && selected.Count == ids.Count, "Reload from TAT and review the schedules.");
             foreach (var row in selected)
                 Target.Require(row.Conflict == "", "Trade schedule #" + row.Key + " cannot be changed. " + row.Conflict);
-            selection = new SortedDictionary<DateTime, bool>(selection);
+            selection = new SortedDictionary<DateTime, ScheduleChanges>(selection);
             CheckPeriod(selection.Keys, end);
-            Target.Require(selection.Count > 0 && selection.All(p =>
-                selected.Any(r => p.Value ? !r.Dates.Contains(p.Key) : r.Owned.Contains(p.Key))),
-                "Only dates with pending changes can be saved.");
-            var add = selection.Where(p => p.Value).Select(p => p.Key).ToList();
-            var remove = new HashSet<DateTime>(selection.Where(p => !p.Value).Select(p => p.Key));
-            var after = Rows.Select(r => ids.Contains(r.Id) ? r.Change(add, remove) : r).ToList();
+            var byId = selected.ToDictionary(r => r.Id);
+            Target.Require(selection.Count > 0, "Only dates with pending changes can be saved.");
+            foreach (var p in selection)
+            {
+                var change = p.Value;
+                Target.Require(change.Add.Count + change.Remove.Count > 0 &&
+                    change.Add.All(key => ids.Contains(key) && !byId[key].Dates.Contains(p.Key)) &&
+                    change.Remove.All(key => ids.Contains(key) && byId[key].Owned.Contains(p.Key)),
+                    "Only dates with pending changes can be saved.");
+            }
+            var after = Rows.Select(r => !ids.Contains(r.Id) ? r : r.Change(
+                selection.Where(p => p.Value.Add.Contains(r.Id)).Select(p => p.Key),
+                new HashSet<DateTime>(selection.Where(p => p.Value.Remove.Contains(r.Id)).Select(p => p.Key)))).ToList();
 
             TargetDb.CheckWriter();
             string folder = TargetDb.StateRoot;
