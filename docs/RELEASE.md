@@ -4,6 +4,8 @@ Use a clean Windows x64 checkout with Git, PowerShell 7 with Roslyn, [build prer
 
 ## Verify the project site
 
+Complete the [commit and installer checks](CHECKS.md), including the one-time browser dependency setup, before packaging.
+
 After updating AssemblyFileVersion, run `./scripts/CheckSite.ps1 -SyncVersion` to update the site version and release URLs. Review the diff, README, test limits, installation guide and release notes together. Run `./scripts/CheckSource.ps1` and `./scripts/CheckSite.ps1` before packaging. The checks use local files. Confirm the six public assets and tagged documentation after publication.
 
 Windows CI runs `node scripts/CheckBrowser.cjs` with Edge and the locked Playwright Core dependency from scripts/browser installed outside the source tree. The tests intercept the feedback request. Never send live feedback during testing.

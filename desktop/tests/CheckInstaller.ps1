@@ -1,17 +1,20 @@
-# Run only on a clean Windows profile after Build.ps1. Never launch the installed application.
+# Without -PackageOnly use a clean Windows test profile. Never launch the installed application.
+param([switch]$PackageOnly)
 $ErrorActionPreference = 'Stop'
 $root = (Get-Item -LiteralPath $PSScriptRoot).Parent.Parent.FullName
 $binary = Join-Path $root 'build\desktop\TAT-Calendar-Manager.exe'
 $version = ([version](Get-Item -LiteralPath $binary).VersionInfo.FileVersion).ToString(3)
 $setup = Join-Path $root "dist\desktop\TAT-Calendar-Manager-Setup-$version.exe"
-$registration = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{B094EFA7-E15C-48A6-8985-C343B752CF07}_is1'
-foreach ($hive in 'HKCU:', 'HKLM:') {
-    if (Test-Path -LiteralPath "$hive\$registration") { throw 'Existing installation found. Skipping installer test.' }
-}
 $expected = (Get-Content -LiteralPath ($setup + '.sha256') -Raw).Trim()
 if ("$((Get-FileHash -LiteralPath $setup).Hash)  $([IO.Path]::GetFileName($setup))" -ne $expected) { throw 'Setup checksum mismatch.' }
 $setupVersion = (Get-Item -LiteralPath $setup).VersionInfo.FileVersion.Trim()
 if ($setupVersion -ne "$version.0") { throw "Unexpected installer version: $setupVersion" }
+Write-Output "Verified installer version $version and SHA-256."
+if ($PackageOnly) { return }
+$registration = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{B094EFA7-E15C-48A6-8985-C343B752CF07}_is1'
+foreach ($hive in 'HKCU:', 'HKLM:') {
+    if (Test-Path -LiteralPath "$hive\$registration") { throw 'Existing installation found. Skipping installer test.' }
+}
 $testRoot = Join-Path $root ('build\setup-' + [guid]::NewGuid().ToString('N'))
 $destination = Join-Path $testRoot 'App'
 $installed = Join-Path $destination 'TAT-Calendar-Manager.exe'
