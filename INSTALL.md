@@ -81,7 +81,7 @@ GitHub also generates source archives. Their checksums differ from the named rel
 
 Extract the verified ZIP to a short local path such as `C:\src`. Deep folder nesting can make SQLite fail to open a temporary test backup with error 14. If that happens, use a shorter path and repeat the checks.
 
-Use the complete 0.3.12 source tree. Review the code and scripts before running them. Open Windows PowerShell or PowerShell 7 at the repository root. The build uses the x64 C# compiler at `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe`, WPF and `docs\source-review.json`.
+Use the complete source tree. Review the code and scripts before running them. Open PowerShell 7 with Roslyn at the repository root. Install Node.js with npm for the security check. It sends browser test dependency names and versions to the public npm registry and stops if the audit fails or reports high or critical vulnerabilities. The build uses the x64 C# compiler at `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe`, WPF and `docs\source-review.json`.
 
 ```powershell
 .\scripts\check.ps1

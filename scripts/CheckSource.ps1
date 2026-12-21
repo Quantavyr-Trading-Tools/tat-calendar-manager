@@ -4,6 +4,7 @@ param([switch]$Archive)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $files = @(Get-ChildItem $root -File -Force)
+if (!$Archive) { $files = @($files | Where-Object Name -ne '.git') }
 $dirs = 'desktop','scripts','site','docs','.github'
 if ($Archive) {
     foreach ($d in Get-ChildItem $root -Directory -Force) {
@@ -23,7 +24,7 @@ foreach ($file in $files) {
     }
     if ($file.Extension -eq '.png') { continue }
     $text = [IO.File]::ReadAllText($file.FullName)
-    if ($text -match '(?i)[a-z]:[\\/]users[\\/](?!public[\\/])[\w.-]+[\\/]|-----BEGIN (RSA |EC )?PRIVATE KEY-----|gh[pousr]_[a-zA-Z0-9]{36}|github_pat_\w{40}') {
+    if ($text -match '(?i)[a-z]:[\\/]users[\\/](?!public[\\/])[\w.-]+[\\/]|-----BEGIN (RSA |EC |OPENSSH |DSA |ENCRYPTED )?PRIVATE KEY-----|gh[pousr]_[a-zA-Z0-9]{36}|github_pat_\w{40}') {
         throw "Check for private data in $name"
     }
     if ($file.Extension -eq '.yml') {
