@@ -28,8 +28,9 @@
       </a>
       <nav aria-label="Main">
         <a href="#demo">Demo</a>
-        <a href="#safety">Write boundaries</a>
+        <a href="#safety">Using TAT</a>
         <a href="#how-to">FAQ</a>
+        <a href="#contact">Help</a>
         <a class="nav-cta" href="#install">Downloads <span aria-hidden="true">↓</span></a>
       </nav>
     </div>
@@ -40,13 +41,13 @@
       <div class="wrap hero-grid">
         <div class="intro">
           <p class="eyebrow">Quantavyr Trading Tools · Windows x64 · Beta 0.3.12</p>
-          <h1>Plan your <em>blackout dates.</em></h1>
-          <p class="lead">Bring market holidays, Fed meetings and economic releases into one calendar. Set global blackout rules for Trade Automation Toolbox, then adjust individual rules or dates for each strategy.</p>
+          <h1>Choose days <em>to skip trading.</em></h1>
+          <p class="lead">Plan blackout dates for Trade Automation Toolbox (TAT). Skip Fed meeting days across your schedules or make an exception for just one strategy.</p>
           <div class="actions">
-            <a class="button primary" href="#demo">Explore the demo <span aria-hidden="true">↓</span></a>
-            <a class="button secondary" href="#install">Get the beta</a>
+            <a class="button primary" href="#demo">Try the demo <span aria-hidden="true">↓</span></a>
+            <a class="button secondary" href="#install">Windows download</a>
           </div>
-          <p class="note"><strong>Evaluate offline with synthetic data.</strong> Use a clean Windows profile without TAT. <a href="#safety">Read the TEST and LIVE write boundaries.</a></p>
+          <p class="note"><strong>Already using TAT?</strong> Start with the browser demo. It shows sample schedules without connecting to TAT. <a href="#safety">Before installing the beta</a></p>
         </div>
         <figure class="hero-shot">
           <a class="shot-link" href="images/events.png">
@@ -63,7 +64,7 @@
     <section class="section wrap" id="demo" aria-labelledby="demo-heading">
       <div class="section-heading">
         <h2 id="demo-heading">From rules to a plan</h2>
-        <p>Follow four steps through the Windows app. Every screenshot uses synthetic data.</p>
+        <p>Pick a step or press Play walkthrough. These are sample screens. You can leave TAT open. Nothing will change on your PC.</p>
       </div>
       <div class="demo" data-demo>
         <div class="demo-controls" hidden>
@@ -94,7 +95,7 @@
           <figure class="demo-step" id="step-calendar">
             <figcaption>
               <h3>2. Make an exception for one day</h3>
-              <p>In <strong>Calendar</strong>, select a date inside the save period to change the decision. In this example, a <strong>Normal</strong> override keeps January 27 tradable even though it has an FOMC rate decision.</p>
+              <p>In <strong>Calendar</strong>, select a date inside the save period to change the decision. In this example, a <strong>Normal</strong> override removes January 27 from the local blackout plan even though it has an FOMC rate decision.</p>
             </figcaption>
             <a class="shot-link" href="images/calendar.png">
               <img class="screenshot" src="images/calendar.png" width="1366" height="768" loading="lazy" alt="January 2027 calendar with market holidays and a yellow manual override on January 27.">
@@ -114,7 +115,7 @@
           <figure class="demo-step" id="step-review">
             <figcaption>
               <h3>4. See what a connected review shows</h3>
-              <p>After an approved read, <strong>Review dates</strong> compares the plan with active trade schedules. This synthetic TEST example shows six dates across three schedules and two preserved manual entries.</p>
+              <p>This example shows what <strong>Review dates</strong> would display after reading TAT. Six dates would change across three schedules. Two manual entries stay in place. You can stop here without connecting anything.</p>
             </figcaption>
             <a class="shot-link" href="images/review.png">
               <img class="screenshot" src="images/review.png" width="1366" height="768" loading="lazy" alt="Schedule review shows six dates to update on three active TEST schedules and two preserved entries.">
@@ -128,13 +129,13 @@
     <section class="section band" id="quickstart" aria-labelledby="quickstart-heading">
       <div class="wrap">
         <div class="section-heading">
-          <h2 id="quickstart-heading">Try your first local plan</h2>
-          <p>Use a clean Windows profile without TAT for this exercise.</p>
+          <h2 id="quickstart-heading">Try one day and undo it</h2>
+          <p>Only try this in a separate Windows account without TAT or real trading data. Otherwise, use the browser demo above.</p>
         </div>
         <ol class="quickstart-steps">
           <li>
             <h3>Start in TEST</h3>
-            <p>Open the beta after <a href="#install">setup</a> or a <a href="#build">local build</a>. Leave TEST selected. Choose <strong>Work offline</strong> if prompted.</p>
+            <p>After <a href="#install">installation</a>, open Calendar Manager from Start. Leave <strong>TEST</strong> selected. Choose <strong>Work offline</strong> if asked. “No TEST database found” is normal here.</p>
           </li>
           <li>
             <h3>Pick a day</h3>
@@ -142,7 +143,7 @@
           </li>
           <li>
             <h3>Check and reset</h3>
-            <p>Choose <strong>View dates</strong> to find the day in your plan. Close the preview and reopen the day. Choose <strong>Reset Override</strong> to undo.</p>
+            <p>Choose <strong>View dates</strong> to find the day in your plan. Close the preview and reopen the day. Choose <strong>Reset Override</strong>. Check <strong>View dates</strong> again. Your day should be gone.</p>
           </li>
         </ol>
       </div>
@@ -150,17 +151,17 @@
 
     <section class="section wrap" id="safety" aria-labelledby="safety-heading">
       <div class="section-heading">
-        <h2 id="safety-heading">Write boundaries for TEST and LIVE</h2>
-        <p>Keep real TEST and LIVE databases disconnected during evaluation. Compatibility with real TAT databases and the effect on future scheduling remain unverified.</p>
+        <h2 id="safety-heading">What changes in TAT?</h2>
+        <p>Editing the calendar changes your draft only. A separate save can change real schedules. We have not verified this beta with real TAT data. Keep both TEST and LIVE disconnected.</p>
       </div>
       <div class="boundary-grid">
         <article class="boundary test">
           <h3>TEST</h3>
-          <p><strong>Save to TEST can write immediately.</strong> Plans with strategies require review and instance confirmation. After an approved read, this button appears for eligible changes to a verified TEST target. Choose <strong>Review dates</strong> first to inspect changes before any write.</p>
+          <p><strong>TEST is a separate database.</strong> After you allow a read, <strong>Save to TEST</strong> can change schedules in one click. Plans with strategies require review and confirmation. For practice, use <strong>View dates</strong> without connecting.</p>
         </article>
         <article class="boundary live">
           <h3>LIVE</h3>
-          <p><strong>LIVE saves always require confirmation.</strong> Review the changes, acknowledge the active schedules, allow write access and type the exact instance name.</p>
+          <p><strong>LIVE saves always require confirmation.</strong> Stay out of LIVE during practice. Calendar Manager does not place or cancel orders, change open positions or edit daily tasks.</p>
         </article>
       </div>
       <p class="boundary-note">Every write requires a verified backup and is limited to future blackout dates within the save period on active trade schedules. Edits save to a local draft. Manual dates, daily tasks and other fields are preserved. Only verified app-owned dates can be removed. <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/v0.3.12/SECURITY.md#evaluation-and-write-boundaries">Full write and recovery guidance</a></p>
@@ -173,6 +174,22 @@
           <p>See the <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/v0.3.12/HOWTO.md">user guide</a> for detailed steps and troubleshooting.</p>
         </div>
         <div class="faq">
+          <details>
+            <summary>Do I need to close TAT or leave Calendar Manager running?</summary>
+            <p>You can leave TAT open for this browser demo. Calendar Manager saves your draft on your PC, so you can close it after planning. Closing it does not undo dates already saved to TAT. We have not verified how a running TAT handles external changes.</p>
+          </details>
+          <details>
+            <summary>Will Calendar Manager find my TAT installation?</summary>
+            <p>It looks for a local database for the selected TAT environment (TEST or LIVE) and asks before reading it. If you see a real database during practice, choose <strong>Work offline</strong>. You can still plan dates. Calendar updates have separate settings.</p>
+          </details>
+          <details>
+            <summary>What happens to dates I entered myself?</summary>
+            <p>They stay in place. Calendar Manager only removes future dates it can verify it added to that schedule. Choosing <strong>Normal</strong> does not cancel a manual blackout.</p>
+          </details>
+          <details>
+            <summary>When will TAT use a saved date?</summary>
+            <p>The exact timing is unverified. TAT may need a restart or its nightly reset. <strong>Reload from TAT</strong> only updates the view in Calendar Manager. A saved date alone does not guarantee a trade will be skipped.</p>
+          </details>
           <details>
             <summary>How do I block CPI days for just one strategy?</summary>
             <p>In Trading Rules, open Manage strategies and assign the relevant schedules. Select that strategy under Rules for and set CPI to No Trade. Leave other rules on Use global. A strategy-specific date takes priority over a global date.</p>
@@ -206,35 +223,62 @@
     <section class="section obtain" id="install" aria-labelledby="install-heading">
       <div class="wrap">
         <div class="section-heading">
-          <h2 id="install-heading">Download beta 0.3.12</h2>
-          <p>Windows 10 or later · x64 · .NET Framework 4.8 or later · Windows SQLite</p>
+          <h2 id="install-heading">Download for Windows</h2>
+          <p>Free beta 0.3.12 for 64-bit Windows 10 or 11. Use a separate Windows account without TAT. If that’s not possible, <a href="#demo">try the demo instead</a>.</p>
         </div>
         <div class="package-grid">
           <article class="package">
-            <h3>Windows setup <span class="flag">Unsigned</span></h3>
-            <p>Use a clean Windows profile without TAT. Test only with synthetic data. Keep Windows protections enabled.</p>
-            <a class="button primary" href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/tag/v0.3.12">Get setup and SHA-256 <span aria-hidden="true">↗</span></a>
-            <p>Compare the hash with the release notes before running the installer. A checksum alone cannot verify the publisher.</p>
-            <pre tabindex="0"><code>Get-FileHash .\TAT-Calendar-Manager-Setup-0.3.12.exe -Algorithm SHA256</code></pre>
+            <h3>1. Download both files <span class="flag">Unsigned</span></h3>
+            <p>Save both files in Downloads. Keep their original names and leave the installer closed for now.</p>
+            <a class="button primary" href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-Setup-0.3.12.exe">Download for Windows ↓</a>
+            <p><a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-Setup-0.3.12.exe.sha256">Download verification file (.sha256)</a></p>
+            <p>If the small file opens as text, save it with its original name. Both files are also on the <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/tag/v0.3.12">GitHub release page</a>.</p>
+            <p><strong>Windows may show an unknown publisher.</strong> If Windows blocks setup or you are unsure, stop. Keep Windows protections enabled.</p>
           </article>
-          <article class="package" id="build">
-            <h3>Build from source</h3>
-            <p>Check the <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-Source-0.3.12.zip.sha256">ZIP checksum</a> before extracting to a short path. Review the scripts before running them.</p>
-            <a class="button secondary" href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-Source-0.3.12.zip">Source ZIP <span aria-hidden="true">↓</span></a>
-            <p>Run this in PowerShell from the repository root.</p>
-            <pre tabindex="0"><code>.\scripts\check.ps1</code></pre>
-            <p>The command builds the app at <code>build\desktop\TAT-Calendar-Manager.exe</code> and runs synthetic checks. To build a setup package with Inno Setup 6, follow the <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/v0.3.12/INSTALL.md">installation guide</a>.</p>
-            <p><a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-0.3.12.cdx.json">Dependency inventory</a> · <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-0.3.12.cdx.json.sha256">SHA-256</a></p>
+          <article class="package" id="verify">
+            <h3>2. Check my download</h3>
+            <p>Choose the two files from Downloads. This check runs in your browser. Nothing is uploaded.</p>
+            <div id="checker" hidden>
+              <label>Windows installer (.exe)<input type="file" id="setup-file" accept=".exe"></label>
+              <label>Verification file (.sha256)<input type="file" id="checksum-file" accept=".sha256"></label>
+              <p id="result" role="status" aria-live="polite"></p>
+            </div>
+            <p id="fallback">The browser check needs JavaScript and a secure connection. <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/v0.3.12/INSTALL.md#technical-details">Check manually</a> or use the demo.</p>
+            <p>A match checks the file contents, not the publisher. Only run a matching installer from a source you trust.</p>
           </article>
+        </div>
+        <div class="package next">
+          <h3>3. Install and start in TEST</h3>
+          <p>Open the verified .exe in your practice account. Keep the suggested folder, choose <strong>Install</strong>, then <strong>Finish</strong>. Open <strong>TAT Calendar Manager</strong> from Start.</p>
+          <p><a href="#quickstart">Try one day and undo it</a> · <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/v0.3.12/INSTALL.md">Installation help</a></p>
+          <details id="build">
+            <summary>Technical requirements and developer files</summary>
+            <p>Requires .NET Framework 4.8 or later and Windows SQLite. <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/v0.3.12/INSTALL.md#build-from-source">Build instructions</a></p>
+            <p><a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-Source-0.3.12.zip">Source ZIP</a> · <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-Source-0.3.12.zip.sha256">ZIP checksum</a> · <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-0.3.12.cdx.json">Dependency inventory</a> · <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-0.3.12.cdx.json.sha256">Inventory checksum</a></p>
+          </details>
         </div>
       </div>
     </section>
+    <script src="verify.js"></script>
 
-    <section class="section wrap split contact" id="contact">
+    <section class="section wrap" id="contact" aria-labelledby="help-heading">
+      <div class="section-heading">
+        <h2 id="help-heading">How can we help?</h2>
+        <p>Choose a form, sign in to GitHub and give your post a short title. English and German are welcome. You can read replies on the same page.</p>
+      </div>
+      <p class="note"><strong>Posts are public.</strong> Use made-up examples only. Leave out personal details, trading data, screenshots, logs and files.</p>
+      <div class="help-links">
+        <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/issues/new?template=question.yml"><strong>Ask a question ↗</strong>Get help with setup or using the calendar.</a>
+        <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/issues/new?template=feature.yml"><strong>Suggest a feature ↗</strong>Tell us what would make planning easier.</a>
+        <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/issues/new?template=bug.yml"><strong>Report a problem ↗</strong>Describe what happened and what you expected.</a>
+      </div>
+      <p><a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/issues">Browse existing answers</a> · <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/issues/new?template=calendar.md">Correct a calendar date</a> · <a href="#how-to">Read the FAQ</a></p>
+      <p class="note"><strong>Unexpected changes to trading data or a security issue?</strong> Stop saving. <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/security/advisories/new">Report it privately</a>. If the private form is unavailable, do not post details publicly.</p>
+    </section>
+    <section class="section wrap split contact">
       <div>
-        <h2>Project and support</h2>
-        <p>A <a href="https://github.com/Quantavyr-Trading-Tools">Quantavyr Trading Tools</a> project maintained by <a href="https://github.com/mablass">mablass</a>. Use <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/issues/new/choose">GitHub Issues</a> for bugs or calendar corrections. Include synthetic examples only.</p>
-        <p><a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/security/advisories/new">Report a vulnerability privately</a></p>
+        <h2>About the project</h2>
+        <p>A <a href="https://github.com/Quantavyr-Trading-Tools">Quantavyr Trading Tools</a> project maintained by <a href="https://github.com/mablass">mablass</a>.</p>
       </div>
       <div>
         <h3>Privacy and data sources</h3>

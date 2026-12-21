@@ -289,3 +289,23 @@ footer a { font-weight: 600 }
   .step-picker button { gap: 5px; padding-inline: 6px; font-size: 13px }
   .step-picker span { flex-basis: 21px; min-height: 21px }
 }
+
+.obtain .section-heading a { color: white }
+.package.next { margin-top: 20px }
+.package details { border: 0; padding-bottom: 0 }
+.package label { display: block; font-weight: 600; margin-top: 12px }
+.package input { display: block; width: 100%; margin-top: 4px; font: inherit; font-weight: 400 }
+.package input::file-selector-button {
+  background: white; color: var(--blue-dark); font: inherit; font-weight: 600;
+  min-height: 44px; padding: 6px 12px; border: 1px solid #b5c8ef; border-radius: 7px; cursor: pointer;
+}
+#result:not(:empty) { padding: 10px 12px; background: var(--pale); border-radius: 6px; font-weight: 600 }
+#result[data-state="error"] { background: #fff0eb; color: #962e11 }
+#result[data-state="match"] { background: #e4f6ed; color: #135938 }
+
+#contact .note { max-width: 90ch; margin-top: 20px; font-size: 16px }
+.help-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; margin-block: 22px }
+.help-links a { border: 1px solid #b8cbed; padding: 20px; border-radius: 10px; text-decoration: none; color: var(--text) }
+.help-links strong { display: block; color: var(--blue); font-size: 19px; margin-bottom: 5px }
+.help-links a:hover, .help-links a:focus-visible { background: var(--pale); border-color: var(--blue) }
+#contact + .contact { border-top: 1px solid var(--line) }

@@ -16,6 +16,8 @@ foreach ($file in 'README.md','INSTALL.md','site/index.html','SECURITY.md','docs
         }
     }
 }
+$checker = Get-Content -LiteralPath (Join-Path $root 'site/verify.js') -Raw
+if (!$checker.Contains("TAT-Calendar-Manager-Setup-$version.exe'")) { throw 'Update the browser download check.' }
 $images = @{
     events = '01-upcoming-events'
     calendar = '02-monthly-calendar'

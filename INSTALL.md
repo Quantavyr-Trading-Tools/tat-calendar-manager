@@ -1,42 +1,58 @@
-# Install or build TAT Calendar Manager
+# Install TAT Calendar Manager on Windows
 
-Version 0.3.12 requires x64 Windows 10 or later with a desktop, .NET Framework 4.8 or later and the Windows component `winsqlite3.dll`. Use a clean Windows profile without TAT for synthetic evaluation. Both the app and setup are unsigned.
+Free beta 0.3.12 · Windows 10 or 11, 64-bit (x64) · English
+
+**Already have Trade Automation Toolbox on your PC?** Start with the [browser demo](https://quantavyr-trading-tools.github.io/tat-calendar-manager/#demo). You do not need to close TAT, install anything or connect an account. The demo shows example screens. It cannot change your trades.
+
+**Only install this beta for practice.** Use a separate Windows account without TAT or real trading data. TEST inside Calendar Manager is a choice of database, not a way to isolate your computer. If you are unsure about your setup, use the demo instead.
 
 ## Get the beta
 
-Open the [0.3.12 beta release](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/tag/v0.3.12) and compare the file with the SHA-256 in the release notes before use. Keep Windows protections enabled.
-
-- [Windows x64 setup](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-Setup-0.3.12.exe) · [SHA-256](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-Setup-0.3.12.exe.sha256) · [Verification steps](#verify-the-installer)
-- [Source ZIP](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-Source-0.3.12.zip) · [SHA-256](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-Source-0.3.12.zip.sha256)
-- [CycloneDX inventory](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-0.3.12.cdx.json) · [SHA-256](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-0.3.12.cdx.json.sha256)
-
-Use the named source package for verification. GitHub generates separate archives with different checksums.
-
-## Build from source
-
-Extract the verified ZIP to a short local path such as `C:\src`. Deep folder nesting can make SQLite fail to open a temporary test backup with error 14. If that happens, use a shorter path and repeat the checks.
-
-Use the complete 0.3.12 source tree. Review the code and scripts before running them. Open Windows PowerShell or PowerShell 7 at the repository root. The build uses the x64 C# compiler at `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe`, WPF and `docs\source-review.json`.
-
-```powershell
-.\scripts\check.ps1
-```
-
-This command runs `.\desktop\Build.ps1 -SkipInstaller`, which verifies the embedded calendar digests, builds the app and runs synthetic SQLite and WPF tests. You can also run the desktop build command directly. After a successful run, use `build\desktop\TAT-Calendar-Manager.exe` and follow the [quickstart](README.md#quickstart).
-
-On first launch with no saved settings, the app checks Economy Facts for upcoming CPI and US jobs dates. **Refresh Calendar** controls calendar requests and upgrades preserve saved calendar preferences. GitHub app update checks are on by default. Clear **Check GitHub for updates at startup** in **About & Sources** to opt out. The app saves the choice for future launches. Version 0.3.10 did not store an unchecked setting, so clear the checkbox after upgrading if you had left checks off. [Privacy and network requests](docs/PRIVACY.md)
-
-### Build a setup package
-
-Install [Inno Setup 6](https://jrsoftware.org/isdl.php) from its publisher. The build has been tested with Inno Setup 6.7.1. From the repository root, run the following command.
-
-```powershell
-.\desktop\Build.ps1
-```
-
-If `ISCC.exe` is outside its usual installation folders, pass its actual path using `-IsccPath`. The app and tests build first. The unsigned installer and its checksum go to `dist\desktop`. Rebuilding may change the hash. If a build or test fails, stop and investigate before running any output.
+1. Download the [Windows installer](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-Setup-0.3.12.exe). Its name is `TAT-Calendar-Manager-Setup-0.3.12.exe`. Leave it in Downloads for now.
+2. Download its [small verification file](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-Setup-0.3.12.exe.sha256). Its name ends in `.exe.sha256`. If your browser opens it as text, save it with its original name.
+3. [Check both files](#verify-the-installer) before opening the installer. You do not need the source ZIP or any programming tools.
 
 ## Verify the installer
+
+Open [Check my download](https://quantavyr-trading-tools.github.io/tat-calendar-manager/#verify) in your browser. Select the installer first and the small verification file second. The check runs on your PC. Neither file is uploaded.
+
+- **Files match** means the installer matches the supplied checksum. Only continue if you obtained both files from the [Quantavyr beta release](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/tag/v0.3.12) and trust the source.
+- **If the check fails**, leave the installer closed. Check that you selected both files for the same version. Stop if anything is missing or different.
+- **Windows may say the publisher is unknown.** This beta has no digital signature. Matching files cannot confirm who made them. If Windows blocks the installer or you are unsure, stop and use the demo. Keep Windows protections enabled.
+
+## Install, update or uninstall
+
+1. In the separate Windows account, open the verified **.exe** file. Keep the suggested folder. A desktop shortcut is optional.
+2. Choose **Install**, then **Finish**. Open the Windows **Start** menu, type **TAT Calendar Manager** and open the app.
+3. Leave **TEST** selected. Choose **Work offline** if prompted. **No TEST database found** is normal for this exercise. Do not select **Read from TAT** or **Save to TEST**.
+4. [Try one date and undo it](README.md#quickstart). You can close the app afterwards.
+
+![Upcoming Events with TEST selected and no connected database](site/images/events.png)
+
+### If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| Setup says a Windows component is missing | It needs .NET Framework 4.8 or later and Windows SQLite. Ask for help with Windows updates. Do not download individual DLL files. |
+| You see a real TAT location or schedule | Stop the exercise. Decline access and use the browser demo. |
+| You accidentally saved changes or are unsure | Do not save again. Follow the [recovery instructions](SECURITY.md#if-something-goes-wrong). |
+
+Need help? [Ask a question](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/issues/new?template=question.yml) or [report an installation problem](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/issues/new?template=bug.yml). Posts are public. Keep personal information, screenshots and files out of them.
+
+**Update** — Close Calendar Manager, check the new installer and run it under the same Windows account. Back up your draft first. Version 0.3.12 can read earlier drafts, but older versions cannot open the new strategy format.
+
+**Uninstall** — In Windows **Settings → Apps**, find **TAT Calendar Manager** and choose **Uninstall**. Local drafts, preferences and backups remain. Uninstalling does not remove previously saved blackout dates from TAT.
+
+## Startup checks
+
+**Work offline** skips reading TAT. It does not turn off internet requests. To avoid any requests on the first launch, disconnect the practice computer from the internet before opening the app. In **Refresh Calendar**, clear **Refresh automatically at startup** and choose **Save settings**. In **About & Sources**, clear **Check GitHub for updates at startup**. Close the app before reconnecting.
+
+New installations check Economy Facts for dates and GitHub for updates by default. If you upgraded from 0.3.10, turn off the GitHub check again to keep it off. [Privacy and network requests](docs/PRIVACY.md)
+
+## Technical details
+
+<details>
+<summary>Optional PowerShell verification and developer downloads</summary>
 
 Use this check for your own successful build or a setup obtained through a source you already trust. To verify the source package, set `$setup` to `'TAT-Calendar-Manager-Source-0.3.12.zip'` instead. Place the downloaded file and its companion checksum in the same folder and open PowerShell there.
 
@@ -52,8 +68,31 @@ Use this check for your own successful build or a setup obtained through a sourc
 
 Compare all 64 characters with the expected SHA-256 from the trusted source, if supplied separately. A checksum verifies the bytes against a reference digest. Publisher authentication requires separate proof. Stop if anything is missing or differs, the source is uncertain or Windows blocks execution. Keep Windows protections enabled.
 
-## Install, update or uninstall
 
-- **Install** by running the verified setup as the current Windows user. The default destination is `%LOCALAPPDATA%\Programs\TAT Calendar Manager`. Open the app from Start after setup finishes.
-- **Update** after closing Calendar Manager. Download the replacement setup and its matching checksum manually, verify the setup and run it using the same Windows account. The installer preserves local drafts, ownership records, backups and calendar preferences. Drafts edited by 0.3.3 or later require 0.3.3 or later.
-- **Uninstall** through Apps in Windows Settings. Drafts, backups and previously applied blackout dates remain on disk. Follow the [recovery guidance](SECURITY.md#if-something-goes-wrong) if a save outcome is uncertain.
+[Source ZIP](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-Source-0.3.12.zip) · [ZIP checksum](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-Source-0.3.12.zip.sha256) · [Dependency inventory](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-0.3.12.cdx.json) · [Inventory checksum](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-0.3.12.cdx.json.sha256)
+
+GitHub also generates source archives. Their checksums differ from the named release package.
+
+</details>
+
+## Build from source
+
+Extract the verified ZIP to a short local path such as `C:\src`. Deep folder nesting can make SQLite fail to open a temporary test backup with error 14. If that happens, use a shorter path and repeat the checks.
+
+Use the complete 0.3.12 source tree. Review the code and scripts before running them. Open Windows PowerShell or PowerShell 7 at the repository root. The build uses the x64 C# compiler at `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe`, WPF and `docs\source-review.json`.
+
+```powershell
+.\scripts\check.ps1
+```
+
+This command runs `.\desktop\Build.ps1 -SkipInstaller`, which verifies the embedded calendar digests, builds the app and runs synthetic SQLite and WPF tests. You can also run the desktop build command directly. After a successful run, use `build\desktop\TAT-Calendar-Manager.exe` and follow the [quickstart](README.md#quickstart).
+
+### Build a setup package
+
+Install [Inno Setup 6](https://jrsoftware.org/isdl.php) from its publisher. The build has been tested with Inno Setup 6.7.1. From the repository root, run the following command.
+
+```powershell
+.\desktop\Build.ps1
+```
+
+If `ISCC.exe` is outside its usual installation folders, pass its actual path using `-IsccPath`. The app and tests build first. The unsigned installer and its checksum go to `dist\desktop`. Rebuilding may change the hash. If a build or test fails, stop and investigate before running any output.

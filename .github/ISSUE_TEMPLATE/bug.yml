@@ -1,0 +1,27 @@
+name: Report a problem
+description: Tell us what went wrong with the app or setup
+title: "[Problem] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write in English or German. Give your post a short title. Treat it as public.
+        Use made-up examples only. Leave out personal details, trading data, logs, screenshots and files.
+        For unexpected changes to trading data or a security concern, stop here and [report privately](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/security/advisories/new).
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened?
+      placeholder: I chose View dates and the preview stayed blank. I expected to see my practice date.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: How can we reproduce it with made-up dates?
+      placeholder: I opened Calendar, picked a future day and chose Change to No Trade.
+  - type: input
+    id: version
+    attributes:
+      label: App and Windows versions, if known
+      placeholder: Calendar Manager 0.3.12 on Windows 11

@@ -2,7 +2,9 @@
 
 [Quickstart](README.md#quickstart) · [TEST and LIVE FAQ](docs/FAQ.md) · [Safety and recovery](SECURITY.md)
 
-Use **TEST** in a clean Windows profile without TAT. Choose **Work offline** if prompted. The screenshots use synthetic data and show separate examples.
+Already using TAT? [Explore the browser demo](https://quantavyr-trading-tools.github.io/tat-calendar-manager/#demo) without touching your schedules. For the installed beta, use a separate Windows account without TAT or trading data. Leave **TEST** selected and choose **Work offline** if asked.
+
+Start with [one day you can undo](README.md#quickstart). The screenshots below use separate examples. You can skip calendar downloads during practice. The sections on connected schedules explain how the app works. Do not connect real TEST or LIVE data for this exercise.
 
 ## Refresh Calendar
 

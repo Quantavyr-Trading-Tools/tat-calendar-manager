@@ -1,0 +1,22 @@
+name: Ask a question
+description: Get help using Calendar Manager
+title: "[Question] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write in English or German. Give your post a short title. Treat it as public.
+        Use made-up examples only. Leave out personal details, trading data, logs, screenshots and files.
+        For unexpected changes to trading data or a security concern, stop here and [report privately](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/security/advisories/new).
+  - type: textarea
+    id: details
+    attributes:
+      label: What would you like to know?
+      placeholder: Can I skip inflation days for just one strategy?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: What are you trying to do?
+      placeholder: I want my other schedules to keep using global rules.

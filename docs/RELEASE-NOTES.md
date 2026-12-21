@@ -1,5 +1,7 @@
 # TAT Calendar Manager 0.3.12 · Windows x64 beta
 
+**New here?** [Try the browser demo](https://quantavyr-trading-tools.github.io/tat-calendar-manager/#demo) without installing anything. For Windows, download the file ending in `.exe` and its matching `.exe.sha256` file. [Check the files and install](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/v0.3.12/INSTALL.md).
+
 Plan blackout dates for Trade Automation Toolbox using a local calendar. Review market holidays, early closes, Fed meetings, US jobs and CPI dates. Set rules by category or override a single day.
 
 **Evaluate with synthetic data in a clean Windows profile without TAT.** Choose **Work offline** to skip reading schedules. The built-in calendar covers December 2026 through December 2027. Compatibility with real TAT databases and the effect on future scheduling remain unverified.
