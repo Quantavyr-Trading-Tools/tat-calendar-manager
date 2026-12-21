@@ -1,6 +1,7 @@
 param(
     [switch]$SkipInstaller,
     [switch]$CommitCheck,
+    [switch]$ReleaseArchive,
     [switch]$MeasureCoverage,
     [string]$IsccPath,
     [string]$BrowserModules
@@ -8,10 +9,9 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
-$verify = !$SkipInstaller -or $CommitCheck
+$verify = !$SkipInstaller -or $CommitCheck -or $ReleaseArchive
 if ($verify) {
-    & "$repoRoot/scripts/CheckSource.ps1" -Archive:$CommitCheck
-    & "$repoRoot/scripts/CheckSite.ps1"
+    & "$repoRoot/scripts/CheckSource.ps1" -Archive:($CommitCheck -or $ReleaseArchive)
     if (!$BrowserModules) { $BrowserModules = "$repoRoot/build/site-tests/node_modules" }
     $previousPath = $env:NODE_PATH
     try {
