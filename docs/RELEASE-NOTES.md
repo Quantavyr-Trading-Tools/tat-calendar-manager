@@ -1,10 +1,10 @@
-# TAT Calendar Manager 0.3.12 · Windows x64 beta (draft)
+# TAT Calendar Manager 0.3.12 · Windows x64 beta
 
 Plan blackout dates for Trade Automation Toolbox using a local calendar. Review market holidays, early closes, Fed meetings, US jobs and CPI dates. Set rules by category or override a single day.
 
 **Evaluate with synthetic data in a clean Windows profile without TAT.** Choose **Work offline** to skip reading schedules. The built-in calendar covers December 2026 through December 2027. Compatibility with real TAT databases and the effect on future scheduling remain unverified.
 
-## Changes since 0.3.7
+## What’s in this beta
 
 - Version 0.3.12 adds strategy-specific rules and individual dates. Schedules inherit global settings until you override them. Plans with strategies require review and instance confirmation.
 
@@ -16,10 +16,12 @@ Plan blackout dates for Trade Automation Toolbox using a local calendar. Review 
 
 **Network access.** New profiles also check Economy Facts at startup. Fed and Cboe downloads are optional. **Work offline** skips the TAT read only. For a first run without requests, disconnect before opening the app, disable GitHub checks under **About & Sources** and automatic calendar refresh under **Refresh Calendar**, save settings and close the app before reconnecting.
 
+**Upgrading from an earlier build?** Back up your local draft before using strategy exceptions. Older versions cannot open the new strategy draft format. See the [user guide](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/v0.3.12/HOWTO.md#set-exceptions-for-a-strategy).
+
 ## Install or build
 
 Windows 10 or later, x64, .NET Framework 4.8 or later and Windows SQLite are required. The installer and app are unsigned. Keep Windows protections enabled. Verify the setup or named source ZIP against its companion SHA-256 file from a trusted source. Extract the ZIP to a short path, review the scripts and run `.\scripts\check.ps1` from the extracted project root.
 
-[Installation](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/main/INSTALL.md) · [Quickstart](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/main/README.md#quickstart) · [Safety and recovery](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/main/SECURITY.md) · [Privacy](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/main/docs/PRIVACY.md)
+[Installation](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/v0.3.12/INSTALL.md) · [Quickstart](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/v0.3.12/README.md#quickstart) · [Safety and recovery](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/v0.3.12/SECURITY.md) · [Privacy](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/v0.3.12/docs/PRIVACY.md)
 
 Independent project unaffiliated with Trade Automation Toolbox. The MIT license applies to the project's own code and documentation. The ZIP checksum applies only to the named source package.

@@ -60,6 +60,22 @@ Choose **View dates** to inspect the local plan. Look for **Plan saved locally**
 
 ![January 27 is set to Normal by a manual override and still has the FOMC event label](site/images/calendar.png)
 
+## How blackout dates reach TAT
+
+**Read and compare.** With your permission, **Read from TAT** and **Reload from TAT** open the selected SQLite database read-only. TEST uses `test.db3` and LIVE uses `data.db3`. Calendar Manager reads schedule groups, schedules and existing blackout dates. It compares each active trade schedule with your local plan and checks its own records to identify dates it previously added. Reloading keeps your edits. Editing rules, changing a day or refreshing the calendar only updates local data.
+
+**Save changes.** Use **Review dates** to inspect the proposed changes first. **Save to TEST** can write immediately for an [eligible plan](SECURITY.md#evaluation-and-write-boundaries). LIVE and plans with strategies always require review and confirmation. Keep one writer per database. Before updating, Calendar Manager rechecks the schedules and daily tasks and verifies a full backup. Conflicting tasks, changed schedules, unclear ownership, exact trade dates or unreadable date lists block the save.
+
+The only field updated is `ScheduleMaster.TradeBlackoutDates`, a comma-separated list of dates in `YYYY-MM-DD` format. Changes apply per active trade schedule from tomorrow in New York through the last day of the save period.
+
+- **No Trade** adds a missing date. An existing manual entry stays manual.
+- **Normal** removes a date only if Calendar Manager can prove it added that date to that schedule. A manual blackout can therefore still block a day marked **Normal**.
+- Today, past dates, dates beyond the period, inactive schedules and other fields stay unchanged. Calendar Manager never creates, edits or deletes daily tasks (`ScheduleTask`), changes settings, places or cancels orders, or modifies open positions.
+
+**When does TAT use the dates?** After saving, Calendar Manager reads the database again to verify the changes. Our working assumption is that TAT picks up the new dates for future scheduling when TAT restarts or reloads its schedules during the nightly reset. TAT documents a [reset at midnight on the TAT computer’s local clock](docs/SOURCES.md#tat-scheduling). The exact timing of external changes remains unverified.
+
+Calendar Manager never restarts TAT. **Reload from TAT** refreshes only Calendar Manager’s view. In a separately approved pilot, check the affected dates on each schedule in TAT after a TAT restart or the next nightly reset. A successful save alone cannot confirm that TAT will skip a trade.
+
 ## Read a synthetic schedule review
 
 This example uses synthetic TEST schedules in 0.3.12. The schedule review requires a successful read from TAT. When working offline, choose **View dates** to inspect only your local calendar plan.

@@ -24,6 +24,7 @@ $images = @{
     review = '22-review-new-blackout-dates'
     refresh = '32-refresh-calendar'
     about = '33-about-sources'
+    strategy = '35-strategy-rules'
 }
 foreach ($name in $images.Keys) {
     $image = Join-Path $root "site/images/$name.png"

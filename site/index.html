@@ -30,7 +30,7 @@
         <a href="#demo">Demo</a>
         <a href="#safety">Write boundaries</a>
         <a href="#how-to">FAQ</a>
-        <a class="nav-cta" href="#install">Build <span aria-hidden="true">↓</span></a>
+        <a class="nav-cta" href="#install">Downloads <span aria-hidden="true">↓</span></a>
       </nav>
     </div>
   </header>
@@ -39,12 +39,12 @@
     <div class="hero">
       <div class="wrap hero-grid">
         <div class="intro">
-          <p class="eyebrow">Quantavyr Trading Tools · Windows x64 · Private beta 0.3.12</p>
+          <p class="eyebrow">Quantavyr Trading Tools · Windows x64 · Beta 0.3.12</p>
           <h1>Plan your <em>blackout dates.</em></h1>
           <p class="lead">Bring market holidays, Fed meetings and economic releases into one calendar. Set global blackout rules for Trade Automation Toolbox, then adjust individual rules or dates for each strategy.</p>
           <div class="actions">
             <a class="button primary" href="#demo">Explore the demo <span aria-hidden="true">↓</span></a>
-            <a class="button secondary" href="#install">Build locally</a>
+            <a class="button secondary" href="#install">Get the beta</a>
           </div>
           <p class="note"><strong>Evaluate offline with synthetic data.</strong> Use a clean Windows profile without TAT. <a href="#safety">Read the TEST and LIVE write boundaries.</a></p>
         </div>
@@ -134,7 +134,7 @@
         <ol class="quickstart-steps">
           <li>
             <h3>Start in TEST</h3>
-            <p>Open the beta after a <a href="#build">local build</a>. Leave TEST selected. Choose <strong>Work offline</strong> if prompted.</p>
+            <p>Open the beta after <a href="#install">setup</a> or a <a href="#build">local build</a>. Leave TEST selected. Choose <strong>Work offline</strong> if prompted.</p>
           </li>
           <li>
             <h3>Pick a day</h3>
@@ -163,14 +163,14 @@
           <p><strong>LIVE saves always require confirmation.</strong> Review the changes, acknowledge the active schedules, allow write access and type the exact instance name.</p>
         </article>
       </div>
-      <p class="boundary-note">Every write requires a verified backup and is limited to future blackout dates within the save period on active trade schedules. Edits save to a local draft. Manual dates, daily tasks and other fields are preserved. Only verified app-owned dates can be removed. <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/main/SECURITY.md#evaluation-and-write-boundaries">Full write and recovery guidance</a></p>
+      <p class="boundary-note">Every write requires a verified backup and is limited to future blackout dates within the save period on active trade schedules. Edits save to a local draft. Manual dates, daily tasks and other fields are preserved. Only verified app-owned dates can be removed. <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/v0.3.12/SECURITY.md#evaluation-and-write-boundaries">Full write and recovery guidance</a></p>
     </section>
 
     <section class="section band" id="how-to" aria-labelledby="faq-heading">
       <div class="wrap split">
         <div class="section-heading">
           <h2 id="faq-heading">Frequently asked questions</h2>
-          <p>See the <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/main/HOWTO.md">user guide</a> for detailed steps and troubleshooting.</p>
+          <p>See the <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/v0.3.12/HOWTO.md">user guide</a> for detailed steps and troubleshooting.</p>
         </div>
         <div class="faq">
           <details>
@@ -197,7 +197,7 @@
           </details>
           <details>
             <summary>Will it install updates automatically?</summary>
-            <p>The app cannot see private releases. The startup check is on by default and can show a link to a newer stable or beta release. You choose whether to download and install it. After upgrading from 0.3.10, clear the GitHub checkbox once to opt out.</p>
+            <p>The startup check is on by default and can show a link to a newer stable or beta release. You choose whether to download and install it. After upgrading from 0.3.10, clear the GitHub checkbox once to opt out.</p>
           </details>
         </div>
       </div>
@@ -206,21 +206,25 @@
     <section class="section obtain" id="install" aria-labelledby="install-heading">
       <div class="wrap">
         <div class="section-heading">
-          <h2 id="install-heading">Build version 0.3.12</h2>
+          <h2 id="install-heading">Download beta 0.3.12</h2>
           <p>Windows 10 or later · x64 · .NET Framework 4.8 or later · Windows SQLite</p>
         </div>
         <div class="package-grid">
           <article class="package">
-            <h3>Private beta <span class="flag">Unsigned</span></h3>
-            <p>Version 0.3.12 is available as source to repository members. No installer has been published.</p>
-            <a class="button primary" href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager">Open repository <span aria-hidden="true">↗</span></a>
-            <p>Use a clean Windows profile without TAT and evaluate with synthetic data. Keep Windows protections enabled.</p>
+            <h3>Windows setup <span class="flag">Unsigned</span></h3>
+            <p>Use a clean Windows profile without TAT. Test only with synthetic data. Keep Windows protections enabled.</p>
+            <a class="button primary" href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/tag/v0.3.12">Get setup and SHA-256 <span aria-hidden="true">↗</span></a>
+            <p>Compare the hash with the release notes before running the installer. A checksum alone cannot verify the publisher.</p>
+            <pre tabindex="0"><code>Get-FileHash .\TAT-Calendar-Manager-Setup-0.3.12.exe -Algorithm SHA256</code></pre>
           </article>
           <article class="package" id="build">
             <h3>Build from source</h3>
-            <p>Clone the repository to a short path. Review the scripts, then run this in PowerShell from the repository root.</p>
+            <p>Check the <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-Source-0.3.12.zip.sha256">ZIP checksum</a> before extracting to a short path. Review the scripts before running them.</p>
+            <a class="button secondary" href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-Source-0.3.12.zip">Source ZIP <span aria-hidden="true">↓</span></a>
+            <p>Run this in PowerShell from the repository root.</p>
             <pre tabindex="0"><code>.\scripts\check.ps1</code></pre>
-            <p>The command builds the app at <code>build\desktop\TAT-Calendar-Manager.exe</code> and runs synthetic checks. To build a setup package with Inno Setup 6, follow the <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/main/INSTALL.md">installation guide</a>.</p>
+            <p>The command builds the app at <code>build\desktop\TAT-Calendar-Manager.exe</code> and runs synthetic checks. To build a setup package with Inno Setup 6, follow the <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/v0.3.12/INSTALL.md">installation guide</a>.</p>
+            <p><a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-0.3.12.cdx.json">Dependency inventory</a> · <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-0.3.12.cdx.json.sha256">SHA-256</a></p>
           </article>
         </div>
       </div>
@@ -236,7 +240,7 @@
         <h3>Privacy and data sources</h3>
         <p>This site uses local assets and has no analytics. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a> logs IP addresses for security.</p>
         <p>The app keeps schedules and backups on your PC. Enabled calendar providers and GitHub receive your IP address and app version. Requests contain no TAT data.</p>
-        <p><a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/main/docs/PRIVACY.md">Privacy details</a> · <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/main/docs/SOURCES.md">Provider terms</a></p>
+        <p><a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/v0.3.12/docs/PRIVACY.md">Privacy details</a> · <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/v0.3.12/docs/SOURCES.md">Provider terms</a></p>
       </div>
     </section>
   </main>
@@ -244,7 +248,7 @@
   <footer class="wrap bar">
     <span>Independent of Trade Automation Toolbox.</span>
     <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager">GitHub</a>
-    <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/main/LICENSE">MIT License</a>
+    <a href="https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/blob/v0.3.12/LICENSE">MIT License</a>
     <a href="#top">Back to top ↑</a>
   </footer>
 

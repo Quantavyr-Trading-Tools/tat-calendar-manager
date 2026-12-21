@@ -918,19 +918,27 @@ namespace TatCalendar
             }));
         }
 
-        static void WaitSave(Window window, string title = "Saved to TAT TEST")
+        static void WaitSave(Window window, string title = "Saved to TAT TEST", bool direct = false)
         {
             string result = null;
+            string dialogName = null;
+            // A fast save (including a locked database) can finish before ClickUi returns.
+            // Observe the modal result from the same dispatcher loop in both cases.
+            if (direct)
+                window.Dispatcher.BeginInvoke(new Action(() => ClickUi(window, "Preview")));
             WaitUi(window, () =>
             {
-                var dialog = window.OwnedWindows.Cast<Window>().FirstOrDefault(w => w.IsVisible && w.Name == "SaveResultDialog");
+                if (result != null) return true;
+                var dialog = window.OwnedWindows.Cast<Window>().FirstOrDefault(w => w.IsVisible);
                 if (dialog != null)
                 {
+                    dialogName = dialog.Name;
                     result = UiText(dialog);
                     dialog.DialogResult = false;
                 }
                 return result != null;
             }, "Save result appeared");
+            Assert(dialogName == "SaveResultDialog", "Expected save result, got " + dialogName);
             Assert(result.Contains(title), "Save result identifies outcome and instance: " + title);
             if (title.StartsWith("Saved to"))
                 Assert(result.Contains("Updated ") && result.Contains("schedule") && result.Contains("Changes verified."),
@@ -950,20 +958,17 @@ namespace TatCalendar
                 ReadUi(window, "TEST");
                 AddUiBlackout(window, day);
                 Assert((string)Ui<Button>(window, "Preview").Content == "Save to TEST", "Direct save identifies TEST");
-                DriveDialogs(window, () => ClickUi(window, "Preview"));
-                WaitSave(window);
+                WaitSave(window, direct: true);
                 SeeUi(window, "Saved and verified");
                 Assert(new CalendarStore(test, () => Today).Managed(day) == 3, "Direct TEST save adds the blackout");
                 ClickUi(window, "Reset_20270121");
-                DriveDialogs(window, () => ClickUi(window, "Preview"));
-                WaitSave(window);
+                WaitSave(window, direct: true);
                 SeeUi(window, "Saved and verified");
                 Assert(new CalendarStore(test, () => Today).Existing(day) == 0, "Direct TEST save removes the managed blackout");
                 AddUiBlackout(window, day);
                 using (File.Open(test.Database, FileMode.Open, FileAccess.Read, FileShare.None))
                 {
-                    DriveDialogs(window, () => ClickUi(window, "Preview"));
-                    WaitSave(window, "Save not verified");
+                    WaitSave(window, "Save not verified", direct: true);
                 }
                 Assert(new CalendarStore(test, () => Today).Existing(day) == 0, "Failed write leaves TEST unchanged");
                 Assert(originalLive == Values(live.Database) && !Directory.Exists(live.StateRoot), "Direct save leaves LIVE untouched");

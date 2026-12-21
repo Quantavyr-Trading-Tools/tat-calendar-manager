@@ -4,11 +4,17 @@ Version 0.3.12 requires x64 Windows 10 or later with a desktop, .NET Framework 4
 
 ## Get the beta
 
-Repository members can clone the [private source tree](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager). There is no published installer for this version.
+Open the [0.3.12 beta release](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/tag/v0.3.12) and compare the file with the SHA-256 in the release notes before use. Keep Windows protections enabled.
+
+- [Windows x64 setup](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-Setup-0.3.12.exe) · [SHA-256](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-Setup-0.3.12.exe.sha256) · [Verification steps](#verify-the-installer)
+- [Source ZIP](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-Source-0.3.12.zip) · [SHA-256](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-Source-0.3.12.zip.sha256)
+- [CycloneDX inventory](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-0.3.12.cdx.json) · [SHA-256](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-0.3.12.cdx.json.sha256)
+
+Use the named source package for verification. GitHub generates separate archives with different checksums.
 
 ## Build from source
 
-Clone to a short local path such as `C:\src`. Deep folder nesting can make SQLite fail to open a temporary test backup with error 14. If that happens, use a shorter path and repeat the checks.
+Extract the verified ZIP to a short local path such as `C:\src`. Deep folder nesting can make SQLite fail to open a temporary test backup with error 14. If that happens, use a shorter path and repeat the checks.
 
 Use the complete 0.3.12 source tree. Review the code and scripts before running them. Open Windows PowerShell or PowerShell 7 at the repository root. The build uses the x64 C# compiler at `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe`, WPF and `docs\source-review.json`.
 

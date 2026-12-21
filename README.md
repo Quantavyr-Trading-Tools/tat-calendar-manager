@@ -1,6 +1,6 @@
 # TAT Calendar Manager
 
-[Quantavyr Trading Tools](https://github.com/Quantavyr-Trading-Tools) · Windows x64 · Private beta 0.3.12
+[Quantavyr Trading Tools](https://github.com/Quantavyr-Trading-Tools) · Windows x64 · Beta 0.3.12
 
 ![TAT Calendar Manager for Windows](site/images/social.png)
 
@@ -10,11 +10,13 @@ Plan blackout dates for Trade Automation Toolbox on Windows. The desktop app com
 
 **New in 0.3.12** · Set global rules once, then [override a rule or a single day for one strategy](HOWTO.md#set-exceptions-for-a-strategy). For example, block CPI days for Iron Condor while other strategies follow the global calendar. Choose **Use global** to follow future rule changes again.
 
-[Build from source](INSTALL.md#build-from-source) · [Strategy rules screenshot](site/images/strategy.png) · [Project page source](site/index.html)
+**[Windows x64 setup · 0.3.12 beta (unsigned)](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/tag/v0.3.12)** · [Verify SHA-256](INSTALL.md#verify-the-installer) · [Source ZIP](https://github.com/Quantavyr-Trading-Tools/tat-calendar-manager/releases/download/v0.3.12/TAT-Calendar-Manager-Source-0.3.12.zip) · [Build guide](INSTALL.md#build-from-source)
 
-To try the interactive demo, open `site/index.html` locally in a browser. This private beta has no published installer or GitHub Pages site.
+[Interactive demo](https://quantavyr-trading-tools.github.io/tat-calendar-manager/#demo) · [Strategy rules screenshot](site/images/strategy.png) · [Release notes](docs/RELEASE-NOTES.md)
 
 The app reads the selected local TAT database with your permission. Review changes to future blackout dates across all active trade schedules before deciding whether to save. TEST and LIVE are separate.
+
+**When do changes take effect?** We expect TAT to pick up saved blackout dates on a TAT restart or at the next nightly reset. The exact timing is unverified. See [how blackout dates reach TAT](HOWTO.md#how-blackout-dates-reach-tat) for database access, manual entries and activation checks.
 
 **Beta safety.** Evaluate with synthetic data in a clean Windows profile without TAT. **Save to TEST** can update eligible TEST schedules in one click. Plans with strategies require review and instance confirmation. Use **Review dates** to inspect changes first. LIVE requires explicit confirmation. Compatibility with real TAT databases and the effect on future scheduling are unverified.
 
@@ -24,9 +26,9 @@ The app reads the selected local TAT database with your permission. Review chang
 
 ## Quickstart
 
-The update check cannot access private releases. At startup the app checks GitHub for newer stable and beta releases by default. When an update is available, the sidebar links to the release for manual installation. Clear **Check GitHub for updates at startup** in **About & Sources** to opt out. On a new profile, the app also checks Economy Facts at startup for US inflation and jobs dates. It also works without internet access. **Work offline** skips the TAT database read. To stop automatic calendar requests, open **Refresh Calendar**, clear **Refresh automatically at startup** and choose **Save settings**.
+At startup the app checks GitHub for newer stable and beta releases by default. When an update is available, the sidebar links to the release for manual installation. Clear **Check GitHub for updates at startup** in **About & Sources** to opt out. On a new profile, the app also checks Economy Facts at startup for US inflation and jobs dates. It also works without internet access. **Work offline** skips the TAT database read. To stop automatic calendar requests, open **Refresh Calendar**, clear **Refresh automatically at startup** and choose **Save settings**.
 
-1. [Build the app](INSTALL.md). Open **TAT Calendar Manager** in the isolated profile. Leave **TEST** selected and choose **Work offline** if prompted.
+1. [Verify the installer or build the app](INSTALL.md). Open **TAT Calendar Manager** in the isolated profile. Leave **TEST** selected and choose **Work offline** if prompted.
 2. Keep the 90-day **Save period**. In **Calendar**, select a day in the period with no event and choose **Change to No Trade**. The day shows **No Trade** and **Manual Override**.
 3. Choose **View dates** to find that day in **Local Calendar Preview**. Close the preview, reopen the day and choose **Reset Override**. The day disappears from the blackout list.
 
