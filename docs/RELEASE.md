@@ -2,6 +2,14 @@
 
 Use a clean Windows x64 checkout with Git, PowerShell 7 with Roslyn, [build prerequisites](../INSTALL.md#build-from-source) and Inno Setup 6. Review [the release notes](RELEASE-NOTES.md) and update all versioned references and synthetic screenshots before committing.
 
+## Automatic publication on main
+
+The [publication workflow](../.github/workflows/pages.yml) runs after a push to main in the public upstream repository. Enable GitHub Actions as the Pages source and allow the workflow to write releases and deploy to the github-pages environment. Configure the Actions secret `RELEASE_SECURITY_READ` with repository read access to contents, Actions, code scanning, secret scanning and Dependabot alerts. Keep it separate from the built-in token used for release writes. Missing permissions or checks block publication.
+
+For an app release, increase both assembly versions and update the links, screenshots and notes before merging. The Windows push build and three CodeQL analyses must pass for the same current commit. A higher version triggers a clean archive build and an isolated installer test. The workflow compares six uploaded SHA-256 digests with local files before publishing the draft as a prerelease. It never replaces a published package. An unchanged version updates only Pages after checking the existing downloads. A lower version, orphaned tag or conflicting draft blocks publication.
+
+After an interrupted upload, inspect the draft and resolve any conflict before rerunning the workflow. If only deployment failed, rerun failed jobs while the commit is still current. A failed deployment leaves the verified release available. Real database use remains a separate decision.
+
 ## Verify the project site
 
 Complete the [commit and installer checks](CHECKS.md), including the one-time browser dependency setup, before packaging.
@@ -28,4 +36,4 @@ The output includes the named source ZIP, installer, CycloneDX JSON inventory, t
 2. Run `.\desktop\tests\CheckInstaller.ps1` from the built work tree only in a clean disposable Windows profile. Test Windows 10 and 11 separately. Use the [isolated upgrade procedure](../desktop/README.md) to check a prior build with a separate application identity.
 3. Review the inventory against the approved operating system and framework dependencies. Check source and binary provenance separately. Offline checks cannot determine current advisories. Review the pinned GitHub Actions and Inno Setup version on each release.
 4. App and setup are unsigned. If signing becomes available, verify the approved publisher and timestamp on the signed app before packaging, sign the resulting setup and verify both with [CheckSignedBuild.ps1](../scripts/CheckSignedBuild.ps1) and the independently approved signing certificate thumbprint via `-PublisherThumbprint`. Windows trust validation may need network access. The unsigned beta is expected to fail this optional check. Rebuild the inventory and hashes from the final bytes and rerun the installer tests. Keep signing keys outside this repository.
-5. Check privacy and provider terms, the reporting channel, the Pages configuration, the numeric tag and each public download link separately. Use `site/images/social.png` for the repository social preview. The release script never tags, publishes, uploads or installs. Public release and real database evaluation require separate decisions.
+5. Check privacy and provider terms, the reporting channel, the Pages configuration, the numeric tag and each public download link separately. Use `site/images/social.png` for the repository social preview. The release script never tags, publishes, uploads or installs. The main workflow handles publication separately.
