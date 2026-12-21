@@ -1,13 +1,8 @@
-name: Publish project site
+name: Publish checked Windows release and site
 
 on:
-  workflow_dispatch:
-    inputs:
-      publish_site:
-        description: Publish the reviewed site from main to GitHub Pages
-        type: boolean
-        default: false
-        required: true
+  push:
+    branches: [main]
 
 permissions:
   contents: read
@@ -17,14 +12,79 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  release:
+    if: github.event.repository.private == false && github.repository == 'Quantavyr-Trading-Tools/tat-calendar-manager' && github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Exercise publication rules offline
+        run: pwsh -NoProfile -File scripts/Test-PublishMain.ps1
+      - name: Wait for Windows and CodeQL on this main commit
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_SECURITY_READ }}
+        run: |
+          if (!$env:GH_TOKEN) { throw 'Configure RELEASE_SECURITY_READ before publishing.' }
+          for ($attempt = 1; $attempt -le 60; $attempt++) {
+            try {
+              ./scripts/CheckReleaseSecurity.ps1 -Commit $env:GITHUB_SHA
+              break
+            } catch {
+              if ($attempt -eq 60 -or $_.Exception.Message -notmatch '^(Windows checks missing|Missing or failed CodeQL)') { throw }
+              Start-Sleep -Seconds 20
+            }
+          }
+      - name: Check published versions
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./scripts/PublishMain.ps1 -Phase Plan
+      - name: Prepare locked build tools
+        if: steps.plan.outputs.build == 'true'
+        run: |
+          choco install innosetup --yes --no-progress --version=6.7.1
+          if ($LASTEXITCODE) { throw 'Inno Setup installation failed.' }
+          New-Item -ItemType Directory -Force build/site-tests | Out-Null
+          Copy-Item scripts/browser/package*.json build/site-tests/
+          npm ci --prefix build/site-tests --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE) { throw 'Browser test dependencies failed.' }
+      - name: Build from source ZIP and test the exact installer
+        if: steps.plan.outputs.build == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_SECURITY_READ }}
+        run: |
+          ./scripts/New-Release.ps1 -Destination "$env:RUNNER_TEMP/tcm"
+          & "$env:RUNNER_TEMP/tcm/work/tat-calendar-manager/desktop/tests/CheckInstaller.ps1"
+      - name: Recheck security and main before publishing
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_SECURITY_READ }}
+        run: ./scripts/CheckReleaseSecurity.ps1 -Commit $env:GITHUB_SHA
+      - name: Publish only a new verified beta
+        if: steps.plan.outputs.build == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./scripts/PublishMain.ps1 -Phase Publish
+
   package:
-    if: inputs.publish_site && github.event.repository.private == false && github.repository == 'Quantavyr-Trading-Tools/tat-calendar-manager' && github.ref == 'refs/heads/main'
+    needs: release
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Require all six public downloads for this site
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./scripts/PublishMain.ps1 -Phase Verify
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: ./site
@@ -34,12 +94,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Reject superseded runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
       - name: Deploy reviewed site
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
